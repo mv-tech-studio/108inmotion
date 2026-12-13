@@ -22,16 +22,16 @@ const fraunces = localFont({
 });
 
 const SITE_URL = "https://studio.mvsingh.in";
-const TITLE = "MV Studios — Websites, Systems & Automation";
+const TITLE = "108 in motion — Stories, Systems & Digital Experiences";
 const DESCRIPTION =
-  "MV Studios builds websites, business systems, and automation for ambitious businesses in Punjab, India, and beyond.";
+  "108 in motion is an independent creative and technology studio building story-driven websites, connected systems, and thoughtful automation. Based in Punjab, India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "MV Studios", "website development Punjab", "business automation India",
+    "108 in motion", "website development Punjab", "business automation India",
     "custom software Punjab", "AI integration for small business", "SEO GEO Punjab",
   ],
   alternates: { canonical: SITE_URL },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: SITE_URL,
-    siteName: "MV Studios",
+    siteName: "108 in motion",
     locale: "en_US",
     type: "website",
   },
@@ -53,10 +53,10 @@ export const metadata: Metadata = {
 const STUDIO_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "MV Studios",
+  name: "108 in motion",
   url: SITE_URL,
   description: DESCRIPTION,
-  slogan: "Punjab → India → Beyond",
+  slogan: "Good ideas deserve a little motion.",
   areaServed: [
     { "@type": "AdministrativeArea", name: "Punjab, India" },
     { "@type": "Country", name: "India" },
@@ -95,6 +95,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
     >
       <head>

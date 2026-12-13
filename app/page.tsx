@@ -1,93 +1,131 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { motion, MotionConfig, useScroll, useSpring } from "motion/react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail, Menu, Monitor, Network, Sparkles, Workflow, X } from "lucide-react";
-import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { AnimatePresence, motion, MotionConfig, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { ArrowDown, ArrowUpRight, Check, Code2, Command, Layers3, Mail, Menu, MoveUpRight, Pause, Play, RotateCcw, Send, Sparkles, Workflow, X } from "lucide-react";
 import { useIdentity } from "@/context/identity";
-import { supabase, type EcosystemProject, type EcosystemService } from "@/lib/supabase";
+import { supabase, type EcosystemProject } from "@/lib/supabase";
 
 const OWNER = process.env.NEXT_PUBLIC_OWNER_USERNAME ?? "mvsingh";
 const EMAIL = "hello@mvsingh.in";
-const TOTAL = 10;
-const REVEAL = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
-};
-const STAGGER = { hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.06 } } };
-
-const NAV = [
-  { label: "What we do", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Approach", href: "#approach" },
-  { label: "Plans", href: "#plans" },
-  { label: "Contact", href: "#contact" },
+const EASE = [0.16, 1, 0.3, 1] as const;
+const NAV = [{ label: "What we do", href: "#services" }, { label: "In motion", href: "#playground" }, { label: "The process", href: "#process" }];
+const SERVICES = [
+  { title: "Websites with a story.", text: "A digital experience with a beginning, a feeling, and a reason to keep exploring. Built to turn curiosity into connection.", tags: ["Strategy & design", "Web development", "Search & discovery"] },
+  { title: "Less busywork. More flow.", text: "Connect the tools you already use. Let the repetitive work run quietly in the background, so your people can do what they do best.", tags: ["Workflow automation", "AI integration", "Connected tools"] },
+  { title: "Ideas made useful.", text: "From the first prototype to a product people use every day. Thoughtful software that makes complex things feel simple.", tags: ["Custom software", "Business systems", "Digital products"] },
+];
+const CHAPTERS = [
+  { label: "The spark", heading: "Find your wild.", description: "Some stories begin where the road ends." },
+  { label: "The journey", heading: "Take the long way.", description: "Follow the light. Leave the ordinary behind." },
+  { label: "The connection", heading: "Make it your story.", description: "Your next chapter is waiting out there." },
+];
+const FLOW = [
+  { title: "A new enquiry arrives", detail: "Website form → your workflow", icon: Mail },
+  { title: "The details find their place", detail: "Contact organised in your CRM", icon: Layers3 },
+  { title: "The right person is notified", detail: "Project brief → your team", icon: Command },
+  { title: "A thoughtful reply goes out", detail: "A warm welcome, without the wait", icon: Send },
 ];
 
-const CHALLENGES = [
-  { title: "Hard to find", text: "A weak online presence makes good businesses easy to miss." },
-  { title: "Hard to manage", text: "Scattered tools and manual records slow down everyday work." },
-  { title: "Hard to grow", text: "Repetitive tasks take time away from customers and new ideas." },
-];
+function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  return <motion.div className={className} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.8, ease: EASE, delay }}>{children}</motion.div>;
+}
 
-const DIGITAL_STEPS = ["Be found", "Build trust", "Organize work", "Automate wisely"];
+function Wordmark() {
+  return <span className="wordmark"><span className="wordmark-number">108<span className="wordmark-spark" aria-hidden="true">✳</span></span><span className="wordmark-name">in<br />motion</span></span>;
+}
 
-const CAPABILITIES = [
-  { title: "Websites & visibility", text: "A clear digital home that helps the right people find you." },
-  { title: "Business systems", text: "Useful tools for customers, content, records, and operations." },
-  { title: "Automation & AI", text: "Practical ways to reduce repeat work and support decisions." },
-];
-
-const APPROACH = [
-  { title: "Understand", text: "We learn how your business works and where time is lost." },
-  { title: "Design", text: "We agree on the smallest useful solution and make it easy to use." },
-  { title: "Build & improve", text: "We launch, measure what works, and keep refining." },
-];
-
-const PLANS = [
-  { title: "Foundation", text: "A focused website and a strong digital starting point." },
-  { title: "Growth", text: "A more complete brand, content, and discovery experience." },
-  { title: "Transformation", text: "Custom systems, automation, and ongoing collaboration." },
-];
-
-function Section({ n, id, eyebrow, title, intro, children }: {
-  n: number; id?: string; eyebrow: string; title: string; intro?: string; children?: ReactNode;
-}) {
+function Header() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [open]);
   return (
-    <motion.section id={id} className={`studio-section section-${n}`} variants={STAGGER} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }}>
-      <motion.div className="section-heading" variants={REVEAL}>
-        <div className="section-index"><span>{String(n).padStart(2, "0")} / {TOTAL}</span><span>{eyebrow}</span></div>
-        <h2>{title}</h2>
-        {intro && <p>{intro}</p>}
-      </motion.div>
-      {children}
-    </motion.section>
+    <header className="site-header">
+      <div className="header-inner">
+        <a href="#top" className="brand-link" aria-label="108 in motion home" onClick={() => setOpen(false)}><Wordmark /></a>
+        <nav className="desktop-nav" aria-label="Main navigation">{NAV.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
+        <a className="header-contact" href="#contact">Let’s make moves <ArrowUpRight size={16} /></a>
+        <button className="menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X size={22} /> : <Menu size={22} />}</button>
+      </div>
+      <AnimatePresence>{open && <motion.nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+        {[...NAV, { label: "Start a project", href: "#contact" }].map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={18} /></a>)}
+      </motion.nav>}</AnimatePresence>
+    </header>
   );
 }
 
-function StudioHeader() {
-  const [open, setOpen] = useState(false);
+function KineticMark() {
   return (
-    <header className="studio-header">
-      <div className="header-inner">
-        <a className="studio-logo" href="#top" onClick={() => setOpen(false)}><span className="logo-mark">MV</span><span className="logo-wordmark">Studios<span className="logo-dot">.</span></span></a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {NAV.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
-          <ThemeToggle />
-        </nav>
-        <div className="mobile-actions">
-          <ThemeToggle />
-          <button className="menu-button" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? <X size={21} /> : <Menu size={21} />}
-          </button>
-        </div>
+    <div className="kinetic-art" aria-hidden="true">
+      <div className="art-coordinate coordinate-top">FIG. 108 — THE MOMENTUM LOOP</div>
+      <div className="orbit-stage"><div className="orbit-assembly">
+        <div className="orbit-ring ring-one" /><div className="orbit-ring ring-two" /><div className="orbit-ring ring-three" /><div className="orbit-ring ring-four" />
+        <span className="orbit-satellite satellite-one" /><span className="orbit-satellite satellite-two" />
+      </div><span className="orbit-center">108<span>always becoming</span></span></div>
+      <div className="art-label label-idea"><span /> An idea.</div><div className="art-label label-life"><span /> Coming to life.</div>
+      <div className="art-coordinate coordinate-bottom"><span className="crosshair">+</span> STRATEGY × DESIGN × TECHNOLOGY <span className="crosshair">+</span></div>
+    </div>
+  );
+}
+
+function StoryDemo({ paused }: { paused: boolean }) {
+  const [chapter, setChapter] = useState(0);
+  const [exploring, setExploring] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const inView = useInView(panel, { amount: 0.3 });
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (paused || reduce || !inView || exploring) return;
+    const timer = setInterval(() => setChapter(current => (current + 1) % CHAPTERS.length), 6500);
+    return () => clearInterval(timer);
+  }, [paused, reduce, inView, exploring]);
+  return (
+    <div className="story-demo" ref={panel}>
+      <div className="demo-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>A little story, brought to life</span><MoveUpRight size={13} aria-hidden="true" /></div>
+      <div className="story-scene" data-chapter={chapter}>
+        <div className="scene-grain" aria-hidden="true" /><div className="scene-sun" aria-hidden="true" /><div className="scene-mountain mountain-back" aria-hidden="true" /><div className="scene-mountain mountain-front" aria-hidden="true" />
+        <span className="scene-brand">ELSEWHERE<span>GO A LITTLE FURTHER</span></span><span className="scene-edition">A CONCEPT BY 108</span>
+        <AnimatePresence mode="wait"><motion.div key={chapter} className="scene-copy" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.45, ease: EASE }}>
+          <span>0{chapter + 1} / A DIFFERENT KIND OF ESCAPE</span><h3>{CHAPTERS[chapter].heading}</h3><p>{CHAPTERS[chapter].description}</p>
+          <span className="scene-discover">Discover the feeling <ArrowUpRight size={14} /></span>
+        </motion.div></AnimatePresence>
+        <span className="scene-axis" aria-hidden="true">↘ &nbsp; FOLLOW YOUR CURIOSITY</span>
       </div>
-      {open && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
-          {NAV.map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>)}
-        </nav>
-      )}
-    </header>
+      <div className="chapter-controls" role="group" aria-label="Explore the storytelling demo">{CHAPTERS.map((item, index) => <button key={item.label} aria-label={`Chapter ${index + 1}: ${item.label}`} aria-pressed={chapter === index} onClick={() => { setExploring(true); setChapter(index); }}><span>0{index + 1}</span>{item.label}<i className={chapter === index && !paused && !reduce && inView && !exploring ? "chapter-timer" : ""} /></button>)}</div>
+      <p className="demo-caption">Interactive website concept. Choose a chapter to explore.</p>
+    </div>
+  );
+}
+
+function AutomationDemo({ paused }: { paused: boolean }) {
+  const [step, setStep] = useState(-1);
+  const [running, setRunning] = useState(false);
+  const reduce = useReducedMotion();
+  const done = step === FLOW.length;
+  useEffect(() => {
+    if (!running || paused) return;
+    const timer = setTimeout(() => {
+      if (step >= FLOW.length - 1) { setStep(FLOW.length); setRunning(false); }
+      else setStep(step + 1);
+    }, reduce ? 150 : 1100);
+    return () => clearTimeout(timer);
+  }, [running, paused, step, reduce]);
+  const start = () => { setStep(0); setRunning(true); };
+  return (
+    <div className="automation-demo">
+      <div className="workflow-top"><span><span className={`status-dot ${running && !paused ? "is-live" : ""}`} />{running ? paused ? "Workflow paused" : "Workflow in motion" : done ? "A little time, given back" : "Your next enquiry, on autopilot"}</span><Workflow size={18} /></div>
+      <ol className="workflow-steps">{FLOW.map(({ title, detail, icon: Icon }, index) => {
+        const complete = step > index;
+        const active = step === index;
+        return <li key={title} className={`${complete ? "is-complete" : ""} ${active ? "is-active" : ""}`}><span className="flow-line" aria-hidden="true" /><span className="flow-icon">{complete ? <Check size={18} /> : <Icon size={18} />}</span><div><h4>{title}</h4><p>{detail}</p></div><span className="flow-state">{complete ? "Done" : active ? paused ? "Paused" : "Running" : `0${index + 1}`}</span></li>;
+      })}</ol>
+      <div className="workflow-bottom"><span role="status">{done ? "One enquiry. Four connected steps." : "A sample flow. Real possibilities."}</span><button className="run-workflow" onClick={start} disabled={running || paused}>{done ? <RotateCcw size={14} /> : <Play size={13} fill="currentColor" />}{running ? "In progress" : done ? "Run again" : "Run the flow"}</button></div>
+      <p className="demo-caption">Interactive demo. No messages or data are sent.</p>
+    </div>
   );
 }
 
@@ -95,167 +133,71 @@ function ContactSection() {
   const [sending, setSending] = useState(false);
   const [submissionMessage, setSubmissionMessage] = useState("");
   const { identity } = useIdentity();
-
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSending(true);
-    setSubmissionMessage("");
+    event.preventDefault(); setSending(true); setSubmissionMessage("");
     const form = event.currentTarget;
     const data = new FormData(form);
     try {
-      const { error } = await supabase.from("contact_submissions").insert({
-        name: data.get("name") as string,
-        email: data.get("email") as string,
-        project_role: (data.get("business_type") as string) || null,
-        message: data.get("message") as string,
-        source: "studio",
-      });
+      const { error } = await supabase.from("contact_submissions").insert({ name: data.get("name") as string, email: data.get("email") as string, project_role: (data.get("business_type") as string) || null, message: data.get("message") as string, source: "studio" });
       if (error) throw error;
-      setSubmissionMessage("Message sent. We'll be in touch soon.");
-      form.reset();
-    } catch {
-      setSubmissionMessage(`Could not send your message. Please email us at ${EMAIL}.`);
-    } finally {
-      setSending(false);
-    }
+      setSubmissionMessage("It’s in motion. Thanks for your note — we’ll be in touch soon."); form.reset();
+    } catch { setSubmissionMessage(`Your message couldn’t be sent. Please email us at ${EMAIL}.`); }
+    finally { setSending(false); }
   }
-
   return (
-    <Section n={10} id="contact" eyebrow="Let's talk" title="Tell us what you want to improve."
-      intro="A quick note is enough. We'll help you find the right starting point.">
-      <div className="contact-grid">
-        <div className="contact-details">
-          <span className="small-label">Reach us directly</span>
-          <a className="contact-email" href={`mailto:${EMAIL}`}><Mail size={22} />{EMAIL}<ArrowUpRight size={19} /></a>
-          <p>Based in Punjab. Working with businesses and professionals across India and beyond.</p>
-          <div className="social-links">
-            {identity?.linkedin_url && <a href={identity.linkedin_url} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={14} /></a>}
-            {identity?.github_url && <a href={identity.github_url} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} /></a>}
-            {identity?.instagram_url && <a href={identity.instagram_url} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={14} /></a>}
-          </div>
-        </div>
-        <form className="contact-form" onSubmit={submit}>
-          <div className="form-row">
-            <label>Name<input name="name" autoComplete="name" required placeholder="Your name" /></label>
-            <label>Email<input name="email" type="email" autoComplete="email" required placeholder="you@business.com" /></label>
-          </div>
-          <label>Business or project<input name="business_type" placeholder="What do you do?" /></label>
-          <label>What can we help with?<textarea name="message" required rows={4} placeholder="Tell us a little about your challenge" /></label>
-          <button className="button button-primary" disabled={sending} type="submit">{sending ? "Sending…" : "Send message"} <ArrowRight size={17} /></button>
-          {submissionMessage && <p className="form-message" role="status">{submissionMessage}</p>}
-        </form>
-      </div>
-    </Section>
+    <section id="contact" className="contact-section section-wrap">
+      <Reveal className="contact-intro"><span className="eyebrow"><span className="status-dot" /> FROM A WHAT-IF TO WHAT’S NEXT</span><h2>Got a spark?<br />Let’s <em>move it.</em></h2><p>A website with a story. A workflow that just works. An idea that won’t leave you alone. We’d love to hear it.</p><a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}<ArrowUpRight size={18} /></a><div className="contact-socials">{identity?.instagram_url && <a href={identity.instagram_url} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={12} /></a>}{identity?.linkedin_url && <a href={identity.linkedin_url} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={12} /></a>}<span>Punjab, India. Open to everywhere.</span></div></Reveal>
+      <Reveal className="contact-form-wrap" delay={0.15}><form className="contact-form" onSubmit={submit}>
+        <div className="form-heading"><span>LET’S START SOMETHING</span><Sparkles size={18} /></div>
+        <div className="form-row"><label>Your name<input name="name" autoComplete="name" required placeholder="Nice to meet you" maxLength={120} /></label><label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@yourcompany.com" maxLength={254} /></label></div>
+        <label>What are you working on?<input name="business_type" placeholder="Your brand, business, or big idea" maxLength={200} /></label>
+        <label>A little about your idea<textarea name="message" required rows={3} placeholder="The dream, the challenge, the thing you wish existed…" maxLength={5000} /></label>
+        <button className="button button-primary" disabled={sending} type="submit">{sending ? "Sending your spark…" : "Put it in motion"}<ArrowUpRight size={18} /></button><p className="form-message" role="status">{submissionMessage || "Straight to our inbox. The beginning of a conversation."}</p>
+      </form></Reveal>
+    </section>
   );
 }
 
 export default function StudioPage() {
-  const [services, setServices] = useState<EcosystemService[]>([]);
+  const [paused, setPaused] = useState(false);
   const [projects, setProjects] = useState<EcosystemProject[]>([]);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 26 });
-
   useEffect(() => {
-    Promise.all([
-      supabase.from("ecosystem_services").select("*").eq("username", OWNER).eq("is_public", true).order("ord"),
-      supabase.from("ecosystem_projects").select("*").eq("username", OWNER).eq("is_public", true).order("ord"),
-    ]).then(([serviceResult, projectResult]) => {
-      setServices((serviceResult.data as EcosystemService[]) ?? []);
-      setProjects((projectResult.data as EcosystemProject[]) ?? []);
-    });
+    let cancelled = false;
+    supabase.from("ecosystem_projects").select("*").eq("username", OWNER).eq("is_public", true).order("ord")
+      .then(({ data }) => { if (!cancelled) setProjects((data as EcosystemProject[]) ?? []); });
+    return () => { cancelled = true; };
   }, []);
-
   return (
-    <MotionConfig reducedMotion="user">
-    <div className="studio-site">
-      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      <StudioHeader />
-      <main>
-        <section id="top" className="studio-hero">
-          <div className="hero-image-layer" aria-hidden="true" />
-          <div className="hero-grid" aria-hidden="true" />
-          <div className="hero-content">
-            <motion.div variants={STAGGER} initial="hidden" animate="visible">
-            <motion.span className="hero-eyebrow" variants={REVEAL}><span className="live-dot" /> Independent digital studio · Punjab, India</motion.span>
-            <motion.h1 variants={REVEAL}>Ideas into <em>working</em> systems.</motion.h1>
-            <motion.p variants={REVEAL}>MV Studios designs websites, custom software, and automation that help ambitious businesses move forward.</motion.p>
-            <motion.div className="hero-actions" variants={REVEAL}>
-              <a className="button button-primary" href="#contact">Start a conversation <ArrowRight size={18} /></a>
-              <a className="button button-secondary" href="#work">See our work <ArrowUpRight size={18} /></a>
-            </motion.div>
-            </motion.div>
-          </div>
-          <div className="hero-bottom"><span>Thoughtful design. Useful technology.</span><a href="#story" aria-label="Scroll to our story">Scroll to explore <ArrowDown size={15} /></a></div>
-        </section>
-
-        <div className="studio-content" id="story">
-          <Section n={1} eyebrow="Our perspective" title="Built around the people behind the business."
-            intro="Local knowledge, trust, and relationships are strengths. Your digital presence should make them easier to see, not replace them.">
-            <motion.div className="heritage-layout" variants={REVEAL}>
-              <div className="heritage-image"><span>From local roots<br />to broader reach.</span></div>
-              <div className="heritage-note"><span className="oversized-quote" aria-hidden="true">“</span><blockquote>Good technology should feel like a natural extension of the way you work.</blockquote><div className="fine-rule" /><p>We bring that belief into every website, workflow, and product we build.</p><span className="handwritten">People first. Always.</span></div>
-            </motion.div>
-          </Section>
-
-          <Section n={2} eyebrow="The challenge" title="Great work deserves better systems."
-            intro="A business can have loyal customers and a strong reputation while its tools quietly hold it back.">
-            <div className="challenge-list">{CHALLENGES.map((item, i) => <motion.article className="challenge-row" key={item.title} variants={REVEAL}><span className="challenge-number">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><ArrowUpRight size={20} aria-hidden="true" /></motion.article>)}</div>
-          </Section>
-
-          <Section n={3} eyebrow="The shift" title="The customer journey is changing."
-            intro="People discover, compare, contact, and buy across digital channels. Each step should lead naturally to the next.">
-            <motion.div className="journey" variants={REVEAL}><div className="journey-line" aria-hidden="true" />{DIGITAL_STEPS.map((step, i) => <div className="journey-step" key={step}><span className="journey-dot">0{i + 1}</span><strong>{step}</strong></div>)}</motion.div>
-          </Section>
-
-          <Section n={4} eyebrow="The transformation" title="One connected foundation."
-            intro="A website, clear information, organized workflows, and thoughtful automation work best when designed together.">
-            <motion.div className="system-canvas" variants={REVEAL}><div className="system-orbit orbit-one" /><div className="system-orbit orbit-two" /><div className="system-core"><span>MV</span><strong>Your business</strong></div><div className="system-node node-web"><Monitor size={20} /><span>Digital presence</span></div><div className="system-node node-work"><Workflow size={20} /><span>Better workflows</span></div><div className="system-node node-ai"><Sparkles size={20} /><span>Useful automation</span></div><div className="system-node node-data"><Network size={20} /><span>Connected data</span></div></motion.div>
-          </Section>
-
-          <Section n={5} eyebrow="The future" title="Ready for what comes next."
-            intro="AI and new tools are useful when they solve a real problem. We build the digital foundation first, then add what genuinely helps.">
-            <motion.div className="future-panel" variants={REVEAL}><span className="future-star" aria-hidden="true">✳</span><span className="small-label">Our point of view</span><p>Progress should make your business <em>more capable,</em> not more complicated.</p><a href="#services">Explore what we build <ArrowUpRight size={17} /></a></motion.div>
-          </Section>
-
-          <Section n={6} id="services" eyebrow="What we do" title="The right tools for the job."
-            intro="Start with what your business needs now. Build on it as you grow.">
-            <div className="card-grid three service-grid">{(services.length ? services.slice(0, 3).map(s => ({ title: s.title, text: s.summary })) : CAPABILITIES).map((item, i) => (
-              <motion.article className="studio-card service-card" key={item.title} variants={REVEAL} whileHover={{ y: -8 }}><span className="service-card-top"><span className="service-icon">{i === 0 ? <Monitor size={23} /> : i === 1 ? <Network size={23} /> : <Sparkles size={23} />}</span><span className="card-number">0{i + 1} / 03</span></span><h3>{item.title}</h3><p>{item.text}</p><span className="service-arrow"><ArrowUpRight size={18} /></span></motion.article>
-            ))}</div>
-          </Section>
-
-          <Section n={7} id="work" eyebrow="Selected work" title="Made to be used."
-            intro="A few of the projects and products we have built.">
-            {projects.length ? <div className="card-grid work-grid">{projects.slice(0, 4).map((project, i) => (
-              <motion.article className="studio-card project-card" key={project.id} variants={REVEAL} whileHover={{ y: -6 }}>
-                <div className="project-top"><span className="small-label">{project.status}</span><span className="project-index">0{i + 1}</span></div>
-                <h3>{project.title}</h3>
-                <p>{project.tagline || project.description}</p>
-                {Array.isArray(project.stack_tags) && project.stack_tags.length > 0 && <div className="tag-list">{project.stack_tags.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>}
-                {(project.live_url || project.code_url) && <a className="text-link" href={project.live_url || project.code_url || "#work"} target="_blank" rel="noopener noreferrer">Explore project <ArrowUpRight size={16} /></a>}
-              </motion.article>
-            ))}</div> : <motion.div className="feature-panel" variants={REVEAL}><strong>New work is on its way.</strong><span>Have a project in mind? Let’s talk about it.</span></motion.div>}
-          </Section>
-
-          <Section n={8} id="approach" eyebrow="Our approach" title="Understand. Build. Improve."
-            intro="A clear process keeps the work focused on outcomes, not on a long list of features.">
-            <div className="approach-list">{APPROACH.map((item, i) => <motion.article className="approach-step" key={item.title} variants={REVEAL}><span className="approach-index">0{i + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div><span className="approach-line" aria-hidden="true" /></motion.article>)}</div>
-          </Section>
-
-          {/* Original section 09, StudioExperience, is intentionally commented out. */}
-          {/* Original section 10, StudioCultureTech, is intentionally commented out. */}
-
-          <Section n={9} id="plans" eyebrow="Ways to work together" title="Choose a starting point."
-            intro="Each project is scoped around the result you need. These options make the first conversation easier.">
-            <div className="card-grid three plan-grid">{PLANS.map((plan, i) => <motion.article className={`studio-card plan-card ${i === 1 ? "plan-featured" : ""}`} key={plan.title} variants={REVEAL} whileHover={{ y: -7 }}><span className="card-number">0{i + 1} / 03</span>{i === 1 && <span className="plan-badge">Most popular</span>}<h3>{plan.title}</h3><p>{plan.text}</p><a className="text-link" href="#contact">Discuss this option <ArrowUpRight size={16} /></a></motion.article>)}</div>
-          </Section>
-
-          {/* Original section 12, StudioProducts, is intentionally commented out. */}
+    <MotionConfig reducedMotion={paused ? "always" : "user"}>
+      <div className={`studio-site ${paused ? "motion-paused" : ""}`}>
+        <a className="skip-link" href="#main">Skip to content</a>
+        {!reduce && !paused && <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />}
+        <Header />
+        <main id="main">
+          <section id="top" className="hero section-wrap">
+            <div className="hero-topline"><span><span className="status-dot" /> INDEPENDENT CREATIVE & TECHNOLOGY STUDIO</span><span>BASED IN INDIA / BUILT FOR EVERYWHERE</span></div>
+            <div className="hero-main"><div className="hero-copy"><Reveal><span className="hero-kicker">A little imagination. A lot of possibility.</span><h1>Good ideas<br />deserve<br /><span className="hero-last">a little <em>motion.</em><span className="title-asterisk" aria-hidden="true">✳</span></span></h1></Reveal><Reveal delay={0.15}><p>We build story-driven websites, connected systems, and thoughtful automation. Making your ideas feel alive. And your everyday work flow.</p><div className="hero-actions"><a className="button button-primary" href="#contact">Bring an idea <ArrowUpRight size={18} /></a><a className="quiet-link" href="#playground">See what moves us <ArrowDown size={15} /></a></div></Reveal></div><Reveal className="hero-art-wrap" delay={0.2}><KineticMark /></Reveal></div>
+            <div className="hero-bottom"><span>108 in motion<span className="tiny-slash">/</span> From possibility to something real.</span><button className="motion-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? <Play size={12} /> : <Pause size={12} />}{paused ? "Resume motion" : "Pause motion"}</button></div>
+          </section>
+          <div className="marquee" role="region" aria-label="Storytelling websites, thoughtful automation, digital experiences, ideas brought to life"><div className="marquee-track" aria-hidden="true">{[0, 1].map(copy => <div className="marquee-group" key={copy}><span>STORIES THAT MOVE</span><i>✳</i><span>SYSTEMS THAT FLOW</span><i>✳</i><span>IDEAS THAT LIVE</span><i>✳</i></div>)}</div></div>
+          <section id="services" className="services-section section-wrap">
+            <Reveal className="section-heading"><span className="eyebrow">01 / WHAT WE PUT INTO THE WORLD</span><div className="heading-row"><h2>Beautiful on the surface.<br /><em>Brilliant underneath.</em></h2><p>We connect the dots between how your brand feels and how your business works.</p></div></Reveal>
+            <div className="service-grid">{SERVICES.map((item, index) => <Reveal key={item.title} delay={index * 0.08} className={`service-card service-${index}`}><div className="service-top"><span>0{index + 1}</span>{index === 0 ? <MoveUpRight size={21} /> : index === 1 ? <Workflow size={21} /> : <Code2 size={21} />}</div><div className="service-mini-art" aria-hidden="true">{index === 0 ? <div className="mini-story"><span /><span /><span /></div> : index === 1 ? <div className="mini-flow"><i /><span /><i /><span /><i /></div> : <div className="mini-system">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div>}</div><h3>{item.title}</h3><p>{item.text}</p><div className="service-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></Reveal>)}</div>
+          </section>
+          <section id="playground" className="playground-section section-wrap">
+            <Reveal className="section-heading"><span className="eyebrow">02 / LESS EXPLAINING. MORE EXPERIENCING.</span><div className="heading-row"><h2>This is what<br /><em>in motion feels like.</em></h2><p>A small playground for big possibilities.<br />Go on. Try a few things.</p></div></Reveal>
+            <div className="playground-grid"><Reveal className="playground-column"><div className="playground-label"><span><span className="status-dot" /> THE EXPERIENCE</span><span>01 / STORYTELLING</span></div><StoryDemo paused={paused} /><h3>Don’t just show up.<br />Take someone somewhere.</h3><p>Scrolls become scenes. Details become discoveries. We create websites that invite people into your world.</p></Reveal><Reveal className="playground-column automation-column" delay={0.15}><div className="playground-label"><span><span className="status-dot" /> THE ENGINE</span><span>02 / AUTOMATION</span></div><AutomationDemo paused={paused} /><h3>While you’re doing your thing,<br />your systems do theirs.</h3><p>One small trigger. A whole chain of useful things. Less copying, chasing, and checking. More room to do meaningful work.</p></Reveal></div>
+          </section>
+          <section className="manifesto-section"><div className="section-wrap"><Reveal><span className="eyebrow">OUR REASON FOR MOVING</span><p>The best technology doesn’t get in the way.<br />It gives your ideas <em>somewhere to go.</em></p><div className="manifesto-bottom"><span className="manifesto-star" aria-hidden="true">✳</span><span>THOUGHTFUL BY DESIGN.<br />HUMAN AT THE HEART.</span><span>THAT’S THE 108 WAY.</span></div></Reveal></div></section>
+          {projects.length > 0 && <section id="work" className="work-section section-wrap"><Reveal className="section-heading"><span className="eyebrow">OUT IN THE WORLD</span><div className="heading-row"><h2>Ideas, <em>made real.</em></h2><p>Selected projects from our studio.</p></div></Reveal><div className="work-grid">{projects.slice(0, 4).map((project, index) => <Reveal className="project-card" key={project.id} delay={index * 0.08}><div className="project-top"><span className="eyebrow">{project.status}</span><span>0{index + 1}</span></div><h3>{project.title}</h3><p>{project.tagline || project.description}</p>{Array.isArray(project.stack_tags) && <div className="service-tags">{project.stack_tags.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>}{(project.live_url || project.code_url) && <a className="quiet-link" href={project.live_url || project.code_url || "#work"} target="_blank" rel="noopener noreferrer">Explore project <ArrowUpRight size={17} /></a>}</Reveal>)}</div></section>}
+          <section id="process" className="process-section section-wrap"><Reveal className="section-heading"><span className="eyebrow">03 / FROM THE FIRST HELLO TO THE NEXT BIG THING</span><div className="heading-row"><h2>A clear path.<br /><em>Room for the unexpected.</em></h2><p>Good things happen when curious people build together. Here’s how we get there.</p></div></Reveal><div className="process-list">{[{ title: "Find the spark.", text: "We ask questions, listen closely, and find what matters. Your people, your ambition, and the problem worth solving.", label: "DISCOVER" }, { title: "Give it shape.", text: "Ideas become sketches, stories, and working prototypes. You see the direction early. We work out the details together.", label: "DESIGN" }, { title: "Make it move.", text: "We build, test, and put it into the world. Then keep learning, refining, and finding the next useful step.", label: "BUILD & EVOLVE" }].map((step, index) => <Reveal className="process-row" key={step.title}><span className="process-number">0{index + 1}</span><div><span className="eyebrow">{step.label}</span><h3>{step.title}</h3></div><p>{step.text}</p><ArrowUpRight size={23} aria-hidden="true" /></Reveal>)}</div></section>
           <ContactSection />
-        </div>
-      </main>
-      <footer className="studio-footer"><span className="footer-brand">MV Studios<span>.</span></span><span>© {new Date().getFullYear()} MV Studios</span><a href="#top">Back to top ↑</a></footer>
-    </div>
+        </main>
+        <footer className="site-footer section-wrap"><div className="footer-top"><a href="#top" aria-label="108 in motion home"><Wordmark /></a><span>Good ideas don’t stand still.<br />Neither do we.</span><a className="back-top" href="#top">Back to the beginning <ArrowUpRight size={16} /></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} 108 in motion</span><span>STRATEGY. STORY. SYSTEMS. A LITTLE SOUL.</span><span>Made with intention <span className="footer-star" aria-hidden="true">✳</span></span></div></footer>
+      </div>
     </MotionConfig>
   );
 }
