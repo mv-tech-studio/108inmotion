@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { IdentityProvider } from "@/context/identity-provider";
 import { supabase } from "@/lib/supabase";
 import type { IdentityProfile } from "@/lib/supabase";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/geist.ttf",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+const fraunces = localFont({
+  src: [
+    { path: "./fonts/fraunces-normal.ttf", weight: "400 600", style: "normal" },
+    { path: "./fonts/fraunces-italic.ttf", weight: "400 600", style: "italic" },
+  ],
   variable: "--font-fraunces",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
