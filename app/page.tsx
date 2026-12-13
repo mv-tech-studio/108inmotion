@@ -74,15 +74,14 @@ function KineticMark() {
 
 function StoryDemo({ paused }: { paused: boolean }) {
   const [chapter, setChapter] = useState(0);
-  const [exploring, setExploring] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const inView = useInView(panel, { amount: 0.3 });
   const reduce = useReducedMotion();
   useEffect(() => {
-    if (paused || reduce || !inView || exploring) return;
-    const timer = setInterval(() => setChapter(current => (current + 1) % CHAPTERS.length), 6500);
-    return () => clearInterval(timer);
-  }, [paused, reduce, inView, exploring]);
+    if (paused || reduce || !inView) return;
+    const timer = setTimeout(() => setChapter(current => (current + 1) % CHAPTERS.length), 6500);
+    return () => clearTimeout(timer);
+  }, [paused, reduce, inView, chapter]);
   return (
     <div className="story-demo" ref={panel}>
       <div className="demo-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>A little story, brought to life</span><MoveUpRight size={13} aria-hidden="true" /></div>
@@ -95,8 +94,8 @@ function StoryDemo({ paused }: { paused: boolean }) {
         </motion.div></AnimatePresence>
         <span className="scene-axis" aria-hidden="true">↘ &nbsp; FOLLOW YOUR CURIOSITY</span>
       </div>
-      <div className="chapter-controls" role="group" aria-label="Explore the storytelling demo">{CHAPTERS.map((item, index) => <button key={item.label} aria-label={`Chapter ${index + 1}: ${item.label}`} aria-pressed={chapter === index} onClick={() => { setExploring(true); setChapter(index); }}><span>0{index + 1}</span>{item.label}<i className={chapter === index && !paused && !reduce && inView && !exploring ? "chapter-timer" : ""} /></button>)}</div>
-      <p className="demo-caption">Interactive website concept. Choose a chapter to explore.</p>
+      <div className="chapter-controls" role="group" aria-label="Explore the storytelling demo">{CHAPTERS.map((item, index) => <button key={item.label} aria-label={`Chapter ${index + 1}: ${item.label}`} aria-pressed={chapter === index} onClick={() => setChapter(index)}><span>0{index + 1}</span>{item.label}<i className={chapter === index && !paused && !reduce && inView ? "chapter-timer" : ""} /></button>)}</div>
+      <p className="demo-caption">Chapters switch automatically. Choose one to explore, or Pause motion to stop.</p>
     </div>
   );
 }
@@ -104,19 +103,22 @@ function StoryDemo({ paused }: { paused: boolean }) {
 function AutomationDemo({ paused }: { paused: boolean }) {
   const [step, setStep] = useState(-1);
   const [running, setRunning] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const inView = useInView(panel, { amount: 0.3 });
   const reduce = useReducedMotion();
   const done = step === FLOW.length;
   useEffect(() => {
-    if (!running || paused) return;
+    if (paused || !inView || (!running && reduce)) return;
     const timer = setTimeout(() => {
-      if (step >= FLOW.length - 1) { setStep(FLOW.length); setRunning(false); }
+      if (!running) { setStep(0); setRunning(true); }
+      else if (step >= FLOW.length - 1) { setStep(FLOW.length); setRunning(false); }
       else setStep(step + 1);
-    }, reduce ? 150 : 1100);
+    }, !running ? done ? 2600 : 600 : reduce ? 150 : 1100);
     return () => clearTimeout(timer);
-  }, [running, paused, step, reduce]);
+  }, [running, paused, step, reduce, inView, done]);
   const start = () => { setStep(0); setRunning(true); };
   return (
-    <div className="automation-demo">
+    <div className="automation-demo" ref={panel}>
       <div className="workflow-top"><span><span className={`status-dot ${running && !paused ? "is-live" : ""}`} />{running ? paused ? "Workflow paused" : "Workflow in motion" : done ? "A little time, given back" : "Your next enquiry, on autopilot"}</span><Workflow size={18} /></div>
       <ol className="workflow-steps">{FLOW.map(({ title, detail, icon: Icon }, index) => {
         const complete = step > index;
@@ -124,7 +126,7 @@ function AutomationDemo({ paused }: { paused: boolean }) {
         return <li key={title} className={`${complete ? "is-complete" : ""} ${active ? "is-active" : ""}`}><span className="flow-line" aria-hidden="true" /><span className="flow-icon">{complete ? <Check size={18} /> : <Icon size={18} />}</span><div><h4>{title}</h4><p>{detail}</p></div><span className="flow-state">{complete ? "Done" : active ? paused ? "Paused" : "Running" : `0${index + 1}`}</span></li>;
       })}</ol>
       <div className="workflow-bottom"><span role="status">{done ? "One enquiry. Four connected steps." : "A sample flow. Real possibilities."}</span><button className="run-workflow" onClick={start} disabled={running || paused}>{done ? <RotateCcw size={14} /> : <Play size={13} fill="currentColor" />}{running ? "In progress" : done ? "Run again" : "Run the flow"}</button></div>
-      <p className="demo-caption">Interactive demo. No messages or data are sent.</p>
+      <p className="demo-caption">Loops automatically. Pause motion to stop. No messages or data are sent.</p>
     </div>
   );
 }
