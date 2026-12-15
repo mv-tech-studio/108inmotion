@@ -22,17 +22,21 @@ const fraunces = localFont({
 });
 
 const SITE_URL = "https://studio.mvsingh.in";
-const TITLE = "108 in motion — Stories, Systems & Digital Experiences";
+const TITLE = "108 in motion — Websites, SEO & GEO, Software & Automation";
 const DESCRIPTION =
-  "108 in motion is an independent creative and technology studio building story-driven websites, connected systems, and thoughtful automation. Based in Punjab, India.";
+  "Websites that bring your story to life. Content, SEO and GEO, custom software, and automation for professionals, businesses, and people doing meaningful work. Based in Punjab, India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "108 in motion", "website development Punjab", "business automation India",
-    "custom software Punjab", "AI integration for small business", "SEO GEO Punjab",
+    "108 in motion",
+    "website development Punjab",
+    "business automation India",
+    "custom software Punjab",
+    "AI integration for small business",
+    "SEO GEO Punjab",
   ],
   alternates: { canonical: SITE_URL },
   openGraph: {
@@ -56,14 +60,16 @@ const STUDIO_JSON_LD = {
   name: "108 in motion",
   url: SITE_URL,
   description: DESCRIPTION,
-  slogan: "Good ideas deserve a little motion.",
+  slogan: "Your work. Your story. Brought to life.",
   areaServed: [
     { "@type": "AdministrativeArea", name: "Punjab, India" },
     { "@type": "Country", name: "India" },
   ],
   serviceType: [
     "Website Development",
-    "Business Systems (CMS/CRM)",
+    "Custom Software Development",
+    "Content Strategy and Writing",
+    "Customer Communication Systems",
     "Business Process Automation",
     "AI Integration",
     "SEO & GEO Visibility",
@@ -72,7 +78,10 @@ const STUDIO_JSON_LD = {
     "@type": "Person",
     name: "Manvir Singh",
     alternateName: ["MV Singh"],
-    sameAs: ["https://linkedin.com/in/mvsingh02", "https://github.com/mvsingh07"],
+    sameAs: [
+      "https://linkedin.com/in/mvsingh02",
+      "https://github.com/mvsingh07",
+    ],
   },
 };
 
@@ -89,7 +98,11 @@ async function getIdentityProfile(): Promise<IdentityProfile | null> {
   }
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const identity = await getIdentityProfile();
 
   return (
@@ -105,9 +118,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <IdentityProvider initial={identity}>
-          {children}
-        </IdentityProvider>
+        <IdentityProvider initial={identity}>{children}</IdentityProvider>
       </body>
     </html>
   );
