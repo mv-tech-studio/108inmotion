@@ -1,0 +1,107 @@
+const SERVICES = [
+  {
+    icon: Heart,
+    title: "Websites with a story.",
+    text: "A home for your work, shaped around your story, your values, and the people you want to reach. Thoughtful design that turns curiosity into connection.",
+    tags: ["Strategy & copy", "Design & development"],
+  },
+  {
+    icon: Search,
+    title: "Good work. Discovered.",
+    text: "Useful content, SEO, and GEO that help people find and understand what you offer. Your expertise, expressed in the language your audience is searching for.",
+    tags: ["Content & keywords", "SEO & AI discovery"],
+  },
+  {
+    icon: Code2,
+    title: "Software that fits you.",
+    text: "A client portal. A booking tool. A clearer view of your business. Custom software built around a real need and your particular way of working.",
+    tags: ["Custom applications", "Portals & dashboards"],
+  },
+  {
+    icon: Workflow,
+    title: "Less busywork. More flow.",
+    text: "Connect your tools and let repeatable tasks run in the background. Give your attention to the decisions, ideas, and people that need you.",
+    tags: ["Workflow automation", "Connected tools"],
+  },
+  {
+    icon: Sparkles,
+    title: "Your expertise. AI ready.",
+    text: "Clear services, credible examples, and useful answers help AI search experiences understand your work. GEO foundations built around substance.",
+    tags: ["GEO", "AI discovery"],
+  },
+  {
+    icon: BookOpen,
+    title: "Content with something to say.",
+    text: "Turn your knowledge into original articles, service pages, and project stories that answer real questions and give people a reason to stay.",
+    tags: ["Content optimization", "Original expertise"],
+  },
+  {
+    icon: Send,
+    title: "Start better conversations.",
+    text: "Thoughtful business outreach connects your value with the people it matters to. Relevant messages, clear next steps, and considered follow-ups.",
+    tags: ["Business outreach", "Human connection"],
+  },
+  {
+    icon: MessageCircle,
+    title: "Every enquiry. In its place.",
+    text: "Give your team one clear place to receive, organise, and respond to queries, so a promising conversation reaches the right person.",
+    tags: ["Query systems", "Team handoffs"],
+  },
+];
+        <ServiceWave labels={SERVICES.map(service => service.title)} heading={
+          <SectionHeading
+            eyebrow="05 / WHAT WE BRING TOGETHER"
+            text="Emotion and life in the experience. Software and automation behind the scenes. A digital presence with a purpose."
+          >
+            Made to move people.<br /><em>Built to move things forward.</em>
+          </SectionHeading>
+        }>
+            {SERVICES.map(({ icon: Icon, title, text, tags }, index) => (
+              <article className="service-card" key={title} id={index === 2 ? "custom-software" : undefined}>
+                <div className="service-top">
+                  <span>0{index + 1}</span>
+                  <Icon size={25} strokeWidth={1.25} />
+                </div>
+                <div className="service-symbol" aria-hidden="true">
+                  {index === 0 ? (
+                    <div className="mini-story">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  ) : index === 1 ? (
+                    <div className="search-art">
+                      <span />
+                      <span />
+                      <span />
+                      <Search size={38} strokeWidth={1} />
+                    </div>
+                  ) : index === 2 ? (
+                    <div className="mini-system">
+                      {Array.from({ length: 9 }, (_, i) => (
+                        <i key={i} />
+                      ))}
+                    </div>
+                  ) : index === 3 ? (
+                    <div className="mini-flow">
+                      <i />
+                      <span />
+                      <i />
+                      <span />
+                      <i />
+                    </div>
+                  ) : (
+                    <div className="service-emblem"><span /><Icon size={66} strokeWidth={.8} /></div>
+                  )}
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <div className="service-tags">
+                  {tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+        </ServiceWave>
+

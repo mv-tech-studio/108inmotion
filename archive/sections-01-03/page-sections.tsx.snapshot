@@ -1,0 +1,172 @@
+        <section
+          id="story"
+          className="story-section section-wrap section-space"
+        >
+          <div className="story-intro">
+            <span className="eyebrow">01 / IT BEGINS WITH YOU</span>
+            <h2>
+              Before we build,
+              <br />
+              <em>we listen.</em>
+            </h2>
+            <p>
+              There’s a person behind the practice. A reason behind the
+              business. A way of doing things that’s yours alone.
+            </p>
+            <p>
+              We hear your story first: how you began, what you believe, and the
+              value you bring beyond a list of services. Then we turn those real
+              points into a website that sounds and feels like you.
+            </p>
+            <a className="quiet-link" href="#process">
+              See how we work <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <div className="story-prompts">
+            {[
+              {
+                icon: Fingerprint,
+                title: "What makes your work yours?",
+                text: "Your perspective, your approach, and the details that set you apart.",
+              },
+              {
+                icon: Heart,
+                title: "What do people value in you?",
+                text: "The care, knowledge, and experience you bring to every interaction.",
+              },
+              {
+                icon: Lightbulb,
+                title: "What can your work show?",
+                text: "Real projects, real insight, and the proof behind your promises.",
+              },
+            ].map(({ icon: Icon, title, text }, index) => (
+              <div className="story-prompt" key={title}>
+                <span className="prompt-icon">
+                  <Icon size={22} strokeWidth={1.25} />
+                </span>
+                <div>
+                  <span className="prompt-number">0{index + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            ))}
+            <p className="story-footnote">
+              Your truth. Your audience’s questions. The right words to bring
+              them together.
+            </p>
+          </div>
+        </section>
+
+        <section id="growth" className="growth-section">
+          <div className="section-wrap section-space">
+            <SectionHeading
+              eyebrow="02 / BEAUTIFUL WITH A PURPOSE"
+              text="Your website is a home for your expertise, a place to earn trust, and a clear next step for the people who need you."
+            >
+              A presence that opens
+              <br />
+              <em>new possibilities.</em>
+            </SectionHeading>
+            <ol className="growth-journey">
+              {GROWTH.map((step, index) => (
+                <li key={step.title} id={index === 3 ? "business-outreach" : undefined}>
+                  <span className="growth-node">0{index + 1}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="growth-bottom">
+              <p>
+                Design brings the experience to life. Content helps people find
+                it. Connected systems help you follow through.
+              </p>
+              <a className="quiet-link" href="#discovery">
+                How discovery works <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="discovery"
+          className="discovery-section section-wrap section-space"
+        >
+          <SectionHeading
+            eyebrow="03 / BE THERE WHEN THEY ASK"
+            text="We turn your experience into clear, useful information that helps the right people discover what you do."
+          >
+            Good at what you do?
+            <br />
+            <em>Let’s help people find you.</em>
+          </SectionHeading>
+          <div className="discovery-grid">
+            <div>
+              <div className="discovery-method" id="content-optimization">
+                <span className="method-icon">
+                  <Search size={21} />
+                </span>
+                <div>
+                  <h3>
+                    Search engine optimization <span>SEO</span>
+                  </h3>
+                  <p>
+                    We research customer questions and relevant keywords, write
+                    from your expertise, and structure useful pages so search
+                    engines can discover and understand your work.
+                  </p>
+                </div>
+              </div>
+              <div className="discovery-method" id="geo">
+                <span className="method-icon">
+                  <Sparkles size={21} />
+                </span>
+                <div>
+                  <h3>
+                    Generative engine optimization <span>GEO</span>
+                  </h3>
+                  <p>
+                    We make your services, experience, and business details
+                    clear and credible for AI search experiences, including
+                    ChatGPT search. Original examples and accurate information
+                    give your expertise substance.
+                  </p>
+                </div>
+              </div>
+              <p className="discovery-expectation">
+                Built on useful content and sound search foundations. Rankings
+                and AI recommendations vary; no one can guarantee a mention.
+              </p>
+            </div>
+            <div className="discovery-illustration">
+              <div className="illustration-label">
+                <span className="status-dot" /> AN EXAMPLE DISCOVERY JOURNEY
+              </div>
+              <div className="example-query">
+                <Search size={19} />
+                <p>“Who can help me bring my architectural practice online?”</p>
+              </div>
+              <div className="discovery-connector" aria-hidden="true" />
+              <div className="answer-sources">
+                <span>HELPFUL INFORMATION, CONNECTED</span>
+                <div>
+                  <BookOpen size={17} />
+                  <p>A service page that answers the question</p>
+                </div>
+                <div>
+                  <Fingerprint size={17} />
+                  <p>A project story with an original point of view</p>
+                </div>
+                <div>
+                  <MessageCircle size={17} />
+                  <p>A clear invitation to start a conversation</p>
+                </div>
+              </div>
+              <p className="illustration-note">
+                Illustrative journey, rather than a live search result.
+              </p>
+            </div>
+          </div>
+        </section>
+

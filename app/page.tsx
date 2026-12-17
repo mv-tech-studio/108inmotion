@@ -1,15 +1,7 @@
 import {
-  ArrowDown,
   ArrowUpRight,
-  BookOpen,
-  Code2,
-  Fingerprint,
-  Heart,
-  Lightbulb,
-  MessageCircle,
   Search,
   Sparkles,
-  Workflow,
 } from "lucide-react";
 import { Children, cloneElement, isValidElement, type ReactNode, type CSSProperties } from "react";
 import {
@@ -20,38 +12,14 @@ import {
   StudioShell,
   Wordmark,
 } from "@/components/experience/studio-interactive";
+import { ServiceExperience } from "@/components/experience/service-experience";
 import { HeroJourney } from "@/components/experience/hero-journey";
 import { ServiceOrbit } from "@/components/experience/service-orbit";
 import { ScrambleStatement } from "@/components/experience/scramble-statement";
-import { SpatialJourney } from "@/components/experience/spatial-journey";
+import { StoryShowcase } from "@/components/experience/story-showcase";
+import { StoryListening, GrowthJourney, DiscoveryLab } from "@/components/experience/growth-scenes";
 import { FAQS } from "@/lib/studio-content";
 
-const SERVICES = [
-  {
-    icon: Heart,
-    title: "Websites with a story.",
-    text: "A home for your work, shaped around your story, your values, and the people you want to reach. Thoughtful design that turns curiosity into connection.",
-    tags: ["Strategy & copy", "Design & development"],
-  },
-  {
-    icon: Search,
-    title: "Good work. Discovered.",
-    text: "Useful content, SEO, and GEO that help people find and understand what you offer. Your expertise, expressed in the language your audience is searching for.",
-    tags: ["Content & keywords", "SEO & AI discovery"],
-  },
-  {
-    icon: Code2,
-    title: "Software that fits you.",
-    text: "A client portal. A booking tool. A clearer view of your business. Custom software built around a real need and your particular way of working.",
-    tags: ["Custom applications", "Portals & dashboards"],
-  },
-  {
-    icon: Workflow,
-    title: "Less busywork. More flow.",
-    text: "Connect your tools and let repeatable tasks run in the background. Give your attention to the decisions, ideas, and people that need you.",
-    tags: ["Workflow automation", "Connected tools"],
-  },
-];
 const GROWTH = [
   {
     title: "Get discovered",
@@ -157,27 +125,28 @@ export default function StudioPage() {
         <HeroJourney>
           <div className="hero-topline">
             <span>
-              <span className="status-dot" /> INDEPENDENT CREATIVE & TECHNOLOGY
-              STUDIO
+              <span className="status-dot" /> FOR WORK THAT MEANS SOMETHING
             </span>
             <span>PUNJAB, INDIA / OPEN TO EVERYWHERE</span>
           </div>
           <div className="hero-main hero-centred">
             <div className="hero-copy hero-side-story">
-              <span className="hero-kicker">For work that means something.</span>
+              <span className="hero-kicker">Brand storytelling &amp; automation studio</span>
               <h1>
                 <span className="hero-line"><span>Your story.</span></span>
                 <span className="hero-line"><span><em>Brought to life.</em></span></span>
               </h1>
+              <div className="hero-actions hero-positioning-actions">
+                <a className="button button-primary" href="#contact">Tell us your story <ArrowUpRight size={18} /></a>
+                <a className="quiet-link" href="#services">Explore our services <ArrowUpRight size={15} /></a>
+              </div>
             </div>
             <div className="hero-art-wrap">
               <ServiceOrbit />
             </div>
             <div className="hero-side-invitation">
               <span className="eyebrow">EMOTION IN THE EXPERIENCE.<br />FLOW BEHIND THE SCENES.</span>
-              <p>For professionals, businesses, and people bringing value to others and making a meaningful impact.</p>
-              <a className="button button-primary" href="#contact">Tell us your story <ArrowUpRight size={18} /></a>
-              <a className="quiet-link" href="#experiences">Feel the possibilities <ArrowDown size={15} /></a>
+              <p>We build storytelling websites, automate everyday workflows, and create custom products around how your business works.</p>
             </div>
           </div>
         </HeroJourney>
@@ -200,96 +169,13 @@ export default function StudioPage() {
           </div>
         </div>
 
-        <section
-          id="story"
-          className="story-section section-wrap section-space"
-        >
-          <div className="story-intro">
-            <span className="eyebrow">01 / IT BEGINS WITH YOU</span>
-            <h2>
-              Before we build,
-              <br />
-              <em>we listen.</em>
-            </h2>
-            <p>
-              There’s a person behind the practice. A reason behind the
-              business. A way of doing things that’s yours alone.
-            </p>
-            <p>
-              We hear your story first: how you began, what you believe, and the
-              value you bring beyond a list of services. Then we turn those real
-              points into a website that sounds and feels like you.
-            </p>
-            <a className="quiet-link" href="#process">
-              See how we work <ArrowUpRight size={16} />
-            </a>
-          </div>
-          <div className="story-prompts">
-            {[
-              {
-                icon: Fingerprint,
-                title: "What makes your work yours?",
-                text: "Your perspective, your approach, and the details that set you apart.",
-              },
-              {
-                icon: Heart,
-                title: "What do people value in you?",
-                text: "The care, knowledge, and experience you bring to every interaction.",
-              },
-              {
-                icon: Lightbulb,
-                title: "What can your work show?",
-                text: "Real projects, real insight, and the proof behind your promises.",
-              },
-            ].map(({ icon: Icon, title, text }, index) => (
-              <div className="story-prompt" key={title}>
-                <span className="prompt-icon">
-                  <Icon size={22} strokeWidth={1.25} />
-                </span>
-                <div>
-                  <span className="prompt-number">0{index + 1}</span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </div>
-            ))}
-            <p className="story-footnote">
-              Your truth. Your audience’s questions. The right words to bring
-              them together.
-            </p>
-          </div>
-        </section>
+        <StoryListening />
 
-        <section id="growth" className="growth-section">
-          <div className="section-wrap section-space">
-            <SectionHeading
-              eyebrow="02 / BEAUTIFUL WITH A PURPOSE"
-              text="Your website is a home for your expertise, a place to earn trust, and a clear next step for the people who need you."
-            >
-              A presence that opens
-              <br />
-              <em>new possibilities.</em>
-            </SectionHeading>
-            <ol className="growth-journey">
-              {GROWTH.map((step, index) => (
-                <li key={step.title} id={index === 3 ? "business-outreach" : undefined}>
-                  <span className="growth-node">0{index + 1}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="growth-bottom">
-              <p>
-                Design brings the experience to life. Content helps people find
-                it. Connected systems help you follow through.
-              </p>
-              <a className="quiet-link" href="#discovery">
-                How discovery works <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-        </section>
+        <GrowthJourney steps={GROWTH} heading={
+          <SectionHeading eyebrow="02 / BEAUTIFUL WITH A PURPOSE" text="Your website is a home for your expertise, a place to earn trust, and a clear next step for the people who need you.">
+            A presence that opens<br /><em>new possibilities.</em>
+          </SectionHeading>
+        } />
 
         <section
           id="discovery"
@@ -341,96 +227,13 @@ export default function StudioPage() {
                 and AI recommendations vary; no one can guarantee a mention.
               </p>
             </div>
-            <div className="discovery-illustration">
-              <div className="illustration-label">
-                <span className="status-dot" /> AN EXAMPLE DISCOVERY JOURNEY
-              </div>
-              <div className="example-query">
-                <Search size={19} />
-                <p>“Who can help me bring my architectural practice online?”</p>
-              </div>
-              <div className="discovery-connector" aria-hidden="true" />
-              <div className="answer-sources">
-                <span>HELPFUL INFORMATION, CONNECTED</span>
-                <div>
-                  <BookOpen size={17} />
-                  <p>A service page that answers the question</p>
-                </div>
-                <div>
-                  <Fingerprint size={17} />
-                  <p>A project story with an original point of view</p>
-                </div>
-                <div>
-                  <MessageCircle size={17} />
-                  <p>A clear invitation to start a conversation</p>
-                </div>
-              </div>
-              <p className="illustration-note">
-                Illustrative journey, rather than a live search result.
-              </p>
-            </div>
+            <DiscoveryLab />
           </div>
         </section>
 
-        <SpatialJourney />
+        <StoryShowcase />
 
-        <section id="services" className="services-section section-wrap">
-          <SectionHeading
-            eyebrow="05 / WHAT WE BRING TOGETHER"
-            text="Emotion and life in the experience. Software and automation behind the scenes. A digital presence with a purpose."
-          >
-            Made to move people.
-            <br />
-            <em>Built to move things forward.</em>
-          </SectionHeading>
-          <div className="service-grid">
-            {SERVICES.map(({ icon: Icon, title, text, tags }, index) => (
-              <article className="service-card" key={title} id={index === 2 ? "custom-software" : undefined}>
-                <div className="service-top">
-                  <span>0{index + 1}</span>
-                  <Icon size={25} strokeWidth={1.25} />
-                </div>
-                <div className="service-symbol" aria-hidden="true">
-                  {index === 0 ? (
-                    <div className="mini-story">
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                  ) : index === 1 ? (
-                    <div className="search-art">
-                      <span />
-                      <span />
-                      <span />
-                      <Search size={38} strokeWidth={1} />
-                    </div>
-                  ) : index === 2 ? (
-                    <div className="mini-system">
-                      {Array.from({ length: 9 }, (_, i) => (
-                        <i key={i} />
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="mini-flow">
-                      <i />
-                      <span />
-                      <i />
-                      <span />
-                      <i />
-                    </div>
-                  )}
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <div className="service-tags">
-                  {tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ServiceExperience />
 
         <section
           id="automation"
@@ -471,7 +274,7 @@ export default function StudioPage() {
           <AutomationDemo />
         </section>
 
-        <section className="manifesto-section">
+        <section id="our-reason" className="manifesto-section">
           <div className="section-wrap">
             <span className="eyebrow">OUR REASON FOR MOVING</span>
             <ScrambleStatement />

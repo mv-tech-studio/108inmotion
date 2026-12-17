@@ -60,6 +60,7 @@ export function ScrambleStatement() {
 
   return (
     <p ref={paragraph} className="scramble-statement">
+      <span className="manifesto-quote-mark" aria-hidden="true">“</span>
       <span className="sr-only">{message}</span>
       <span aria-hidden="true">
         {lines.map((line, lineIndex) => {

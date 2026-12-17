@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+// import { ConnectedExample } from "./connected-example";
+import { ArrowUpRight } from "lucide-react";
 import { MotionToggle, useStudioMotion } from "./studio-interactive";
 
-const shortQuery = "(max-width: 600px) and (max-height: 700px)";
+const shortQuery = "(max-width: 700px), (max-height: 650px)";
 const subscribe = (callback: () => void) => {
   const media = matchMedia(shortQuery);
   media.addEventListener("change", callback);
@@ -25,9 +26,9 @@ function LivingSignal() {
       <div className="signal-floor" aria-hidden="true" />
       <svg className="living-signal" viewBox="0 0 1000 700" aria-hidden="true">
         <defs>
-          <radialGradient id="signal-aura"><stop stopColor="#64ffd0" stopOpacity=".28" /><stop offset="1" stopColor="#2deeb5" stopOpacity="0" /></radialGradient>
-          <radialGradient id="signal-pearl" cx=".35" cy=".25"><stop stopColor="#ecfff4" /><stop offset=".32" stopColor="#8dffcf" /><stop offset=".7" stopColor="#23664c" /><stop offset="1" stopColor="#071c13" /></radialGradient>
-          <linearGradient id="signal-thread"><stop stopColor="#cbb381" stopOpacity=".1" /><stop offset=".5" stopColor="#9fffd8" stopOpacity=".9" /><stop offset="1" stopColor="#cbb381" stopOpacity=".1" /></linearGradient>
+          <radialGradient id="signal-aura"><stop stopColor="var(--accent)" stopOpacity=".28" /><stop offset="1" stopColor="var(--accent)" stopOpacity="0" /></radialGradient>
+          <radialGradient id="signal-pearl" cx=".35" cy=".25"><stop stopColor="var(--text-primary)" /><stop offset=".32" stopColor="var(--accent-soft)" /><stop offset=".7" stopColor="#6c5535" /><stop offset="1" stopColor="var(--bg-primary)" /></radialGradient>
+          <linearGradient id="signal-thread"><stop stopColor="var(--accent)" stopOpacity=".1" /><stop offset=".5" stopColor="var(--accent-soft)" stopOpacity=".9" /><stop offset="1" stopColor="var(--accent)" stopOpacity=".1" /></linearGradient>
         </defs>
         <ellipse cx="500" cy="390" rx="310" ry="250" fill="url(#signal-aura)" />
         <g className="signal-filaments" fill="none" stroke="url(#signal-thread)" strokeWidth=".8">
@@ -36,16 +37,16 @@ function LivingSignal() {
             return <path key={i} pathLength="1" d={`M${45 + i * 10} ${440 + shift}C260 ${105 + shift} 335 ${650 - shift} 500 390S750 ${90 + shift} ${955 - i * 10} ${440 - shift}`} />;
           })}
         </g>
-        <g className="signal-connections" stroke="#cdbd8b" strokeOpacity=".5" fill="none">
+        <g className="signal-connections" stroke="var(--accent)" strokeOpacity=".5" fill="none">
           {nodes.map(([x, y], index) => <path key={index} pathLength="1" d={`M500 390Q${x < 500 ? 340 : 660} ${y < 390 ? 230 : 540} ${x} ${y}`} />)}
         </g>
         <g className="signal-nodes">
-          {nodes.map(([x, y], index) => <g key={index} transform={`translate(${x} ${y})`}><circle r="19" fill="#9bffce" fillOpacity=".05" stroke="#a0ffd350" /><circle r="5" fill={index % 2 ? "#d8bd8e" : "#a7ffd8"} /><circle r="10" fill="none" stroke="#adffdb" strokeOpacity=".25" /></g>)}
+          {nodes.map(([x, y], index) => <g key={index} transform={`translate(${x} ${y})`}><circle r="19" fill="var(--accent-soft)" fillOpacity=".05" stroke="var(--accent)" strokeOpacity=".3" /><circle r="5" fill={index % 2 ? "var(--accent)" : "var(--text-primary)"} /><circle r="10" fill="none" stroke="var(--accent-soft)" strokeOpacity=".25" /></g>)}
         </g>
-        <ellipse cx="500" cy="390" rx="129" ry="48" fill="none" stroke="#b5ffdc" strokeOpacity=".4" transform="rotate(-24 500 390)" />
-        <circle cx="500" cy="390" r="61" fill="url(#signal-pearl)" stroke="#a3ffcf" strokeOpacity=".6" />
-        <ellipse cx="500" cy="390" rx="129" ry="48" fill="none" stroke="#e4d2a5" strokeOpacity=".5" transform="rotate(24 500 390)" />
-        <path d="M500 365V415M475 390H525" stroke="#f0fff6" strokeOpacity=".65" strokeWidth=".8" />
+        <ellipse cx="500" cy="390" rx="129" ry="48" fill="none" stroke="var(--accent-soft)" strokeOpacity=".4" transform="rotate(-24 500 390)" />
+        <circle cx="500" cy="390" r="61" fill="url(#signal-pearl)" stroke="var(--accent)" strokeOpacity=".6" />
+        <ellipse cx="500" cy="390" rx="129" ry="48" fill="none" stroke="var(--accent)" strokeOpacity=".5" transform="rotate(24 500 390)" />
+        <path d="M500 365V415M475 390H525" stroke="var(--text-primary)" strokeOpacity=".65" strokeWidth=".8" />
       </svg>
       <div className="signal-copy">
         <span className="eyebrow">THE MOMENT YOUR WORLD OPENS UP</span>
@@ -132,8 +133,11 @@ export function HeroJourney({ children }: { children: ReactNode }) {
     <section id="top" ref={root} className={`hero-journey${enabled ? " hero-scroll-enabled" : ""}`} aria-label="108 in motion: a world of possibilities">
       <div className="hero-journey-sticky" ref={stage}>
         <div className="hero hero-orbit-scene section-wrap" ref={outside}>{children}</div>
-        <div className="hero-next-scene" ref={inside}><LivingSignal /></div>
-        <div className="hero-journey-controls"><span>SCROLL TO EXPLORE <ArrowDown size={12} /></span><MotionToggle /></div>
+        <div className="hero-next-scene" ref={inside}>
+          {/* <ConnectedExample /> — architect example saved, hidden at your request. */}
+          <LivingSignal />
+        </div>
+        <div className="hero-journey-controls"><MotionToggle /></div>
       </div>
     </section>
   );

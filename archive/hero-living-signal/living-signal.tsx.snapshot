@@ -1,0 +1,43 @@
+function LivingSignal() {
+  const nodes = [[210, 270], [790, 270], [135, 435], [865, 435], [300, 565], [700, 565]];
+  return (
+    <>
+      <div className="signal-atmosphere" aria-hidden="true" />
+      <div className="signal-floor" aria-hidden="true" />
+      <svg className="living-signal" viewBox="0 0 1000 700" aria-hidden="true">
+        <defs>
+          <radialGradient id="signal-aura"><stop stopColor="var(--accent)" stopOpacity=".28" /><stop offset="1" stopColor="var(--accent)" stopOpacity="0" /></radialGradient>
+          <radialGradient id="signal-pearl" cx=".35" cy=".25"><stop stopColor="var(--text-primary)" /><stop offset=".32" stopColor="var(--accent-soft)" /><stop offset=".7" stopColor="#6c5535" /><stop offset="1" stopColor="var(--bg-primary)" /></radialGradient>
+          <linearGradient id="signal-thread"><stop stopColor="var(--accent)" stopOpacity=".1" /><stop offset=".5" stopColor="var(--accent-soft)" stopOpacity=".9" /><stop offset="1" stopColor="var(--accent)" stopOpacity=".1" /></linearGradient>
+        </defs>
+        <ellipse cx="500" cy="390" rx="310" ry="250" fill="url(#signal-aura)" />
+        <g className="signal-filaments" fill="none" stroke="url(#signal-thread)" strokeWidth=".8">
+          {Array.from({ length: 23 }, (_, i) => {
+            const shift = (i - 11) * 9;
+            return <path key={i} pathLength="1" d={`M${45 + i * 10} ${440 + shift}C260 ${105 + shift} 335 ${650 - shift} 500 390S750 ${90 + shift} ${955 - i * 10} ${440 - shift}`} />;
+          })}
+        </g>
+        <g className="signal-connections" stroke="var(--accent)" strokeOpacity=".5" fill="none">
+          {nodes.map(([x, y], index) => <path key={index} pathLength="1" d={`M500 390Q${x < 500 ? 340 : 660} ${y < 390 ? 230 : 540} ${x} ${y}`} />)}
+        </g>
+        <g className="signal-nodes">
+          {nodes.map(([x, y], index) => <g key={index} transform={`translate(${x} ${y})`}><circle r="19" fill="var(--accent-soft)" fillOpacity=".05" stroke="var(--accent)" strokeOpacity=".3" /><circle r="5" fill={index % 2 ? "var(--accent)" : "var(--text-primary)"} /><circle r="10" fill="none" stroke="var(--accent-soft)" strokeOpacity=".25" /></g>)}
+        </g>
+        <ellipse cx="500" cy="390" rx="129" ry="48" fill="none" stroke="var(--accent-soft)" strokeOpacity=".4" transform="rotate(-24 500 390)" />
+        <circle cx="500" cy="390" r="61" fill="url(#signal-pearl)" stroke="var(--accent)" strokeOpacity=".6" />
+        <ellipse cx="500" cy="390" rx="129" ry="48" fill="none" stroke="var(--accent)" strokeOpacity=".5" transform="rotate(24 500 390)" />
+        <path d="M500 365V415M475 390H525" stroke="var(--text-primary)" strokeOpacity=".65" strokeWidth=".8" />
+      </svg>
+      <div className="signal-copy">
+        <span className="eyebrow">THE MOMENT YOUR WORLD OPENS UP</span>
+        <h2>Good work.<br /><em>Set in motion.</em></h2>
+      </div>
+      <div className="signal-bottom-copy">
+        <p>A story people feel.<br />Connections that carry it further.</p>
+        <a className="quiet-link" href="#story">It begins with you <ArrowUpRight size={16} /></a>
+      </div>
+      <div className="signal-signature" aria-hidden="true"><span>STORY</span><i /><span>CONNECTION</span><i /><span>POSSIBILITY</span></div>
+    </>
+  );
+}
+

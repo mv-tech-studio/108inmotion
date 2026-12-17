@@ -166,13 +166,16 @@ export function SpatialJourney() {
       }
       const t = phase(p, .2, .85);
       const straighten = phase(p, .52, .85);
-      const a = 1 + (680 / window.w * 1.08 - 1) * t;
-      const d = 1 + (height / window.h * 1.08 - 1) * t;
+      const initialScale = matchMedia("(min-width: 1024px)").matches ? .75 : 1;
+      const a = initialScale + (680 / window.w * 1.08 - initialScale) * t;
+      const d = initialScale + (height / window.h * 1.08 - initialScale) * t;
       const b = -d * window.skew / window.w * straighten;
       const cx = window.x + window.w / 2;
       const cy = window.y + window.skew / 2 + window.h / 2;
-      const aimX = cx + (340 - cx) * t;
-      const aimY = cy + (height / 2 - cy) * t + (height - 520) / 2 * (1 - t);
+      const startX = 340 + (cx - 340) * initialScale;
+      const startY = height / 2 + (cy - 260) * initialScale;
+      const aimX = startX + (340 - startX) * t;
+      const aimY = startY + (height / 2 - startY) * t;
       camera.current.setAttribute("transform", `matrix(${a} ${b} 0 ${d} ${aimX - a * cx} ${aimY - b * cx - d * cy})`);
       const root = section.current;
       root.style.setProperty("--window-warmth", String(.22 + phase(p, 0, .2) * .78));

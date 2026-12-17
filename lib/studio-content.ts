@@ -53,11 +53,16 @@ export const PACKAGES = [
   },
 ] as const;
 export type PackageName = (typeof PACKAGES)[number]["name"];
+// Keep both header menus in the same order as the sections on the page.
 export const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Experiences", href: "#experiences" },
-  { label: "Our process", href: "#process" },
-  { label: "Packages", href: "#packages" },
+  { label: "Our story", shortLabel: "Our story", href: "#story", number: "01–03" },
+  { label: "Feel the possibilities", shortLabel: "Possibilities", href: "#experiences", number: "04" },
+  { label: "Our services", shortLabel: "Services", href: "#services", number: "05" },
+  { label: "Automation", shortLabel: "Automation", href: "#automation", number: "06" },
+  { label: "Our reason for moving", shortLabel: "Our reason", href: "#our-reason", number: "—" },
+  { label: "Our process", shortLabel: "Process", href: "#process", number: "07" },
+  { label: "Questions & answers", shortLabel: "Questions", href: "#questions", number: "08" },
+  { label: "Packages", shortLabel: "Packages", href: "#packages", number: "09" },
 ];
 export const FAQS = [
   {

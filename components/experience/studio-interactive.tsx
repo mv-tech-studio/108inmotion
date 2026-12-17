@@ -103,6 +103,34 @@ export function Wordmark() {
 export function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLDivElement>(null);
+  const splashPlayed = useRef(false);
+  const splashAnimations = useRef<Animation[]>([]);
+  const { paused, reduced } = useStudioMotion();
+  useEffect(() => {
+    if (paused || reduced) {
+      splashAnimations.current.forEach(animation => animation.finish());
+      return;
+    }
+    if (splashPlayed.current || !header.current) return;
+    splashPlayed.current = true;
+    splashAnimations.current.push(header.current.animate([
+      { clipPath: "ellipse(0% 100% at 50% 50%)" },
+      { clipPath: "ellipse(76% 100% at 50% 50%)" },
+    ], { duration: 1250, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+    const glow = header.current.querySelector(".header-splash");
+    if (glow) splashAnimations.current.push(glow.animate([
+      { opacity: 0, transform: "scaleX(.01)" },
+      { opacity: .65, transform: "scaleX(.55)", offset: .3 },
+      { opacity: 0, transform: "scaleX(1.7)" },
+    ], { duration: 1450, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }));
+    header.current.querySelectorAll(".brand-link, .desktop-nav, .header-contact, .menu-toggle").forEach(element => {
+      splashAnimations.current.push(element.animate([
+        { opacity: 0, transform: "translateY(5px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ], { duration: 800, delay: 280, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+    });
+  }, [paused, reduced]);
   useEffect(() => {
     if (!open) return;
     const close = (event: KeyboardEvent) => {
@@ -111,7 +139,7 @@ export function Header() {
         toggle.current?.focus();
       }
     };
-    const breakpoint = matchMedia("(min-width: 901px)");
+    const breakpoint = matchMedia("(min-width: 1201px)");
     const resize = () => {
       if (breakpoint.matches) setOpen(false);
     };
@@ -124,7 +152,8 @@ export function Header() {
   }, [open]);
   return (
     <header className="site-header">
-      <div className="header-inner">
+      <div className="header-inner" ref={header} onFocusCapture={() => splashAnimations.current.forEach(animation => animation.finish())}>
+        <span className="header-splash" aria-hidden="true" />
         <a
           href="#top"
           className="brand-link"
@@ -135,8 +164,8 @@ export function Header() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {NAV.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
+            <a key={link.href} href={link.href} aria-label={link.label}>
+              {link.shortLabel}
             </a>
           ))}
         </nav>
@@ -164,11 +193,11 @@ export function Header() {
         aria-label="Mobile navigation"
         hidden={!open}
       >
-        {[...NAV, { label: "Tell us your story", href: "#contact" }].map(
+        {[...NAV, { label: "Tell us your story", href: "#contact", number: "↗" }].map(
           (link) => (
             <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              {link.label}
-              <ArrowUpRight size={18} />
+              <span className="mobile-nav-label"><span className="nav-section-number" aria-hidden="true">{link.number}</span>{link.label}</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           ),
         )}
