@@ -11,6 +11,14 @@ import {
 import { useInView } from "motion/react";
 import { ArrowRight, Check, FileText, Send } from "lucide-react";
 import { useStudioMotion } from "./studio-interactive";
+import {
+  StorySculpture,
+  RoomSculpture,
+  WorkflowSculpture,
+  KnowledgeSculpture,
+  MaterialSculpture,
+  ReleaseSculpture,
+} from "./service-sculptures";
 
 function DemoFrame({ children, name }: { children: ReactNode; name: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -38,6 +46,7 @@ function StoryDemo() {
         <i />
         <span>YOUR STORY / A CLEAR PATH</span>
       </div>
+      <StorySculpture />
       <div className="demo-web-chapters">
         {[
           {
@@ -148,6 +157,12 @@ function PendulumDemo() {
         }}
         aria-hidden="true"
       >
+        <div className="pendulum-dial">
+          {Array.from({ length: 13 }, (_, i) => (
+            <i key={i} style={{ "--tick": i } as CSSProperties} />
+          ))}
+          <span>IDEA → EXPERIENCE</span>
+        </div>
         <span className="pendulum-axis" />
         <div className="demo-pendulum-arm" ref={arm}>
           <span />
@@ -169,64 +184,7 @@ function RoomDemo() {
   return (
     <>
       <div className="demo-room-view">
-        <svg
-          viewBox="0 0 500 270"
-          className="demo-cutaway"
-          style={{ transform: `perspective(850px) rotateY(${angle}deg)` }}
-          role="img"
-          aria-label="A warm cutaway room with a large rectangular table and a lit window"
-        >
-          <path
-            d="M70 178L242 252L436 164L262 91Z"
-            fill="#9e8356"
-            stroke="#dec28c"
-          />
-          <path d="M70 178V36L262 115V251" fill="#252b23" stroke="#b49a6c" />
-          <path
-            d="M262 115L436 30V164L262 251Z"
-            fill="#35382a"
-            stroke="#b49a6c"
-          />
-          <path
-            d="M302 111V70L387 45V117L302 155Z"
-            fill="#dfbf81"
-            stroke="#f8dfab"
-            strokeWidth="3"
-          />
-          <path
-            d="M343 59V136M302 110L387 80"
-            stroke="#675735"
-            strokeWidth="3"
-          />
-          <path
-            d="M302 155L387 117L283 217L188 187Z"
-            fill="#e0be78"
-            opacity=".19"
-          />
-          <path
-            d="M122 136L243 84L351 128L231 184Z"
-            fill="#bb9665"
-            stroke="#f1d29b"
-          />
-          <path
-            d="M122 136V147L231 195V184M231 195L351 139V128"
-            fill="#6d5536"
-            stroke="#c5a371"
-          />
-          <path
-            d="M137 151V187M333 148V184M232 195V229"
-            stroke="#947144"
-            strokeWidth="7"
-          />
-          <path d="M217 116L251 103L274 112L241 127Z" fill="#e6d7b4" />
-          <path d="M160 76V45L190 57V88Z" fill="#caa779" stroke="#e1c38f" />
-          <path
-            d="M399 172V139M387 143Q381 109 396 118Q413 105 411 132Z"
-            fill="#727b4b"
-            stroke="#b8ad74"
-          />
-          <path d="M70 178L242 252L436 164" fill="none" stroke="#ecd2a0" />
-        </svg>
+        <RoomSculpture angle={angle} />
       </div>
       <label className="demo-range-label" htmlFor="service-room-view">
         Change your viewpoint <span>{angle}°</span>
@@ -249,6 +207,7 @@ function AutomationDemo() {
   const [sent, setSent] = useState(false);
   return (
     <>
+      <WorkflowSculpture sent={sent} />
       <div className="demo-sample-enquiry">
         <span>BRIDAL TRIAL / SAMPLE ENQUIRY</span>
         <strong>“Can we book a trial for next month?”</strong>
@@ -309,6 +268,7 @@ function AssistantDemo() {
   const [q, setQ] = useState(0);
   return (
     <>
+      <KnowledgeSculpture question={q} />
       <div
         className="demo-question-options"
         role="group"
@@ -349,9 +309,8 @@ function AssistantDemo() {
         </div>
       </div>
       <p id="service-demo-source" tabIndex={-1} className="demo-footnote">
-        Illustrative studio guide, highlighted above. These are prepared sample
-        answers, not a live AI assistant. For care practices, this example
-        covers service information, not clinical advice.
+        Prepared sample answers from the illustrative studio guide above. Your
+        own assistant would use your approved sources.
       </p>
     </>
   );
@@ -367,6 +326,7 @@ function ProductDemo() {
       </div>
       <div className="demo-finish-layout">
         <div className={`demo-material material-${finish.toLowerCase()}`}>
+          <MaterialSculpture finish={finish} />
           <span>
             {finish}
             <small>MATERIAL PREVIEW</small>
@@ -415,6 +375,7 @@ function MvpDemo() {
   const [stage, setStage] = useState(0);
   return (
     <>
+      <ReleaseSculpture stage={stage} />
       <div className="demo-mvp-stage">
         <Image
           src="/assets/cards/Booking%20App%20From%20Blueprint%20to%20Gold.png"

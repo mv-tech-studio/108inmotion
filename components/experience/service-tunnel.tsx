@@ -1,5 +1,8 @@
 "use client";
 
+// @refresh reset
+// Remount this scroll scene during development edits to discard stale hook state.
+
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { ServiceDemo } from "./service-demos";
@@ -29,7 +32,7 @@ export function ServiceTunnel({ services }: { services: Service[] }) {
     () => false,
   );
   const layout = desktop && !reduced;
-  const enabled = layout && !paused;
+  const enabled = !reduced && !paused;
 
   useEffect(() => {
     const element = root.current;
@@ -53,15 +56,17 @@ export function ServiceTunnel({ services }: { services: Service[] }) {
         );
         chapter.style.setProperty(
           "--service-x",
-          `${(1 - enter) * Math.min(innerWidth * 0.25, 280) - leave * 55}px`,
+          `${(1 - enter) * Math.min(innerWidth * (desktop ? 0.25 : 0.16), 280) - (desktop ? leave * 55 : 0)}px`,
         );
         chapter.style.setProperty(
           "--service-scale",
-          String(0.87 + enter * 0.13 - leave * 0.07),
+          String(
+            desktop ? 0.87 + enter * 0.13 - leave * 0.07 : 0.96 + enter * 0.04,
+          ),
         );
         chapter.style.setProperty(
           "--service-turn",
-          `${-12 * (1 - enter) + leave * 4}deg`,
+          `${(desktop ? -12 : -5) * (1 - enter) + (desktop ? leave * 4 : 0)}deg`,
         );
         chapter.style.setProperty(
           "--service-light",
@@ -74,12 +79,26 @@ export function ServiceTunnel({ services }: { services: Service[] }) {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(paint);
     };
-    const observer = new ResizeObserver(schedule);
-    chapters.forEach((chapter) => observer.observe(chapter));
+    const measure = () => {
+      const heights = chapters.map(
+        (chapter) =>
+          chapter.querySelector<HTMLElement>(".service-tunnel-panel")
+            ?.offsetHeight ?? 600,
+      );
+      chapters.forEach((chapter, i) =>
+        chapter.style.setProperty("--service-panel-height", `${heights[i]}px`),
+      );
+      schedule();
+    };
+    const observer = new ResizeObserver(measure);
+    chapters.forEach((chapter) => {
+      const panel = chapter.querySelector(".service-tunnel-panel");
+      if (panel) observer.observe(panel);
+    });
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
     document.addEventListener("visibilitychange", schedule);
-    schedule();
+    measure();
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -87,11 +106,17 @@ export function ServiceTunnel({ services }: { services: Service[] }) {
       removeEventListener("resize", schedule);
       document.removeEventListener("visibilitychange", schedule);
       chapters.forEach((chapter) => {
-        chapter.removeAttribute("style");
+        // Keep measured height so pausing does not move the sticky reading position.
+        [
+          "--service-x",
+          "--service-scale",
+          "--service-turn",
+          "--service-light",
+        ].forEach((property) => chapter.style.removeProperty(property));
         delete chapter.dataset.phase;
       });
     };
-  }, [enabled, services.length]);
+  }, [enabled, desktop, services.length]);
 
   return (
     <section
