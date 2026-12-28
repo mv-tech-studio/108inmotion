@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
 import { IdentityProvider } from "@/context/identity-provider";
+import { StudioShell } from "@/components/experience/studio-interactive";
 import { supabase } from "@/lib/supabase";
 import type { IdentityProfile } from "@/lib/supabase";
+import { readPublication } from "@/lib/site-control/server";
+import { effectiveTheme, EMPTY_PUBLICATION } from "@/lib/site-control/core";
+import { themeVariables } from "@/lib/site-control/theme";
+import { SiteControlProvider } from "@/context/site-control";
 
 const geistSans = localFont({
-  src: "./fonts/geist.ttf",
+  src: "./fonts/geist.woff2",
   variable: "--font-geist-sans",
   weight: "100 900",
   display: "swap",
@@ -14,11 +20,20 @@ const geistSans = localFont({
 
 const fraunces = localFont({
   src: [
-    { path: "./fonts/fraunces-normal.ttf", weight: "400 600", style: "normal" },
-    { path: "./fonts/fraunces-italic.ttf", weight: "400 600", style: "italic" },
+    {
+      path: "./fonts/fraunces-normal.woff2",
+      weight: "400 600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/fraunces-italic.woff2",
+      weight: "400 600",
+      style: "italic",
+    },
   ],
   variable: "--font-fraunces",
   display: "swap",
+  preload: true,
 });
 
 const SITE_URL = "https://studio.mvsingh.in";
@@ -103,12 +118,24 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const identity = await getIdentityProfile();
+  const [identity, publication] = await Promise.all([
+    getIdentityProfile(),
+    readPublication("studio", true),
+  ]);
+  const theme = effectiveTheme(publication?.config ?? EMPTY_PUBLICATION);
 
   return (
     <html
       lang="en"
       data-theme="dark"
+      data-site-theme={theme?.id ?? "original"}
+      data-site-mode={theme?.mode ?? "dark"}
+      style={
+        {
+          ...themeVariables(theme),
+          colorScheme: theme?.mode ?? "dark",
+        } as CSSProperties
+      }
       className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
     >
       <head>
@@ -118,7 +145,11 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <IdentityProvider initial={identity}>{children}</IdentityProvider>
+        <IdentityProvider initial={identity}>
+          <SiteControlProvider initial={publication}>
+            <StudioShell>{children}</StudioShell>
+          </SiteControlProvider>
+        </IdentityProvider>
       </body>
     </html>
   );

@@ -1,5 +1,8 @@
 "use client";
 
+import { StudioNumerals, StudioSpark } from "./studio-wordmark";
+import { StudioLink } from "./studio-link";
+import { jumpToStudioAnchor, useActiveStudioSection } from "./studio-navigation";
 import {
   createContext,
   useContext,
@@ -27,13 +30,20 @@ import {
   X,
 } from "lucide-react";
 import { useIdentity } from "@/context/identity";
-import { supabase, type EcosystemProject } from "@/lib/supabase";
+import type { EcosystemProject } from "@/lib/supabase";
 import { NAV, PACKAGES, type PackageName } from "@/lib/studio-content";
 import { sceneSvg as architectureSvg } from "./architect-svg";
 import { sceneSvg as physicsSvg } from "./educator-svg";
 import { createArchitectScene, createEducatorScene } from "./scene-renderers";
 
 import { MotionDirector } from "./motion-director";
+import { MetallicPackages } from "./metallic-packages";
+import type { PackageCurrency } from "@/lib/package-pricing";
+import { ENQUIRY_STARTERS, addEnquiryStarter } from "@/lib/contact-enquiries";
+import { CampaignLayer } from "@/components/site-control/campaign-layer";
+import { useSiteControl } from "@/context/site-control";
+import { PACKAGE_ESTIMATES } from "@/lib/studio-content";
+import { effectivePublication, salePrice } from "@/lib/site-control/core";
 
 const EMAIL = "hello@mvsingh.in";
 const MotionContext = createContext({
@@ -64,8 +74,9 @@ export function StudioShell({ children }: { children: ReactNode }) {
     <MotionContext.Provider
       value={{ paused, reduced, toggle: () => setPaused((value) => !value) }}
     >
-      <div className={`studio-site${paused ? " motion-paused" : ""}`}>
+      <div className={`studio-site${paused ? " motion-paused" : ""}`} data-appearance={paused || reduced ? "static" : "dynamic"}>
         <MotionDirector paused={paused} reduced={reduced} />
+        <CampaignLayer paused={paused} reduced={reduced} />
         {children}
       </div>
     </MotionContext.Provider>
@@ -73,11 +84,28 @@ export function StudioShell({ children }: { children: ReactNode }) {
 }
 
 export function MotionToggle() {
-  const { paused, toggle } = useStudioMotion();
+  const { paused, reduced, toggle } = useStudioMotion();
+  if (reduced) return <span className="motion-toggle motion-still-label">Still version · reduced motion</span>;
+  const changeVersion = () => {
+    const journey = document.querySelector<HTMLElement>(".hero-journey");
+    const signal = journey?.querySelector<HTMLElement>(".hero-next-scene");
+    const wasSignal = paused ? !!signal && signal.getBoundingClientRect().top < innerHeight * .6 : journey?.dataset.scene === "signal";
+    toggle();
+    requestAnimationFrame(() => {
+      if (!journey) return;
+      const offset = document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 90;
+      const top = scrollY + journey.getBoundingClientRect().top;
+      const stage = journey.querySelector<HTMLElement>(".hero-journey-sticky");
+      const destination = paused
+        ? top + (wasSignal ? Math.max(0, journey.offsetHeight - (stage?.offsetHeight ?? innerHeight)) * .98 : 0)
+        : wasSignal && signal ? scrollY + signal.getBoundingClientRect().top - offset : top;
+      scrollTo({top: destination, behavior: "instant"});
+    });
+  };
   return (
-    <button className="motion-toggle" aria-pressed={paused} onClick={toggle}>
+    <button className="motion-toggle" aria-pressed={paused} onClick={changeVersion}>
       {paused ? <Play size={14} /> : <Pause size={14} />}
-      {paused ? "Resume motion" : "Pause motion"}
+      {paused ? "Play animated version" : "View still version"}
     </button>
   );
 }
@@ -86,10 +114,8 @@ export function Wordmark() {
   return (
     <span className="wordmark">
       <span className="wordmark-number">
-        108
-        <span className="wordmark-spark" aria-hidden="true">
-          ✳
-        </span>
+        <span className="sr-only">108</span><StudioNumerals />
+        <span className="wordmark-spark" aria-hidden="true"><StudioSpark /></span>
       </span>
       <span className="wordmark-name">
         in
@@ -101,8 +127,11 @@ export function Wordmark() {
 }
 
 export function Header() {
+  const activeSection = useActiveStudioSection();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLDialogElement>(null);
+  const navigationDestination = useRef<string | null>(null);
   const header = useRef<HTMLDivElement>(null);
   const splashPlayed = useRef(false);
   const splashAnimations = useRef<Animation[]>([]);
@@ -132,50 +161,48 @@ export function Header() {
     });
   }, [paused, reduced]);
   useEffect(() => {
-    if (!open) return;
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        toggle.current?.focus();
-      }
-    };
+    const dialog = navigation.current;
+    if (!dialog) return;
+    if (!open) { if (dialog.open) dialog.close(); return; }
+    dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const breakpoint = matchMedia("(min-width: 1201px)");
-    const resize = () => {
-      if (breakpoint.matches) setOpen(false);
-    };
-    document.addEventListener("keydown", close);
+    const resize = () => { if (breakpoint.matches) setOpen(false); };
     breakpoint.addEventListener("change", resize);
     return () => {
-      document.removeEventListener("keydown", close);
+      document.body.style.overflow = previousOverflow;
       breakpoint.removeEventListener("change", resize);
+      dialog.close();
     };
   }, [open]);
   return (
     <header className="site-header">
       <div className="header-inner" ref={header} onFocusCapture={() => splashAnimations.current.forEach(animation => animation.finish())}>
         <span className="header-splash" aria-hidden="true" />
-        <a
+        <StudioLink
           href="#top"
           className="brand-link"
           aria-label="108 in motion home"
           onClick={() => setOpen(false)}
         >
           <Wordmark />
-        </a>
+        </StudioLink>
         <nav className="desktop-nav" aria-label="Main navigation">
           {NAV.map((link) => (
-            <a key={link.href} href={link.href} aria-label={link.label}>
+            <StudioLink key={link.href} href={link.href} aria-label={link.label} aria-current={activeSection === link.id ? "location" : undefined}>
               {link.shortLabel}
-            </a>
+            </StudioLink>
           ))}
         </nav>
-        <a
+        <StudioLink
           className="header-contact"
+          aria-current={activeSection === "contact" ? "location" : undefined}
           href="#contact"
           onClick={() => setOpen(false)}
         >
           Tell us your story <ArrowUpRight size={16} />
-        </a>
+        </StudioLink>
         <button
           ref={toggle}
           className="menu-toggle"
@@ -184,24 +211,31 @@ export function Header() {
           aria-controls="mobile-navigation"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          <span className="menu-button-label">Menu</span><Menu size={20} aria-hidden="true" />
         </button>
       </div>
-      <nav
-        id="mobile-navigation"
-        className="mobile-nav"
-        aria-label="Mobile navigation"
-        hidden={!open}
-      >
-        {[...NAV, { label: "Tell us your story", href: "#contact", number: "↗" }].map(
-          (link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              <span className="mobile-nav-label"><span className="nav-section-number" aria-hidden="true">{link.number}</span>{link.label}</span>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          ),
-        )}
-      </nav>
+      <dialog ref={navigation} className="studio-navigation-dialog" aria-label="Explore the studio" onKeyDown={event => {
+        if(event.key !== "Tab") return;
+        const links = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),[tabindex="0"]')).filter(element => element.getClientRects().length);
+        if (!links.length) return;
+        const current = links.indexOf(event.currentTarget.ownerDocument.activeElement as HTMLElement);
+        event.preventDefault();
+        links[(current + (event.shiftKey ? -1 : 1) + links.length) % links.length]?.focus();
+      }} onCancel={() => setOpen(false)} onClose={() => {setOpen(false); const destination = navigationDestination.current; navigationDestination.current = null; if(destination) jumpToStudioAnchor(destination, true, true); else toggle.current?.focus({preventScroll: true});}}>
+        <div className="navigation-screen-top">
+          <StudioLink href="#top" aria-label="108 in motion home" onClick={event => {event.preventDefault();navigationDestination.current="#top";setOpen(false);}}><Wordmark /></StudioLink>
+          <button className="navigation-screen-close" onClick={() => setOpen(false)} aria-label="Close navigation"><span>Close</span><X size={20} aria-hidden="true" /></button>
+        </div>
+        <div className="navigation-screen-body">
+          <div className="navigation-screen-note"><span className="eyebrow">A WORLD IN MOTION</span><p>Find your<br /><em>next beginning.</em></p><span className="navigation-watermark" aria-hidden="true">108✳</span></div>
+          <nav id="mobile-navigation" className="mobile-nav navigation-screen-links" aria-label="Mobile navigation">
+            {NAV.map(link => <StudioLink key={link.href} href={link.href} aria-current={activeSection === link.id ? "location" : undefined} onClick={event => {event.preventDefault();navigationDestination.current=link.href;setOpen(false);}}>
+              <span className="mobile-nav-label"><span className="nav-section-number" aria-hidden="true">{link.number}</span><span>{link.label}</span></span><ArrowUpRight size={24} aria-hidden="true" />
+            </StudioLink>)}
+          </nav>
+        </div>
+        <div className="navigation-screen-footer"><a href={`mailto:${EMAIL}`}>{EMAIL}<ArrowUpRight size={16} aria-hidden="true" /></a><span>PUNJAB, INDIA<br />OPEN TO EVERYWHERE</span></div>
+      </dialog>
     </header>
   );
 }
@@ -452,16 +486,16 @@ export function SelectedWork() {
   const [projects, setProjects] = useState<EcosystemProject[]>([]);
   useEffect(() => {
     let cancelled = false;
-    supabase
+    import("@/lib/supabase").then(({ supabase }) => supabase
       .from("ecosystem_projects")
       .select("*")
       .eq("username", process.env.NEXT_PUBLIC_OWNER_USERNAME ?? "mvsingh")
       .eq("is_public", true)
       .order("ord")
-      .limit(4)
+      .limit(4))
       .then(({ data }) => {
         if (!cancelled) setProjects((data as EcosystemProject[]) ?? []);
-      });
+      }).catch(() => { /* This optional gallery must not block the page. */ });
     return () => {
       cancelled = true;
     };
@@ -487,14 +521,14 @@ export function SelectedWork() {
             <h3>{project.title}</h3>
             <p>{project.description || project.tagline}</p>
             {(project.live_url || project.code_url) && (
-              <a
+              <StudioLink
                 className="quiet-link"
                 href={project.live_url || project.code_url!}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Explore project <ArrowUpRight size={17} />
-              </a>
+              </StudioLink>
             )}
           </article>
         ))}
@@ -503,12 +537,31 @@ export function SelectedWork() {
   );
 }
 
-export function PackageContact() {
+export function PackageContact({ children }: { children?: ReactNode }) {
+  const { publication, preview } = useSiteControl();
+  const { paused, reduced } = useStudioMotion();
+  const [currency, setCurrency] = useState<PackageCurrency>("INR");
   const [selected, setSelected] = useState<PackageName | "">("");
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState("");
+  const [draft, setDraft] = useState("");
+  const [starter, setStarter] = useState("");
+  const [formStatus, setFormStatus] = useState<"idle" | "success" | "error">("idle");
+  const submitting = useRef(false);
   const { identity } = useIdentity();
   const select = useRef<HTMLSelectElement>(null);
+  function applyStarter(example: (typeof ENQUIRY_STARTERS)[number]) {
+    const next = addEnquiryStarter(draft, example.message);
+    if (next.length > 5000) {
+      setFormStatus("error");
+      setMessage("Your message is nearly full. Shorten it before adding another example.");
+      return;
+    }
+    setDraft(next);
+    setStarter(example.id);
+    setMessage("Example added below. Make it yours before sending.");
+    setFormStatus("idle");
+  }
   function choose(name: PackageName) {
     setSelected(name);
     requestAnimationFrame(() => {
@@ -517,42 +570,69 @@ export function PackageContact() {
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending) return;
+    if (preview) {
+      setFormStatus("idle");
+      setMessage("This is a private preview. No enquiry will be sent.");
+      return;
+    }
+    if (submitting.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     if (data.get("website_url")) return;
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const enquiryText = String(data.get("message") || "").trim();
+    if (!name || !email || !enquiryText) {
+      setFormStatus("error");
+      setMessage("Please add your name, email, and a little about what you need.");
+      return;
+    }
+    submitting.current = true;
     setSending(true);
     setMessage("");
+    setFormStatus("idle");
     try {
+      const { supabase } = await import("@/lib/supabase");
+      const activeCampaign = effectivePublication(publication).campaign;
+      const percent = selected ? activeCampaign?.discounts[selected] ?? 0 : 0;
+      const price = selected ? salePrice(publication.prices[selected] ?? PACKAGE_ESTIMATES[selected], percent) : null;
+      const offer = selected && percent && activeCampaign && price
+        ? `Event: ${activeCampaign.title} (${activeCampaign.id})\nDiscount: ${percent}%\nBase INR estimate after discount: ${price.min}–${price.max}\n` : "";
       const { error } = await supabase
         .from("contact_submissions")
         .insert({
-          name: String(data.get("name")).trim(),
-          email: String(data.get("email")).trim(),
+          name,
+          email,
           project_role: String(data.get("business_type") || "").trim() || null,
-          message: `${selected ? `Package interest: ${selected}\n\n` : ""}${String(data.get("message")).trim()}`,
+          message: `${selected ? `Package interest: ${selected}\nPricing currency: ${currency} (${currency === "INR" ? "India" : "International"} estimates)\n${offer}\n` : ""}${enquiryText}`,
           source: "studio",
         });
       if (error) throw error;
+      setFormStatus("success");
       setMessage(
         "Your story is in good hands. Thanks for reaching out—we’ll be in touch soon.",
       );
       form.reset();
       setSelected("");
+      setDraft("");
+      setStarter("");
     } catch {
+      setFormStatus("error");
       setMessage(`Your message couldn’t be sent. Please email us at ${EMAIL}.`);
     } finally {
+      submitting.current = false;
       setSending(false);
     }
   }
   return (
     <>
+      <div id="pricing" data-studio-section="pricing">
       <section
         id="packages"
         className="packages-section section-wrap section-space"
       >
         <div className="section-heading">
-          <span className="eyebrow">09 / ROOM TO GROW</span>
+          <span className="eyebrow">07 / ROOM TO GROW</span>
           <div className="heading-row">
             <h2>
               A beginning.
@@ -565,46 +645,11 @@ export function PackageContact() {
             </p>
           </div>
         </div>
-        <div className="package-grid">
-          {PACKAGES.map((pack, index) => (
-            <article
-              key={pack.name}
-              className={`package-card package-${pack.name.toLowerCase()}`}
-            >
-              <div className="package-top">
-                <span>0{index + 1}</span>
-                <span className="package-gem" aria-hidden="true">
-                  ◇
-                </span>
-              </div>
-              <h3>{pack.name}</h3>
-              <p className="package-label">{pack.label}</p>
-              <p className="package-description">{pack.description}</p>
-              <p className="package-scope">{pack.scope}</p>
-              <ul>
-                {pack.includes.map((item) => (
-                  <li key={item}>
-                    <Check size={14} aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                className="package-action"
-                href="#contact"
-                onClick={() => choose(pack.name)}
-                aria-label={`Discuss ${pack.name} package`}
-              >
-                Discuss {pack.name}
-                <ArrowUpRight size={17} />
-              </a>
-            </article>
-          ))}
-        </div>
+        <MetallicPackages onChoose={choose} motionOff={paused || reduced} currency={currency} onCurrencyChange={setCurrency} />
         <div className="package-note">
           <p>
             <strong>
-              Advanced = SEO + GEO + customer communication/query system.
+              Advanced includes SEO, GEO, and enquiry management.
             </strong>{" "}
             Silver includes basic technical search foundations; Gold adds deeper
             content and discovery work.
@@ -616,51 +661,72 @@ export function PackageContact() {
           </p>
         </div>
       </section>
-      <section id="contact" className="contact-section section-wrap">
+      </div>
+      <div id="contact" data-studio-section="contact">
+      <section id="contact-form" className="contact-section contact-guided section-wrap" aria-labelledby="contact-title">
         <div className="contact-intro">
           <span className="eyebrow">
             <span className="status-dot" /> GOOD WORK DESERVES TO BE SEEN
           </span>
-          <h2>
+          <h2 id="contact-title">
             Tell us
             <br />
             your <em>story.</em>
           </h2>
           <p>
-            What makes your work yours? What do you want to put into the world?
-            Let’s work out what you need to get there.
+            A first website. A better way to work. An idea you’re still figuring
+            out. Tell us where you are, and we’ll find a starting point together.
           </p>
-          <a className="contact-email" href={`mailto:${EMAIL}`}>
+          <div className="enquiry-starters" aria-labelledby="enquiry-starters-title">
+            <span className="eyebrow">A LITTLE HELP GETTING STARTED</span>
+            <h3 id="enquiry-starters-title">What’s on your mind?</h3>
+            <p>Choose an example to add it to your message. You can edit every word.</p>
+            <div className="enquiry-starter-grid">
+              {ENQUIRY_STARTERS.map(example => (
+                <button key={example.id} type="button" disabled={sending} aria-pressed={starter === example.id} aria-controls="enquiry-message" onClick={() => applyStarter(example)}>
+                  <span>{example.label}<ArrowUpRight size={14} aria-hidden="true" /></span>
+                  <small>{example.question}</small>
+                </button>
+              ))}
+            </div>
+            <p className="enquiry-starter-feedback" role="status">
+              {starter && <>Example added. <a href="#enquiry-message">Edit your message below <ArrowUpRight size={12} aria-hidden="true" /></a></>}
+            </p>
+          </div>
+          <StudioLink className="contact-email" href={`mailto:${EMAIL}`}>
             {EMAIL}
             <ArrowUpRight size={18} />
-          </a>
+          </StudioLink>
           <div className="contact-socials">
             {identity?.instagram_url && (
-              <a
+              <StudioLink
                 href={identity.instagram_url}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Instagram <ArrowUpRight size={12} />
-              </a>
+              </StudioLink>
             )}
             {identity?.linkedin_url && (
-              <a
+              <StudioLink
                 href={identity.linkedin_url}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 LinkedIn <ArrowUpRight size={12} />
-              </a>
+              </StudioLink>
             )}
             <span>Punjab, India. Open to everywhere.</span>
           </div>
         </div>
-        <form className="contact-form" onSubmit={submit} aria-busy={sending}>
+        <form className="contact-form enquiry-form" onSubmit={submit} aria-busy={sending} aria-labelledby="enquiry-form-title">
+          <input type="hidden" name="pricing_currency" value={currency} />
           <div className="form-heading">
-            <span>LET’S START WITH YOU</span>
+            <div><span>THE NEXT CHAPTER</span><h3 id="enquiry-form-title">A little about you.<br /><em>A little about what’s next.</em></h3></div>
             <Sparkles size={18} />
           </div>
+          <p className="enquiry-form-intro">No perfect brief needed. Your name, an email, and an idea are enough to begin.</p>
+          <fieldset disabled={sending} className="enquiry-fields">
           <div className="form-row">
             <label>
               Your name
@@ -685,7 +751,7 @@ export function PackageContact() {
             </label>
           </div>
           <label>
-            Your work or business
+            <span>Your work or business <span className="optional-label">Optional</span></span>
             <input
               name="business_type"
               placeholder="Your practice, business, or independent project"
@@ -693,7 +759,7 @@ export function PackageContact() {
             />
           </label>
           <label>
-            A package in mind? <span className="optional-label">Optional</span>
+            <span>A package in mind? <span className="optional-label">Optional</span></span>
             <select
               ref={select}
               name="package"
@@ -711,14 +777,19 @@ export function PackageContact() {
             </select>
           </label>
           <label>
-            Your story & what’s next
+            <span>Your story & what’s next</span>
             <textarea
+              id="enquiry-message"
               name="message"
               required
-              rows={4}
-              placeholder="What makes your work different, and what would you like to achieve?"
+              rows={7}
+              value={draft}
+              onChange={event => { setDraft(event.target.value); setStarter(""); }}
+              aria-describedby="enquiry-message-help"
+              placeholder="Tell us about your work, what you’d like to change, or the idea you want to explore…"
               maxLength={5000}
             />
+            <span id="enquiry-message-help" className="enquiry-field-help">If you know them, add your current website, goals, or ideal timing. It’s fine if you don’t.</span>
           </label>
           <label className="form-trap" aria-hidden="true">
             Leave this empty
@@ -729,15 +800,19 @@ export function PackageContact() {
             disabled={sending}
             type="submit"
           >
-            {sending ? "Sending your story…" : "Put it in motion"}
+            {sending ? "Sending your enquiry…" : "Let’s start a conversation"}
             <ArrowUpRight size={18} />
           </button>
-          <p className="form-message" role="status">
+          </fieldset>
+          <p className="enquiry-privacy">We’ll use your details to respond to this enquiry.</p>
+          <p className={`form-message enquiry-status enquiry-status-${formStatus}`} role={formStatus === "error" ? "alert" : "status"}>
             {message ||
               "The beginning of a conversation. No commitment needed."}
           </p>
         </form>
       </section>
+      {children}
+      </div>
     </>
   );
 }

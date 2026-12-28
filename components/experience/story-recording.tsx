@@ -48,12 +48,12 @@ export function StoryRecording({ name, title, active, expanded }: { name: string
   }, [shouldPlay]);
 
   return <div ref={root} className="story-recording">
-    <video key={clip} ref={video} src={loaded ? `${path}.mp4` : undefined} poster={`${path}.jpg`} width={name === "animation-studio" ? 672 : name === "design-studio" ? 932 : device ? 1136 : 628} height={name === "animation-studio" ? 478 : name === "design-studio" ? 710 : device ? 780 : 446} muted loop playsInline preload="none" controls={expanded} aria-label={`${title} recorded website walkthrough (silent)`} onPlay={event => { if (paused) event.currentTarget.pause(); else setPlaying(true); }} onPause={() => setPlaying(false)} onError={() => setFailed(true)}>
+    <video key={clip} ref={video} src={loaded ? `${path}.mp4` : undefined} poster={loaded ? `${path}.jpg` : undefined} width={name === "animation-studio" ? 672 : name === "design-studio" ? 932 : device ? 1136 : 628} height={name === "animation-studio" ? 478 : name === "design-studio" ? 710 : device ? 780 : 446} muted loop playsInline preload="none" controls={expanded} aria-label={`${title} recorded website walkthrough (silent)`} onPlay={event => { if (paused) event.currentTarget.pause(); else setPlaying(true); }} onPause={() => setPlaying(false)} onError={() => setFailed(true)}>
       Your browser cannot play this website recording.
     </video>
     <div className="story-recording-tools">
       <span>RECORDED WALKTHROUGH</span>
-      {name === "jewellery" && <button type="button" onClick={() => { setDevice(value => !value); setFailed(false); }} aria-label={`Show ${device ? "full website" : "device presentation"} recording`}>{device ? "FULL WEBSITE" : "DEVICE VIEW"}</button>}
+      {name === "jewellery" && <button type="button" onClick={() => { setDevice(value => !value); setFailed(false); }} aria-label={`${device ? "Full website" : "Device view"}: ${title} recording`}>{device ? "FULL WEBSITE" : "DEVICE VIEW"}</button>}
       <button type="button" disabled={paused || failed} aria-label={`${playing ? "Pause" : "Play"} ${title} recording`} onClick={() => setChoice(!playing)}>{playing ? <Pause size={12} /> : <Play size={12} />}<span>{playing ? "PAUSE" : "PLAY"}</span></button>
     </div>
     {failed && <p className="story-recording-error">Preview unavailable. <a href={`${path}.mp4`}>Open the recording</a>.</p>}

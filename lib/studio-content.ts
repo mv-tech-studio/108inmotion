@@ -20,7 +20,7 @@ export const PACKAGES = [
     includes: [
       "Everything in Silver",
       "SEO & GEO strategy and content",
-      "Customer communication / query system",
+      "Enquiry inbox and customer communication tools",
       "Search visibility review",
     ],
     scope: "Website + Advanced",
@@ -53,17 +53,15 @@ export const PACKAGES = [
   },
 ] as const;
 export type PackageName = (typeof PACKAGES)[number]["name"];
-// Keep both header menus in the same order as the sections on the page.
-export const NAV = [
-  { label: "Our story", shortLabel: "Our story", href: "#story", number: "01–03" },
-  { label: "Feel the possibilities", shortLabel: "Possibilities", href: "#experiences", number: "04" },
-  { label: "Our services", shortLabel: "Services", href: "#services", number: "05" },
-  { label: "Automation", shortLabel: "Automation", href: "#automation", number: "06" },
-  { label: "Our reason for moving", shortLabel: "Our reason", href: "#our-reason", number: "—" },
-  { label: "Our process", shortLabel: "Process", href: "#process", number: "07" },
-  { label: "Questions & answers", shortLabel: "Questions", href: "#questions", number: "08" },
-  { label: "Packages", shortLabel: "Packages", href: "#packages", number: "09" },
-];
+// Initial project estimates in INR. International estimates use twice this base.
+export const PACKAGE_ESTIMATES: Record<PackageName, { min: number; max: number }> = {
+  Silver: { min: 10_000, max: 20_000 },
+  Gold: { min: 20_000, max: 40_000 },
+  Diamond: { min: 40_000, max: 60_000 },
+  Platinum: { min: 75_000, max: 100_000 },
+};
+// The header and legacy redirects share the same section destinations.
+export { STUDIO_NAV as NAV } from "./studio-routes";
 export const FAQS = [
   {
     question: "Is this only for businesses?",
@@ -78,7 +76,7 @@ export const FAQS = [
   {
     question: "What are SEO and GEO?",
     answer:
-      "SEO helps search engines discover and understand your pages. GEO focuses on making your information clear, accessible, and credible for AI search experiences, including ChatGPT search. Both depend on useful content and sound technical foundations. Rankings, citations, and recommendations are never guaranteed.",
+      "SEO (search engine optimisation) helps search engines discover and understand your pages. GEO (generative engine optimisation) makes your information clear, accessible, and credible for AI search experiences, including ChatGPT search. Both depend on useful content and sound technical foundations. Rankings, citations, and recommendations are never guaranteed.",
   },
   {
     question: "How is custom software different from a website?",
@@ -93,7 +91,7 @@ export const FAQS = [
   {
     question: "Do I need to provide photos or video?",
     answer:
-      "Your own projects, process, and people make the strongest material. We help plan the shots and content. For an architectural sequence, steady wide views, a doorway or window approach, an interior view, and close details work well. We can begin with illustrations while your footage is being prepared.",
+      "Photos and video of your own work, process, and people make the strongest material. We help you plan what to capture, from project details and product views to lessons or a look inside your studio. We can begin with illustrations while your original material is being prepared.",
   },
   {
     question: "What is included after launch?",

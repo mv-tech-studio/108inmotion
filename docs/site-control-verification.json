@@ -1,0 +1,596 @@
+{
+  "scope": "Studio only; reusable registry. Manual activation and stop. No public publications created.",
+  "database": {
+    "studio": true,
+    "portfolio": false,
+    "migrations": ["20261225000000", "20261225000001", "20261225000002"],
+    "publications": 0
+  },
+  "editors": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/tech",
+      "overflow": false,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/site-control",
+      "overflow": false,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/tech/queries",
+      "overflow": false,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/tech/edit",
+      "overflow": false,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/identity",
+      "overflow": false,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/projects",
+      "overflow": false,
+      "violations": [],
+      "modalViolations": [],
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/services",
+      "overflow": false,
+      "violations": [],
+      "modalViolations": [],
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/blogs",
+      "overflow": false,
+      "violations": [],
+      "modalViolations": [],
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "path": "/forge/vision",
+      "overflow": false,
+      "violations": [],
+      "modalViolations": [],
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/tech",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/site-control",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/tech/queries",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/tech/edit",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/identity",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/projects",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/services",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/blogs",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "path": "/forge/vision",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/tech",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/site-control",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/tech/queries",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/tech/edit",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/identity",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/projects",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/services",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/blogs",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "path": "/forge/vision",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/tech",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/site-control",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/tech/queries",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/tech/edit",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/identity",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/projects",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/services",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/blogs",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "path": "/forge/vision",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/tech",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/site-control",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/tech/queries",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/tech/edit",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/identity",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/projects",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/services",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/blogs",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "path": "/forge/vision",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/tech",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/site-control",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/tech/queries",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/tech/edit",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/identity",
+      "overflow": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/projects",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/services",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/blogs",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "path": "/forge/vision",
+      "overflow": false,
+      "modalOverflow": false,
+      "modalEscape": true,
+      "keyboardEdit": true,
+      "passed": true
+    }
+  ],
+  "effects": [
+    {
+      "engine": "chromium",
+      "title": "Diwali",
+      "effect": "diyas",
+      "preview": true,
+      "noPreviewWrites": true,
+      "manualActivateStop": true,
+      "mobile": true,
+      "reducedMotion": true
+    },
+    {
+      "engine": "chromium",
+      "title": "Holi",
+      "effect": "colours",
+      "preview": true,
+      "noPreviewWrites": true,
+      "manualActivateStop": true,
+      "mobile": true,
+      "reducedMotion": true
+    },
+    {
+      "engine": "chromium",
+      "title": "Baisakhi",
+      "effect": "harvest",
+      "preview": true,
+      "noPreviewWrites": true,
+      "manualActivateStop": true,
+      "mobile": true,
+      "reducedMotion": true
+    },
+    {
+      "engine": "webkit",
+      "title": "Diwali",
+      "effect": "diyas",
+      "preview": true,
+      "noPreviewWrites": true,
+      "manualActivateStop": true,
+      "mobile": true,
+      "reducedMotion": true
+    },
+    {
+      "engine": "webkit",
+      "title": "Holi",
+      "effect": "colours",
+      "preview": true,
+      "noPreviewWrites": true,
+      "manualActivateStop": true,
+      "mobile": true,
+      "reducedMotion": true
+    },
+    {
+      "engine": "webkit",
+      "title": "Baisakhi",
+      "effect": "harvest",
+      "preview": true,
+      "noPreviewWrites": true,
+      "manualActivateStop": true,
+      "mobile": true,
+      "reducedMotion": true
+    }
+  ],
+  "palettes": [
+    {
+      "theme": "original",
+      "violations": []
+    },
+    {
+      "theme": "ocean",
+      "violations": []
+    },
+    {
+      "theme": "evergreen",
+      "violations": []
+    },
+    {
+      "theme": "cranberry",
+      "violations": []
+    },
+    {
+      "theme": "winter",
+      "violations": []
+    },
+    {
+      "theme": "daylight",
+      "violations": []
+    },
+    {
+      "theme": "festival-lights",
+      "violations": []
+    },
+    {
+      "theme": "spring-colour",
+      "violations": []
+    },
+    {
+      "theme": "harvest-gold",
+      "violations": []
+    }
+  ],
+  "lighthouse": {
+    "mobile": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp": "1.4 s",
+      "cls": 0
+    },
+    "desktop": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp": "0.4 s",
+      "cls": 0
+    }
+  }
+}

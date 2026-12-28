@@ -1,11 +1,15 @@
 "use client";
 
+// @refresh reset
+
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 /** Progressive enhancement: content stays visible before hydration and without JS. */
 export function MotionDirector({ paused, reduced }: { paused: boolean; reduced: boolean }) {
+  const pathname = usePathname();
   const pausedRef = useRef(paused);
   const animations = useRef<Animation[]>([]);
   const updateRef = useRef<() => void>(() => {});
@@ -46,7 +50,7 @@ export function MotionDirector({ paused, reduced }: { paused: boolean; reduced: 
         ], { duration: 1150, delay: delay + order * 32, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
         animations.current.push(textAnimation);
       });
-      if (pausedRef.current) animation.pause();
+      if (pausedRef.current) animation.finish();
     };
     const observer = new IntersectionObserver((entries) => {
       let order = 0;
@@ -71,7 +75,7 @@ export function MotionDirector({ paused, reduced }: { paused: boolean; reduced: 
         { transform: "translateY(0) rotate(0deg)" },
       ], { duration: 1200, delay: 120 + index * 140, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
       animations.current.push(animation);
-      if (pausedRef.current) animation.pause();
+      if (pausedRef.current) animation.finish();
     });
     const hero = root.querySelector<HTMLElement>(".hero");
     const examples = Array.from(root.querySelectorAll<HTMLElement>(".professional-example"));
@@ -163,7 +167,7 @@ export function MotionDirector({ paused, reduced }: { paused: boolean; reduced: 
       animations.current = [];
       updateRef.current = () => {};
     };
-  }, [reduced]);
+  }, [reduced, pathname]);
 
   return <div className="reading-progress" aria-hidden="true" />;
 }

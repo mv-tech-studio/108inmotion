@@ -1,18 +1,14 @@
 "use client";
 
+import { StudioLink } from "./studio-link";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from "lucide-react";
+import { usePinnedScene } from "./use-pinned-scene";
 import { useStudioMotion } from "./studio-interactive";
 import { WEBSITE_STORIES, WebsiteStory } from "./story-sites";
 
 const subscribeHydration = () => () => {};
-const smallQuery = "(max-height: 740px)";
-const subscribeSmall = (callback: () => void) => {
-  const media = matchMedia(smallQuery);
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-};
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 export function StoryShowcase() {
@@ -28,8 +24,8 @@ export function StoryShowcase() {
   const [expanded, setExpanded] = useState<number | null>(null);
   const { paused, reduced } = useStudioMotion();
   const hydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
-  const small = useSyncExternalStore(subscribeSmall, () => matchMedia(smallQuery).matches, () => false);
-  const enabled = hydrated && !reduced && !small;
+  const enabled = hydrated && !reduced;
+  usePinnedScene(stage, enabled);
 
   useEffect(() => {
     const section = root.current;
@@ -110,11 +106,11 @@ export function StoryShowcase() {
   };
 
   return <>
-    <section id="experiences" className={`story-showcase${enabled ? " story-scroll-enabled" : ""}`} ref={root} aria-label="04 / Feel the possibilities: immersive website stories">
+    <section id="experiences" className={`story-showcase${enabled ? " story-scroll-enabled" : ""}`} ref={root} aria-label="03 / Feel the possibilities: immersive website stories">
       <div className="story-showcase-stage" ref={stage}>
         <Image src="/assets/stories/Satin%20gold%20emblem%20in%20shadow.png" alt="" fill sizes="100vw" className="story-showcase-backdrop" />
         <div className="story-showcase-shade" aria-hidden="true" />
-        <div className="section-wrap story-showcase-heading"><div><span className="eyebrow">04 / FEEL THE POSSIBILITIES</span><h2>A world within <em>your work.</em></h2></div><p>Recorded design references. Explore how a profession can become a story.</p></div>
+        <div className="section-wrap story-showcase-heading"><div><span className="eyebrow">03 / FEEL THE POSSIBILITIES</span><h2>A world within <em>your work.</em></h2></div><p>Recorded design references. Explore how a profession can become a story.</p></div>
         <div className="storybook-viewport" ref={viewport} role="region" aria-label={`Explore ${WEBSITE_STORIES.length} website stories`} tabIndex={0}
           onKeyDown={event => {
             if (event.target !== viewport.current) return;
@@ -129,16 +125,16 @@ export function StoryShowcase() {
           }}
           onPointerMove={event => { if (drag.current) { event.preventDefault(); event.currentTarget.scrollLeft = drag.current.left - (event.clientX - drag.current.x); } }}
           onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
-          <div className="storybook-track" role="list">
-            {WEBSITE_STORIES.map((story, index) => <article className="website-story-card" key={story.title} role="listitem" aria-label={`${story.title}, ${story.type.toLowerCase()}`}>
-              <div className="story-browser"><div className="story-browser-bar"><span className="story-browser-dots" aria-hidden="true"><i /><i /><i /></span><span>{story.title} / {story.recording ? "recorded reference" : story.type === "OUR STUDIO" ? "our studio" : "website concept"}</span><button type="button" aria-label={`Expand ${story.title} website preview`} onClick={() => setExpanded(index)}><Maximize2 size={13} /><span>OPEN PREVIEW</span></button></div><div className="story-preview"><WebsiteStory index={index} active={index === position && expanded === null} /></div></div>
-              <div className="website-story-caption"><div><span>{story.type}</span><p>{story.caption}</p></div><a className="quiet-link" href="#contact">Make it yours <ArrowUpRight size={14} /></a></div>
-            </article>)}
-          </div>
+          <ul className="storybook-track" role="list">
+            {WEBSITE_STORIES.map((story, index) => <li className="website-story-card" key={story.title} aria-label={`${story.title}, ${story.type.toLowerCase()}`}>
+              <div className="story-browser"><div className="story-browser-bar"><span className="story-browser-dots" aria-hidden="true"><i /><i /><i /></span><span>{story.title} / {story.recording ? "recorded reference" : story.type === "OUR STUDIO" ? "our studio" : "website concept"}</span><button type="button" aria-label={`Open preview: ${story.title} website`} onClick={() => setExpanded(index)}><Maximize2 size={13} /><span>OPEN PREVIEW</span></button></div><div className="story-preview"><WebsiteStory index={index} active={index === position && expanded === null} /></div></div>
+              <div className="website-story-caption"><div><span>{story.type}</span><p>{story.caption}</p></div><StudioLink className="quiet-link" href="#contact">Make it yours <ArrowUpRight size={14} /></StudioLink></div>
+            </li>)}
+          </ul>
         </div>
         <div className="section-wrap story-showcase-controls"><span className="story-position">{String(position + 1).padStart(2, "0")} <i /> {String(WEBSITE_STORIES.length).padStart(2, "0")}</span><div className="story-chapters" role="group" aria-label="Choose a website story">{WEBSITE_STORIES.map((story, index) => <button type="button" key={story.title} aria-pressed={index === position} aria-label={`Show ${story.title} story`} onClick={() => navigate.current(index)}><span /></button>)}</div><div className="story-step-buttons"><button type="button" aria-label="Previous website story" disabled={position === 0} onClick={() => navigate.current(position - 1)}><ArrowLeft size={16} /></button><button type="button" aria-label="Next website story" disabled={position === WEBSITE_STORIES.length - 1} onClick={() => navigate.current(position + 1)}><ArrowRight size={16} /></button></div></div>
       </div>
     </section>
-    <dialog className="story-preview-dialog" ref={dialog} aria-label={expanded === null ? "Website preview" : `${WEBSITE_STORIES[expanded].title} website preview`} onClose={() => setExpanded(null)}><div className="story-dialog-bar"><span>{expanded === null ? "" : WEBSITE_STORIES[expanded].title} / {expanded !== null && WEBSITE_STORIES[expanded].recording ? "recorded reference" : expanded !== null && WEBSITE_STORIES[expanded].type === "OUR STUDIO" ? "our studio" : "design concept"}</span><button type="button" aria-label="Close website preview" onClick={() => setExpanded(null)}><X size={19} /></button></div><div className="story-preview expanded-story-preview">{expanded !== null && <WebsiteStory index={expanded} expanded />}</div><div className="story-dialog-footer"><span>Explore the details. Recorded references are video previews.</span><a className="quiet-link" href="#contact" onClick={() => setExpanded(null)}>Create your story <ArrowUpRight size={15} /></a></div></dialog>
+    <dialog className="story-preview-dialog" ref={dialog} aria-label={expanded === null ? "Website preview" : `${WEBSITE_STORIES[expanded].title} website preview`} onClose={() => setExpanded(null)}><div className="story-dialog-bar"><span>{expanded === null ? "" : WEBSITE_STORIES[expanded].title} / {expanded !== null && WEBSITE_STORIES[expanded].recording ? "recorded reference" : expanded !== null && WEBSITE_STORIES[expanded].type === "OUR STUDIO" ? "our studio" : "design concept"}</span><button type="button" aria-label="Close website preview" onClick={() => setExpanded(null)}><X size={19} /></button></div><div className="story-preview expanded-story-preview">{expanded !== null && <WebsiteStory index={expanded} expanded />}</div><div className="story-dialog-footer"><span>Explore the details. Recorded references are video previews.</span><StudioLink className="quiet-link" href="#contact" onClick={() => setExpanded(null)}>Create your story <ArrowUpRight size={15} /></StudioLink></div></dialog>
   </>;
 }

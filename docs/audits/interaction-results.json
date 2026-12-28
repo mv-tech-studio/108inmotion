@@ -1,0 +1,54 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "scrollScenes": true,
+    "recordedPreviews": 5,
+    "serviceDemos": true,
+    "exchangeRateFallback": true,
+    "formSuccessAndFailure": true,
+    "liveRecordsWritten": 0,
+    "faqDeepLinks": true,
+    "reducedMotion": true,
+    "axeViolations": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "scrollScenes": true,
+    "recordedPreviews": 5,
+    "serviceDemos": true,
+    "exchangeRateFallback": true,
+    "formSuccessAndFailure": true,
+    "liveRecordsWritten": 0,
+    "faqDeepLinks": true,
+    "reducedMotion": true,
+    "axeViolations": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 1440,
+    "scrollScenes": true,
+    "recordedPreviews": 5,
+    "serviceDemos": true,
+    "exchangeRateFallback": true,
+    "formSuccessAndFailure": true,
+    "liveRecordsWritten": 0,
+    "faqDeepLinks": true,
+    "reducedMotion": true,
+    "axeViolations": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "scrollScenes": true,
+    "recordedPreviews": 5,
+    "serviceDemos": true,
+    "exchangeRateFallback": true,
+    "formSuccessAndFailure": true,
+    "liveRecordsWritten": 0,
+    "faqDeepLinks": true,
+    "reducedMotion": true,
+    "axeViolations": 0
+  }
+]

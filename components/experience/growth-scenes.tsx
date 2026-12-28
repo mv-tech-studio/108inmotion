@@ -1,5 +1,6 @@
 "use client";
 
+import { StudioLink } from "./studio-link";
 import { useId, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, Fingerprint, Heart, Lightbulb, MessageCircle, Search, Sparkles } from "lucide-react";
 import { useSceneProgress } from "./use-scene-progress";
@@ -20,7 +21,7 @@ export function StoryListening() {
       <h2><span className="listening-title-line"><span>Before we build,</span></span><span className="listening-title-line"><span><em>we listen.</em></span></span></h2>
       <p>There’s a person behind the practice. A reason behind the business. A way of doing things that’s yours alone.</p>
       <p>We hear your story first: how you began, what you believe, and the value you bring beyond a list of services. Then we turn those real points into a website that sounds and feels like you.</p>
-      <a className="quiet-link" href="#process">See how we work <ArrowUpRight size={16} /></a>
+      <StudioLink className="quiet-link" href="#services">Explore what we build <ArrowUpRight size={16} /></StudioLink>
       <div className="listening-signature" aria-hidden="true"><span>A THREAD WORTH FOLLOWING</span><svg viewBox="0 0 300 80"><path className="scene-drawn-path" pathLength="1" d="M0 42C40 42 28 10 70 19S91 79 129 41S180 11 206 40S256 65 300 24" /></svg><span>YOUR STORY → GIVEN FORM</span></div>
     </div>
     <div className="listening-notes">
@@ -64,6 +65,6 @@ export function DiscoveryLab() {
       </div>
       <div className="discovery-answer-window"><span>ILLUSTRATIVE ANSWER STRUCTURE</span><p aria-live="polite">{example.answer}</p><div><span>EXPERTISE</span><ArrowRight size={12} /><span>CONTEXT</span><ArrowRight size={12} /><span>CONNECTION</span></div></div>
     </div>
-    <div className="discovery-lab-bottom"><p>A demonstration of useful information coming together. This is not a live search result or an AI recommendation.</p><a className="quiet-link" href="#experiences">See stories take shape <ArrowDown size={14} /></a></div>
+    <div className="discovery-lab-bottom"><p>A demonstration of useful information coming together. This is not a live search result or an AI recommendation.</p><StudioLink className="quiet-link" href="#experiences">See stories take shape <ArrowDown size={14} /></StudioLink></div>
   </div>;
 }

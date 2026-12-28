@@ -10,7 +10,21 @@ The thread throughout the page is our USP: **emotion and life in the frontend, a
 
 ## 1. Header — A clear route through the studio
 
-Keep the 108 in motion wordmark and a compact navigation linking to Services, Experiences, Our Process, and Packages. Use “Tell us your story” as the main contact action. On mobile, collapse the navigation into the existing menu and keep the contact route easy to reach.
+The final approved structure is a single continuous page. The header contains exactly these destinations, in order:
+
+| Header destination | Content | Anchor |
+| --- | --- | --- |
+| Home Page | Hero and opening scene | `#top` |
+| Our Approach | 01 story listening and 02 purpose/growth journey | `#approach` |
+| User Stories | 03 possibilities showcase and 04 audience stories | `#user-stories` |
+| Services | WHAT WE BRING TOGETHER and the service demonstrations | `#services` |
+| Our reason | OUR REASON FOR MOVING | `#our-reason` |
+| Pricing | 07 / ROOM TO GROW and the package cards | `#pricing` |
+| Contact | Enquiry form, sample enquiries, and Q&A | `#contact` |
+
+Header clicks jump directly to the first part of the chosen group, with clearance for the sticky header. Do not animate through intervening sections. Scrolling updates the active desktop and mobile header item automatically, including when reading the second part of a group. Keep browser history, initial hash links, and keyboard navigation working. Old standalone URLs redirect into this page, and the sitemap contains only the homepage.
+
+Remove the standalone 05 / THE WORK BEHIND THE EXPERIENCE section. Automation remains a capability inside Services. Contact follows Pricing and includes the Q&A after the form; selecting a package carries its tier and currency into that form. These final groups supersede the older page-order and staged rollout suggestions below.
 
 ## 2. Hero — Bring your story to life
 
@@ -95,7 +109,7 @@ Place a compact FAQ before packages. Cover why content matters, what SEO and GEO
 
 ## 13. Packages — Choose the level of support
 
-Place the package comparison at the end of the main story, immediately before contact. Use four coordinated cards on wide screens and a readable stack on mobile. Give each card a short purpose, a concise inclusion list, and a “Discuss this package” action. Carry the selected package into the enquiry form.
+Place the package comparison at the end of the main story, immediately before contact. Use four coordinated brushed-metal cards on wide screens, two columns on tablets, and a readable stack on mobile. The front shows the tier, scope, and concise inclusion list; a 3D turn reveals the estimate, the main scope drivers, and a “Discuss this package” action. Hover reveals the reverse on desktop. A labelled button supports tap and keyboard; a return button and Escape restore the front. Reduced motion switches faces immediately. Carry the selected package into the enquiry form.
 
 | Package | Visible package summary |
 | --- | --- |
@@ -104,7 +118,7 @@ Place the package comparison at the end of the main story, immediately before co
 | **Diamond** | **Website + Advanced + Custom Software.** Everything in Gold, plus a tailored business application with an agreed scope. |
 | **Platinum** | **Website + Advanced + Custom Software + Automation.** Everything in Diamond, plus agreed connected workflows and integrations. |
 
-Spell out “Advanced” rather than displaying an unexplained “ADV.” Keep the tier accents subtle and consistent with the studio palette. Make the cumulative differences easy to scan and do not invent prices or a “most popular” badge. The published version will clarify delivery limits, recurring services, maintenance, hosting, and third-party costs once defined.
+Spell out “Advanced” rather than displaying an unexplained “ADV.” Keep the tier accents subtle and consistent with the studio palette. Make the cumulative differences easy to scan and do not invent prices or a “most popular” badge. The approved India estimates are Silver ₹10,000–₹20,000, Gold ₹20,000–₹40,000, Diamond ₹40,000–₹60,000, and Platinum ₹75,000–₹1,00,000, stored numerically in `PACKAGE_ESTIMATES`. A shared selector above the cards offers INR, USD, EUR, GBP, CAD, AUD, AED, SGD, and NZD. International estimates use twice the INR base, then convert into the selected currency. Converted ranges are indicative, rounded to whole currency units, and accompanied by their rate date. The selected currency carries into the enquiry alongside the tier. The published version will clarify delivery limits, recurring services, maintenance, hosting, and third-party costs once defined.
 
 ## 14. Contact and footer — Start with the owner's story
 
@@ -115,3 +129,13 @@ Close with the existing wordmark, relevant links, location, and a brief expressi
 ## How we will introduce these sections
 
 Build the growth section first, then refine the story-first message and hero copy. Add the architect demonstration, followed by the educator example. Develop the discovery explanation and service detail, then integrate footage when available. Finish the package presentation after its scope is defined, and connect it to contact. Review each stage for clarity, mobile usability, accessible motion, and performance before continuing.
+
+## Current homepage and dedicated section pages
+
+The homepage remains the complete scrolling experience. “Out in the world” (selected work) and the old section 06 process timeline are removed from the live composition and navigation. Questions is now 06 and Packages is 07.
+
+Header tabs use client-side navigation to focused pages: `/our-story` (01–02), `/possibilities` (03), `/services` (04), `/automation` (05), `/our-reason`, `/questions` (06), and `/packages` (07). The header enquiry action opens `/contact`. The logo returns to `/`.
+
+Each route renders the same section components used by the homepage, with a shared header, footer, motion shell, and compact page breadcrumb. The packages page keeps its enquiry form so tier and currency selections carry through. The contact page renders just the contact view of that same component. Internal calls to action remain local anchors when their destination is on the current page, and use client navigation to the relevant page otherwise. Each section page has its own title, canonical URL, and sitemap entry.
+
+Page definitions and anchor ownership are centralised in `lib/studio-routes.ts`. Shared section markup is in `components/experience/studio-sections.tsx`; existing service, gallery, and roadmap components remain reusable. The previous homepage, including the removed process markup, is preserved in `archive/page-before-section-routes/`.

@@ -160,3 +160,29 @@ The new 2026-12-16 at 3.56.19 PM recording appears as Above the city, an animati
 - Previous service-reel markup and data are saved in `archive/section-05-services/`. The superseded service accordion is saved as `service-accordion.tsx.snapshot`.
 
 - Service demonstrations now include HTML-built scenes: layered story pages assembling into a website, a calibrated brass pendulum, a CSS 3D room with walls folding up and a large table beneath the window, an envelope passing through a workflow engine into a brief, documents feeding a cited answer, dimensional Oak/Slate material samples, and three layered product stages. Entrances play once and settle; sample controls remain usable on touch and keyboard. On mobile, the demonstration sits above the detailed explanation.
+
+## Section 02 refinement: a winding milestone journey
+
+- The existing section heading now sits inside the sticky horizontal experience so it remains visible throughout the desktop journey. Phone and short-screen layouts keep native horizontal navigation, with a compact sticky heading after the introduction scrolls past.
+- The original 60% active / 20% previous / 20% upcoming composition remains. The previous step stays faded, the upcoming step stays muted, and the current milestone carries the gold glow.
+- Alternating Bézier arcs connect raised numbered markers. A solid gold trail marks completed connections, a scroll-drawn route follows the current milestone, and a dotted line suggests what comes next.
+- Each milestone has a distinct HTML/CSS landmark on a layered isometric plinth: a discovery beacon and radar, editorial pages with a trust seal, an emerging enquiry letter, a connected human handoff, and rising columns with a goal flag. The active object springs into place; the active text lifts into position. Gentle levitation and handoff particles run only while the scene is on screen. Global pause and reduced motion apply.
+- The earlier component is saved under `archive/section-02-roadmap/`. No new animation library is required.
+
+References used for the motion direction:
+- [Flowing Timeline](https://www.framer.com/marketplace/components/flowing-timeline/): flowing paths, milestone markers, active glow, progress trails, and responsive navigation.
+- [Codrops: Exploring 3D Image Rotations on Scroll](https://tympanus.net/codrops/2026/06/18/exploring-3d-image-rotations-on-scroll/): mapping a wave-like route to depth and rotation while keeping a readable midpoint.
+- [Codrops: On-Scroll 3D Stack Motion Effect](https://tympanus.net/codrops/2024/03/06/on-scroll-3d-stack-motion-effect/): layered planes and restrained perspective as a source of depth.
+
+## Section 07: metallic package editions
+
+- Four brushed-metal finishes stay within the studio’s warm neutral and gold palette. Raised tier emblems, embossed type, fine machining lines, inset borders, and a travelling reflection give each card a dimensional surface.
+- Desktop hover rotates the card onto its reverse. Explicit turn/return buttons support touch and keyboard, Escape returns to the front, and keyboard focus keeps the reverse stable while reading or choosing a package. The hidden face is inert and hidden from assistive technology.
+- Global pause and reduced motion remove the animated turn and light sweep while preserving access to both faces. The package choice continues into the existing enquiry form.
+- Approved INR estimates are configured numerically in `PACKAGE_ESTIMATES`: ₹10–20k, ₹20–40k, ₹40–60k, and ₹75–100k. The currency control above the cards updates every reverse without resetting its open state. International estimates use 2 × the INR base before conversion; the selector clearly distinguishes India from international pricing. Eight foreign currencies use Frankfurter reference rates, with a dated verified snapshot when a refresh is unavailable. The selected currency is included in the enquiry context. Hosting, continuing services, and external fees remain separately scoped.
+
+- Currency reference source and browser integration: [Frankfurter JavaScript documentation](https://frankfurter.dev/javascript/). The checked-in fallback uses the INR reference feed dated 18 December 2026.
+
+## Dedicated section routes
+
+The homepage retains its continuous scrolling scenes. Header tabs now open focused section pages through Next.js client navigation. Both views render the same section components; local anchors retain native scrolling, and cross-section calls to action route to the page containing their destination. A shared root motion provider preserves the visitor’s pause preference between pages. Observers and entrance animations reset for each route, while page-specific dialogs and scenes attach only to their current section. “Out in the world” and the process timeline are removed; Questions and Packages are renumbered 06 and 07.

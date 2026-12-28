@@ -2,15 +2,10 @@
 
 import { Children, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { usePinnedScene } from "./use-pinned-scene";
 import { useStudioMotion } from "./studio-interactive";
 
 const subscribeHydration = () => () => {};
-const smallQuery = "(max-height: 740px)";
-const subscribeSmall = (callback: () => void) => {
-  const media = matchMedia(smallQuery);
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-};
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 export function ServiceWave({ children, labels, heading }: { children: ReactNode; labels: string[]; heading: ReactNode }) {
@@ -24,8 +19,8 @@ export function ServiceWave({ children, labels, heading }: { children: ReactNode
   const [position, setPosition] = useState(0);
   const { paused, reduced } = useStudioMotion();
   const hydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
-  const small = useSyncExternalStore(subscribeSmall, () => matchMedia(smallQuery).matches, () => false);
-  const enabled = hydrated && !reduced && !small;
+  const enabled = hydrated && !reduced;
+  usePinnedScene(stage, enabled);
   const items = Children.toArray(children);
 
   useEffect(() => {
@@ -114,7 +109,8 @@ export function ServiceWave({ children, labels, heading }: { children: ReactNode
   };
 
   return (
-    <section id="user-stories" className={`services-section service-reel user-story-reel${enabled ? " reel-scroll-enabled" : ""}`} ref={root} aria-label="05 / Our user stories: who we build for">
+    <section id="audience-stories" className={`services-section service-reel user-story-reel${enabled ? " reel-scroll-enabled" : ""}`} ref={root} aria-label="04 / Our user stories: who we build for"
+      style={enabled ? { height: `${Math.max(290, 100 + (items.length - 1) * 27)}svh` } : undefined}>
       <div className="service-reel-stage" ref={stage}>
         <div className="section-wrap service-reel-heading">{heading}</div>
         <div className="service-wave">

@@ -1,7 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { createContext, useEffect, useState } from "react";
 import type { IdentityProfile } from "@/lib/supabase";
 
 export const IdentityCtx = createContext<IdentityProfile | null>(null);
@@ -20,25 +19,25 @@ export function IdentityProvider({
   useEffect(() => {
     if (initial) {
       _cache = initial;
-      setData(initial);
       return;
     }
-    if (_cache) {
-      setData(_cache);
-      return;
-    }
-    supabase
-      .from("identity_profile")
-      .select("*")
-      .eq("username", "mvsingh")
-      .single()
+    if (_cache) return;
+    let cancelled = false;
+    import("@/lib/supabase")
+      .then(({ supabase }) => supabase
+        .from("identity_profile")
+        .select("*")
+        .eq("username", "mvsingh")
+        .single())
       .then(({ data: row }) => {
-        if (row) {
+        if (row && !cancelled) {
           _cache = row as IdentityProfile;
           setData(_cache);
         }
-      });
+      })
+      .catch(() => { /* The rest of the site works without optional profile links. */ });
+    return () => { cancelled = true; };
   }, [initial]);
 
-  return <IdentityCtx.Provider value={data}>{children}</IdentityCtx.Provider>;
+  return <IdentityCtx.Provider value={initial ?? data ?? _cache}>{children}</IdentityCtx.Provider>;
 }

@@ -3,6 +3,7 @@
 // @refresh reset
 // Remount this scroll scene during development edits to discard stale hook state.
 
+import { StudioLink } from "./studio-link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { ServiceDemo } from "./service-demos";
@@ -45,6 +46,9 @@ export function ServiceTunnel({ services }: { services: Service[] }) {
       frame = 0;
       if (document.hidden) return;
       chapters.forEach((chapter) => {
+        // Keep the current pose while someone uses a control. Changing the
+        // transform on focus can move the control between pointer-down and up.
+        if (chapter.querySelector(".service-tunnel-panel:focus-within")) return;
         const box = chapter.getBoundingClientRect();
         if (box.top > innerHeight * 1.3 || box.bottom < -innerHeight * 0.3)
           return;
@@ -97,6 +101,7 @@ export function ServiceTunnel({ services }: { services: Service[] }) {
     });
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
+    element.addEventListener("focusout", schedule);
     document.addEventListener("visibilitychange", schedule);
     measure();
     return () => {
@@ -104,6 +109,7 @@ export function ServiceTunnel({ services }: { services: Service[] }) {
       observer.disconnect();
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
+      element.removeEventListener("focusout", schedule);
       document.removeEventListener("visibilitychange", schedule);
       chapters.forEach((chapter) => {
         // Keep measured height so pausing does not move the sticky reading position.
@@ -175,13 +181,16 @@ export function ServiceTunnel({ services }: { services: Service[] }) {
                         </li>
                       ))}
                     </ul>
-                    <a
+                    <StudioLink
                       className="quiet-link service-detail-cta"
                       href="#contact"
                     >
-                      Let’s talk about your {index === 6 ? "idea" : "story"}
+                      Let’s talk about your {[
+                        "story", "experience", "project", "workflow",
+                        "assistant", "product", "idea",
+                      ][index]}
                       <ArrowUpRight size={15} />
-                    </a>
+                    </StudioLink>
                   </div>
                   <div className="service-tunnel-demonstration">
                     <ServiceDemo index={index} />

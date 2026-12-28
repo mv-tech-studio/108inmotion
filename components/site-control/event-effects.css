@@ -1,0 +1,249 @@
+.site-event-decoration {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 30;
+  contain: layout paint;
+}
+.site-event-decoration .festival-particle {
+  position: absolute;
+  top: -15%;
+  left: var(--particle-x);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: var(--accent-soft, #efdbb8);
+  opacity: 0.55;
+  animation: festival-fall var(--particle-time) var(--particle-delay) linear
+    infinite;
+}
+.festival-particle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.decoration-sparkles .festival-particle {
+  border-radius: 0;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+}
+.decoration-confetti .festival-particle {
+  width: 6px;
+  height: 11px;
+  border-radius: 1px;
+  background: var(--festival-tone);
+}
+.decoration-diyas .festival-particle {
+  top: auto;
+  bottom: 18px;
+  width: clamp(25px, 3vw, 48px);
+  height: 60px;
+  background: transparent;
+  opacity: 0.6;
+  animation: festival-breathe 6s var(--particle-delay) ease-in-out infinite
+    alternate;
+}
+.festival-flame {
+  transform-origin: 50% 45%;
+  animation: festival-flame 2.8s ease-in-out infinite alternate;
+}
+.decoration-harvest .festival-particle {
+  top: auto;
+  bottom: -15px;
+  width: 45px;
+  height: 140px;
+  background: transparent;
+  transform-origin: bottom center;
+  opacity: 0.45;
+  animation: festival-sway 7s var(--particle-delay) ease-in-out infinite
+    alternate;
+}
+.decoration-colours .festival-particle {
+  left: auto;
+  right: -100px;
+  top: var(--particle-y);
+  width: clamp(140px, 18vw, 280px);
+  height: clamp(140px, 18vw, 280px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--festival-tone), transparent 70%);
+  opacity: 0.16;
+  animation: festival-colour 15s var(--particle-delay) ease-in-out infinite
+    alternate;
+}
+.decoration-colours .festival-particle:nth-child(even) {
+  left: -100px;
+  right: auto;
+}
+.decoration-embers .festival-particle {
+  top: 110%;
+  width: 4px;
+  height: 4px;
+  background: #f9c36b;
+  box-shadow: 0 0 9px #e6a044;
+  animation-name: festival-rise;
+}
+.decoration-kites .festival-particle,
+.decoration-lanterns .festival-particle {
+  top: 110%;
+  width: 26px;
+  height: 55px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--festival-tone);
+  opacity: 0.4;
+  animation-name: festival-rise;
+}
+.decoration-petals .festival-particle,
+.decoration-garlands .festival-particle {
+  width: 17px;
+  height: 17px;
+  background: transparent;
+  color: var(--festival-tone);
+  opacity: 0.38;
+}
+.decoration-garlands .festival-particle {
+  color: #e8a440;
+}
+.festival-garland {
+  position: absolute;
+  top: -4px;
+  width: 100%;
+  height: 65px;
+  opacity: 0.3;
+}
+.decoration-ribbons .festival-particle,
+.decoration-tricolour .festival-particle {
+  width: 16px;
+  height: 65px;
+  background: transparent;
+  color: var(--festival-tone);
+  opacity: 0.35;
+}
+.decoration-tricolour .festival-particle:nth-child(3n + 1) {
+  color: #e99445;
+}
+.decoration-tricolour .festival-particle:nth-child(3n + 2) {
+  color: #e6e7dd;
+}
+.decoration-tricolour .festival-particle:nth-child(3n) {
+  color: #70a77b;
+}
+.site-event-decoration[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+.event-effect-sample {
+  position: absolute;
+  z-index: 0;
+}
+.event-effect-sample .festival-particle {
+  animation-duration: 7s;
+}
+.event-effect-sample.decoration-harvest .festival-particle {
+  height: 85px;
+  width: 35px;
+}
+.event-effect-sample.decoration-diyas .festival-particle {
+  height: 40px;
+  bottom: 3px;
+}
+.event-effect-sample.decoration-colours .festival-particle {
+  opacity: 0.35;
+}
+@keyframes festival-fall {
+  from {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(24px, var(--festival-distance, 120vh), 0)
+      rotate(190deg);
+  }
+}
+@keyframes festival-rise {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 0.5;
+  }
+  to {
+    transform: translate3d(30px, calc(-1 * var(--festival-distance, 130vh)), 0)
+      rotate(12deg);
+    opacity: 0;
+  }
+}
+@keyframes festival-breathe {
+  from {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(-3px);
+    opacity: 0.7;
+  }
+}
+@keyframes festival-flame {
+  from {
+    transform: scale(0.92, 1) rotate(-4deg);
+  }
+  to {
+    transform: scale(1.05, 0.94) rotate(4deg);
+  }
+}
+@keyframes festival-sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes festival-colour {
+  from {
+    transform: translate3d(-12px, -18px, 0) scale(0.9);
+  }
+  to {
+    transform: translate3d(20px, 24px, 0) scale(1.15);
+  }
+}
+@media (max-width: 600px) {
+  .decoration-diyas .festival-particle:nth-child(n + 5),
+  .decoration-harvest .festival-particle:nth-child(n + 5) {
+    display: none;
+  }
+  .decoration-harvest .festival-particle {
+    width: 30px;
+    height: 95px;
+  }
+  .festival-garland {
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-event-decoration:not(.event-effect-sample) {
+    display: none;
+  }
+  .event-effect-sample * {
+    animation: none !important;
+  }
+}
+
+.event-effect-sample {
+  --festival-distance: 240px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-event-decoration.event-effect-sample {
+    display: block;
+  }
+}

@@ -6,7 +6,7 @@ import { useStudioMotion } from "./studio-interactive";
 const lines = [
   "We bring emotion to the digital landscape",
   "and automation to your business,",
-  "so you can live your life a little more.",
+  "so you have more room for life.",
 ];
 const message = lines.join(" ");
 const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/✳+";

@@ -24,7 +24,7 @@ Our development process starts with “We hear your story first.” Before propo
 
 Turn those discoveries into a clear business narrative, specific service benefits, proof, and customer questions. Combine these real points with relevant search keywords so the website sounds like the business and speaks the language customers use to find it. Research should help express the owner's strengths clearly; it should not replace their story with generic marketing copy.
 
-Use the four package tiers at the end of this plan to organise the offer. Separate initial delivery from continuing work: a website launch includes core copy, basic technical search foundations, and a contact route, while continuing content, visibility reviews, and conversion improvements need a defined recurring scope. Package prices, timelines, software scope, integrations, and maintenance terms will be specified before publishing the offer.
+Use the four package tiers at the end of this plan to organise the offer. Separate initial delivery from continuing work: a website launch includes core copy, basic technical search foundations, and a contact route, while continuing content, visibility reviews, and conversion improvements need a defined recurring scope. Initial package price ranges are now set in the package plan below; each proposal still confirms timelines, software scope, integrations, maintenance terms, and the final quote.
 
 ## 2. Explain why a growing business needs a website
 
@@ -121,4 +121,4 @@ Place packages after visitors understand the value, see professional examples, a
 
 Silver still needs a sound technical foundation; Gold adds deeper search research, content work, visibility review, and query management. Diamond's software deliverable must have an agreed feature set. Platinum's automation must name the workflows, connected tools, and hand-off points included. Avoid “unlimited” scope at any level.
 
-Before the package section goes live, define page/content allowances, the depth of the query system, initial versus recurring SEO/GEO work, software features, automation limits, support, hosting, and third-party costs. Keep pricing unset in these planning documents. Each package should lead to a conversation with that tier preselected, with room to scope the project around the owner's story and goals.
+Before the package section goes live, define page/content allowances, the depth of the query system, initial versus recurring SEO/GEO work, software features, automation limits, support, hosting, and third-party costs. The approved initial INR ranges are Silver ₹10,000–₹20,000, Gold ₹20,000–₹40,000, Diamond ₹40,000–₹60,000, and Platinum ₹75,000–₹1,00,000. International estimates use twice these INR amounts before conversion to the selected currency; final quotes remain scoped to the project. Each package should lead to a conversation with that tier preselected, with room to scope the project around the owner's story and goals.

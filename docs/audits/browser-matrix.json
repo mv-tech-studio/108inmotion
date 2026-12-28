@@ -1,0 +1,1402 @@
+[
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "width": 320,
+    "height": 568,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 73,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89.140625,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 88.71875,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89.390625,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 88.578125,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89.484375,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "width": 390,
+    "height": 844,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 73,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 88.59375,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89.375,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 88.65625,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89.25,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89.21875,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "width": 768,
+    "height": 1024,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 73,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 88.796875,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.328125,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 88.921875,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 88.828125,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.421875,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.046875,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "width": 844,
+    "height": 390,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 73,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89.15625,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89.15625,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 88.765625,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 88.515625,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 88.765625,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "width": 1024,
+    "height": 768,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 90,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 105.59375,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 105.578125,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 105.765625,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 105.671875,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 105.859375,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 106.453125,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "width": 1440,
+    "height": 900,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 90,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 105.96875,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 105.96875,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106.4375,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106.4375,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 105.671875,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "width": 1920,
+    "height": 1080,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 90,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 106,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 105.78125,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 105.78125,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 105.9375,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 105.9375,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 105.921875,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 320,
+    "height": 568,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 73,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89.421875,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89.5625,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89.75,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 320,
+        "viewport": 320,
+        "offset": 89,
+        "top": 89.109375,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 390,
+    "height": 844,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 73,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89.0625,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89.84375,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89.21875,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89.8125,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 390,
+        "viewport": 390,
+        "offset": 89,
+        "top": 89,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 768,
+    "height": 1024,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 73,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.796875,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.328125,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.921875,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.8125,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.40625,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 768,
+        "viewport": 768,
+        "offset": 89,
+        "top": 89.3125,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 844,
+    "height": 390,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 73,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89.15625,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89.15625,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89.71875,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89.40625,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 844,
+        "viewport": 844,
+        "offset": 89,
+        "top": 89.9375,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 1024,
+    "height": 768,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 90,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 106.59375,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 106.578125,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 106.765625,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 106.421875,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 106.609375,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 1024,
+        "viewport": 1024,
+        "offset": 106,
+        "top": 106.5,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 1440,
+    "height": 900,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 90,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106.5,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106.5,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106.375,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106.375,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 1440,
+        "viewport": 1440,
+        "offset": 106,
+        "top": 106.015625,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 1920,
+    "height": 1080,
+    "checks": [
+      {
+        "id": "top",
+        "hash": "#top",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 90,
+        "pass": true
+      },
+      {
+        "id": "approach",
+        "hash": "#approach",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 106,
+        "pass": true
+      },
+      {
+        "id": "user-stories",
+        "hash": "#user-stories",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 106.3125,
+        "pass": true
+      },
+      {
+        "id": "services",
+        "hash": "#services",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 106.3125,
+        "pass": true
+      },
+      {
+        "id": "our-reason",
+        "hash": "#our-reason",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 106.90625,
+        "pass": true
+      },
+      {
+        "id": "pricing",
+        "hash": "#pricing",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 106.90625,
+        "pass": true
+      },
+      {
+        "id": "contact",
+        "hash": "#contact",
+        "active": "location",
+        "width": 1920,
+        "viewport": 1920,
+        "offset": 106,
+        "top": 106.328125,
+        "pass": true
+      },
+      {
+        "id": "audience-flip",
+        "pass": true
+      },
+      {
+        "id": "audience-close",
+        "pass": true
+      },
+      {
+        "id": "pricing-flip",
+        "pass": true
+      },
+      {
+        "id": "package-to-contact",
+        "pass": true
+      },
+      {
+        "id": "faq",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "badResponses": []
+  }
+]

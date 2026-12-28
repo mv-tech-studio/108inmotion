@@ -1,5 +1,6 @@
 "use client";
 
+import { StudioLink } from "./studio-link";
 import Image from "next/image";
 import {
   useEffect,
@@ -297,7 +298,7 @@ function AssistantDemo() {
         <div className="demo-answer" key={q}>
           <span>AN ANSWER WITH A SOURCE</span>
           <p aria-live="polite">{questions[q].answer}</p>
-          <a
+          <StudioLink
             href="#service-demo-source"
             onClick={(event) => {
               event.preventDefault();
@@ -305,7 +306,7 @@ function AssistantDemo() {
             }}
           >
             Studio guide · §{q + 1} <ArrowRight size={12} />
-          </a>
+          </StudioLink>
         </div>
       </div>
       <p id="service-demo-source" tabIndex={-1} className="demo-footnote">

@@ -1,0 +1,134 @@
+[
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "stableHero": true,
+    "results": [
+      {
+        "top": 354.015625,
+        "left": 18,
+        "width": 284,
+        "height": 57.5625,
+        "font": "12px"
+      },
+      {
+        "top": 354.015625,
+        "left": 18,
+        "width": 284,
+        "height": 57.5625,
+        "font": "12px"
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "stableHero": true,
+    "results": [
+      {
+        "top": 331.625,
+        "left": 22,
+        "width": 346,
+        "height": 38.375,
+        "font": "12px"
+      },
+      {
+        "top": 331.625,
+        "left": 22,
+        "width": 346,
+        "height": 38.375,
+        "font": "12px"
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 640,
+    "height": 800,
+    "stableHero": true,
+    "results": [
+      {
+        "top": 322.4375,
+        "left": 36,
+        "width": 430,
+        "height": 38.375,
+        "font": "12px"
+      },
+      {
+        "top": 322.4375,
+        "left": 36,
+        "width": 430,
+        "height": 38.375,
+        "font": "12px"
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "height": 568,
+    "stableHero": true,
+    "results": [
+      {
+        "top": 354.09375,
+        "left": 18,
+        "width": 284,
+        "height": 57.5625,
+        "font": "12px"
+      },
+      {
+        "top": 354.09375,
+        "left": 18,
+        "width": 284,
+        "height": 57.5625,
+        "font": "12px"
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "height": 844,
+    "stableHero": true,
+    "results": [
+      {
+        "top": 331.71875,
+        "left": 22,
+        "width": 346,
+        "height": 38.375,
+        "font": "12px"
+      },
+      {
+        "top": 331.71875,
+        "left": 22,
+        "width": 346,
+        "height": 38.375,
+        "font": "12px"
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 640,
+    "height": 800,
+    "stableHero": true,
+    "results": [
+      {
+        "top": 322.546875,
+        "left": 36,
+        "width": 430,
+        "height": 38.375,
+        "font": "12px"
+      },
+      {
+        "top": 322.546875,
+        "left": 36,
+        "width": 430,
+        "height": 38.375,
+        "font": "12px"
+      }
+    ]
+  }
+]
