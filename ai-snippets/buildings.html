@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>108 In Motion — The Architect’s Idea</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    background: #0a0a0a;
+    color: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main {
+    min-height: 100svh;
+    max-width: 1440px;
+    margin: auto;
+    padding: clamp(1.5rem, 6vw, 6rem);
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+  .brand { color: #e0c27a; font-weight: 600; }
+  h1 {
+    max-width: 11ch;
+    margin: .45em 0 .3em;
+    font: 400 clamp(3rem, 6vw, 6.5rem)/.98 Georgia, serif;
+    letter-spacing: -.05em;
+  }
+  p { color: #c7cdd6; max-width: 34ch; line-height: 1.65; }
+  button {
+    margin-top: 1rem;
+    padding: .7rem 1rem;
+    border: 1px solid #9c7a35;
+    border-radius: 4px;
+    background: transparent;
+    color: #e0c27a;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #e0c27a; outline-offset: 4px; }
+  svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 720px) {
+    main { grid-template-columns: 1fr; align-content: center; }
+    svg { max-height: 52svh; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <span class="brand">108 In Motion</span>
+    <h1>Give your idea form.</h1>
+    <p>Storytelling websites, business automation, and custom products.</p>
+    <button id="replay" type="button">Replay animation</button>
+  </section>
+
+  <svg id="scene" viewBox="0 0 680 520" role="img"
+       aria-labelledby="title description">
+    <title id="title">A courtyard building rises from its floor plan</title>
+    <desc id="description">
+      A gold point traces a floor plan. Three wings rise around an
+      open courtyard. Sunlight crosses the courtyard in the final view.
+    </desc>
+    <defs>
+      <radialGradient id="ambient">
+        <stop stop-color="#111827" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sunlight">
+        <stop stop-color="#e0c27a" stop-opacity=".05"/>
+        <stop offset="1" stop-color="#e0c27a" stop-opacity=".45"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="340" cy="260" rx="318" ry="236" fill="url(#ambient)"/>
+    <g id="ground"></g>
+    <g id="plan"></g>
+    <g id="building"></g>
+    <circle id="point" cx="404.675" cy="302" r="4" fill="#e0c27a"/>
+  </svg>
+</main>
+
+<script>
+  const id = name => document.getElementById(name);
+  const ns = 'http://www.w3.org/2000/svg';
+  const gold = '#c9a55a';
+  const light = '#e0c27a';
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  function smooth(value) {
+    const x = Math.max(0, Math.min(1, value));
+    return x * x * (3 - 2 * x);
+  }
+
+  const phase = (t, a, b) => smooth((t - a) / (b - a));
+
+  // Fixed isometric projection. Increasing z raises each vertex.
+  const project = ([x, y, z = 0]) => [
+    340 + 1.24 * (x - y),
+    184 + .57 * (x + y) - z
+  ];
+
+  function element(tag, parent, attrs) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    parent.append(node);
+    return node;
+  }
+
+  const polygon = (group, attrs) => element('polygon', group, attrs);
+  const setPoints = (shape, vertices) =>
+    shape.setAttribute('points', vertices.map(v => project(v).join(',')).join(' '));
+
+  const outline = [
+    [0, 0], [230, 0], [230, 178], [179, 178], [179, 51],
+    [51, 51], [51, 178], [0, 178], [0, 0]
+  ];
+  const court = [[51, 51], [179, 51], [179, 178], [51, 178], [51, 51]];
+  const pad = polygon(id('ground'), { fill: '#111827', stroke: '#31343b' });
+  setPoints(pad, [[-15, -15], [245, -15], [245, 193], [-15, 193]]);
+  const beam = polygon(id('ground'), { fill: 'url(#sunlight)', opacity: 0 });
+
+  const paths = [outline, court].map((vertices, i) => {
+    const points = vertices.map(project);
+    const line = element('path', id('plan'), {
+      d: points.map(([x, y], j) => `${j ? 'L' : 'M'}${x},${y}`).join(' '),
+      fill: 'none', stroke: i ? '#9c7a35' : gold,
+      'stroke-width': i ? 1.2 : 2,
+      'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1
+    });
+    line.setAttribute('stroke-dashoffset', 1);
+    return line;
+  });
+
+  function wing(x0, y0, x1, y1, height, start, end) {
+    const group = element('g', id('building'), { opacity: 0 });
+    const face = fill => polygon(group, {
+      fill, stroke: '#9c7a35', 'stroke-width': 1.15, 'stroke-linejoin': 'round'
+    });
+    const side = face('#202938');
+    const front = face('#161d2b');
+    const roof = face('#343132');
+    const glazing = element('g', group, { opacity: 0 });
+    const windows = [];
+
+    // Put windows on the longer visible face of each wing.
+    const alongX = x1 - x0 >= y1 - y0;
+    const low = alongX ? x0 : y0;
+    const high = alongX ? x1 : y1;
+    const count = Math.max(2, Math.floor((high - low) / 37));
+    const spacing = (high - low - 14) / count;
+
+    for (let row = 0; row < 2; row++) {
+      for (let i = 0; i < count; i++) {
+        const a = low + 7 + i * spacing + spacing * .18;
+        const b = a + spacing * .55;
+        windows.push({
+          a, b, row,
+          shape: polygon(glazing, { fill: row ? '#7c6742' : '#544a38' })
+        });
+      }
+    }
+    return { x0, y0, x1, y1, height, start, end, group, side, front,
+      roof, glazing, windows, alongX };
+  }
+
+  // Draw from back to front so the finished wings overlap correctly.
+  const wings = [
+    wing(0, 0, 230, 51, 90, 2.4, 4.2),
+    wing(0, 51, 51, 178, 67, 2.9, 4.75),
+    wing(179, 51, 230, 178, 76, 3.45, 5.55)
+  ];
+
+  function drawWing(w, t) {
+    const { x0, y0, x1, y1 } = w;
+    const z = w.height * phase(t, w.start, w.end);
+    w.group.setAttribute('opacity', phase(t, w.start, w.start + .2));
+    setPoints(w.side, [[x1, y0], [x1, y1], [x1, y1, z], [x1, y0, z]]);
+    setPoints(w.front, [[x0, y1], [x1, y1], [x1, y1, z], [x0, y1, z]]);
+    setPoints(w.roof, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]);
+
+    for (const { a, b, row, shape } of w.windows) {
+      const bottom = z * (.19 + row * .36);
+      const top = bottom + z * .21;
+      const vertex = (v, h) => w.alongX ? [v, y1, h] : [x1, v, h];
+      setPoints(shape, [vertex(a, bottom), vertex(b, bottom),
+        vertex(b, top), vertex(a, top)]);
+    }
+    w.glazing.setAttribute('opacity', phase(t, w.end - .2, w.end + .38));
+  }
+
+  function render(t) {
+    const arrival = phase(t, .12, .72);
+    const [originX, originY] = project([0, 0]);
+    const point = id('point');
+
+    if (t < .72) {
+      point.setAttribute('cx', mix(404.675, originX, arrival));
+      point.setAttribute('cy', mix(302, originY, arrival));
+    } else {
+      const length = paths[0].getTotalLength();
+      const next = paths[0].getPointAtLength(length * phase(t, .72, 2.3));
+      point.setAttribute('cx', next.x);
+      point.setAttribute('cy', next.y);
+    }
+    point.setAttribute('opacity', 1 - phase(t, 2.24, 2.58));
+    pad.setAttribute('opacity', phase(t, .65, 1.4));
+    paths[0].setAttribute('stroke-dashoffset', 1 - phase(t, .72, 2.3));
+    paths[1].setAttribute('stroke-dashoffset', 1 - phase(t, 1.37, 2.4));
+    wings.forEach(w => drawWing(w, t));
+
+    const sweep = phase(t, 5.7, 7.4);
+    setPoints(beam, [
+      [174, 166], [174, 143], [mix(172, 57, sweep), 70], [mix(172, 57, sweep), 97]
+    ]);
+    beam.setAttribute('opacity', phase(t, 5.7, 6.4));
+  }
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let animation;
+
+  function play() {
+    cancelAnimationFrame(animation);
+    if (reducedMotion.matches) {
+      render(8);
+      return;
+    }
+    render(0);
+    let start;
+    function tick(now) {
+      start ??= now;
+      const t = Math.min(8, (now - start) / 1000);
+      render(t);
+      if (t < 8) animation = requestAnimationFrame(tick);
+    }
+    animation = requestAnimationFrame(tick);
+  }
+
+  id('replay').addEventListener('click', play);
+  reducedMotion.addEventListener('change', play);
+  play();
+</script>
+</body>
+</html>

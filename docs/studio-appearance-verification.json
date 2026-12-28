@@ -1,0 +1,209 @@
+{
+  "verifiedOn": "2026-12-26",
+  "appearance": [
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 390,
+      "height": 844,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 320,
+      "height": 568,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 768,
+      "height": 1024,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 844,
+      "height": 390,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "dynamic": true,
+      "static": true,
+      "interactiveChannels": true,
+      "reducedMotion": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 390,
+      "height": 844,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 320,
+      "height": 568,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 768,
+      "height": 1024,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 844,
+      "height": 390,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "dynamic": true,
+      "static": true,
+      "interactiveChannels": true,
+      "reducedMotion": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 390,
+      "height": 844,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 320,
+      "height": 568,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 768,
+      "height": 1024,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 844,
+      "height": 390,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "dynamic": true,
+      "static": true,
+      "interactiveChannels": true,
+      "reducedMotion": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 390,
+      "height": 844,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 320,
+      "height": 568,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 768,
+      "height": 1024,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 844,
+      "height": 390,
+      "fullScreenMenu": true,
+      "keyboard": true,
+      "directNavigation": true
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "dynamic": true,
+      "static": true,
+      "interactiveChannels": true,
+      "reducedMotion": true
+    }
+  ],
+  "logo": [
+    {
+      "engine": "chromium",
+      "exportedMasters": true,
+      "inlineOutlinedArt": true,
+      "animatedSpark": true,
+      "static": true,
+      "reducedMotion": true,
+      "noHydrationWarnings": true
+    },
+    {
+      "engine": "webkit",
+      "exportedMasters": true,
+      "inlineOutlinedArt": true,
+      "animatedSpark": true,
+      "static": true,
+      "reducedMotion": true,
+      "noHydrationWarnings": true
+    }
+  ],
+  "checks": {
+    "sourceLint": "passed",
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "SVGmasters": "valid XML; font-independent",
+    "consoleHydrationWarnings": 0,
+    "productionDeployed": false
+  }
+}

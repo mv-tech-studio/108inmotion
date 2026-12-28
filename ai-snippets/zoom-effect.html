@@ -1,0 +1,17 @@
+const mix = (a, b, t) => a + (b - a) * t;
+
+function drawCamera(progress, windowCenter, finalZoom) {
+  const t = Math.max(0, Math.min(1, (progress - 0.20) / 0.65));
+  const eased = t * t * (3 - 2 * t);
+  const zoom = mix(1, finalZoom, eased);
+
+  // Keep the target in the right-hand illustration area.
+  const aimX = mix(windowCenter.x, 340, eased);
+  const aimY = mix(windowCenter.y, 260, eased);
+
+  buildingLayer.setAttribute(
+    'transform',
+    `translate(${aimX} ${aimY}) scale(${zoom}) ` +
+    `translate(${-windowCenter.x} ${-windowCenter.y})`
+  );
+}

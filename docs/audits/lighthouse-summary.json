@@ -1,0 +1,380 @@
+{
+  "date": "2026-12-23",
+  "url": "http://localhost:3218/",
+  "build": "next build / next start",
+  "environment": "Local production build on macOS; Lighthouse default simulated mobile throttling; desktop 40 ms RTT and 10 Mbps, 1440×900.",
+  "lighthouseVersion": "13.9.1",
+  "baseline": {
+    "mobile": {
+      "device": "mobile",
+      "time": "2026-12-23T18:04:39.597Z",
+      "scores": {
+        "performance": 64,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1361.3598,
+          "display": "1.4 s"
+        },
+        "largest-contentful-paint": {
+          "value": 7136.3598,
+          "display": "7.1 s"
+        },
+        "total-blocking-time": {
+          "value": 466.32010000000014,
+          "display": "470 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 2882.101108900909,
+          "display": "2.9 s"
+        },
+        "total-byte-weight": {
+          "value": 1163921,
+          "display": "Total size was 1,137 KiB"
+        }
+      }
+    },
+    "desktop": {
+      "device": "desktop",
+      "time": "2026-12-23T18:04:46.323Z",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 364.8512,
+          "display": "0.4 s"
+        },
+        "largest-contentful-paint": {
+          "value": 1324.8512,
+          "display": "1.3 s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 558.9252688394699,
+          "display": "0.6 s"
+        },
+        "total-byte-weight": {
+          "value": 1147625,
+          "display": "Total size was 1,121 KiB"
+        }
+      }
+    }
+  },
+  "finalRuns": [
+    {
+      "run": "release-1",
+      "results": [
+        {
+          "device": "mobile",
+          "time": "2026-12-23T18:21:56.061Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 1360.0796,
+              "display": "1.4 s"
+            },
+            "largest-contentful-paint": {
+              "value": 1360.0796,
+              "display": "1.4 s"
+            },
+            "total-blocking-time": {
+              "value": 13.5,
+              "display": "10 ms"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "speed-index": {
+              "value": 1451.2434376228196,
+              "display": "1.5 s"
+            },
+            "total-byte-weight": {
+              "value": 542881,
+              "display": "Total size was 530 KiB"
+            }
+          }
+        },
+        {
+          "device": "desktop",
+          "time": "2026-12-23T18:22:02.054Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 364.8798,
+              "display": "0.4 s"
+            },
+            "largest-contentful-paint": {
+              "value": 364.8798,
+              "display": "0.4 s"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "display": "0 ms"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "speed-index": {
+              "value": 439.07454132537566,
+              "display": "0.4 s"
+            },
+            "total-byte-weight": {
+              "value": 542881,
+              "display": "Total size was 530 KiB"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "release-2",
+      "results": [
+        {
+          "device": "mobile",
+          "time": "2026-12-23T18:22:09.265Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 1354.9759,
+              "display": "1.4 s"
+            },
+            "largest-contentful-paint": {
+              "value": 1354.9759,
+              "display": "1.4 s"
+            },
+            "total-blocking-time": {
+              "value": 4,
+              "display": "0 ms"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "speed-index": {
+              "value": 1553.4581908263688,
+              "display": "1.6 s"
+            },
+            "total-byte-weight": {
+              "value": 542881,
+              "display": "Total size was 530 KiB"
+            }
+          }
+        },
+        {
+          "device": "desktop",
+          "time": "2026-12-23T18:22:15.129Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 366.1571,
+              "display": "0.4 s"
+            },
+            "largest-contentful-paint": {
+              "value": 366.1571,
+              "display": "0.4 s"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "display": "0 ms"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "speed-index": {
+              "value": 444.11144971811103,
+              "display": "0.4 s"
+            },
+            "total-byte-weight": {
+              "value": 542881,
+              "display": "Total size was 530 KiB"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "release-3",
+      "results": [
+        {
+          "device": "mobile",
+          "time": "2026-12-23T18:22:22.376Z",
+          "scores": {
+            "performance": 86,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 1355.1017,
+              "display": "1.4 s"
+            },
+            "largest-contentful-paint": {
+              "value": 4132.652550000001,
+              "display": "4.1 s"
+            },
+            "total-blocking-time": {
+              "value": 10,
+              "display": "10 ms"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "speed-index": {
+              "value": 1468.3158310176664,
+              "display": "1.5 s"
+            },
+            "total-byte-weight": {
+              "value": 542881,
+              "display": "Total size was 530 KiB"
+            }
+          }
+        },
+        {
+          "device": "desktop",
+          "time": "2026-12-23T18:22:28.174Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 366.2572,
+              "display": "0.4 s"
+            },
+            "largest-contentful-paint": {
+              "value": 366.2572,
+              "display": "0.4 s"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "display": "0 ms"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "speed-index": {
+              "value": 457.00096461471895,
+              "display": "0.5 s"
+            },
+            "total-byte-weight": {
+              "value": 542881,
+              "display": "Total size was 530 KiB"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Built-in Browser tool initialization failed: node:process import was blocked by its runtime. Local Playwright browser automation was used.",
+    "Firefox 162.0.1 could not launch: its own generated test-profile folder was reported unavailable. No Firefox result is claimed.",
+    "Browser viewport emulation does not replace physical-device testing or live HTTPS/CDN measurements."
+  ],
+  "postCardVisibilityVerification": {
+    "run": "post-visibility",
+    "results": [
+      {
+        "device": "mobile",
+        "time": "2026-12-23T18:26:37.655Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": {
+            "value": 1356.6836,
+            "display": "1.4 s"
+          },
+          "largest-contentful-paint": {
+            "value": 1356.6836,
+            "display": "1.4 s"
+          },
+          "total-blocking-time": {
+            "value": 16.5,
+            "display": "20 ms"
+          },
+          "cumulative-layout-shift": {
+            "value": 0,
+            "display": "0"
+          }
+        }
+      },
+      {
+        "device": "desktop",
+        "time": "2026-12-23T18:26:43.623Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": {
+            "value": 366.1438,
+            "display": "0.4 s"
+          },
+          "largest-contentful-paint": {
+            "value": 366.1438,
+            "display": "0.4 s"
+          },
+          "total-blocking-time": {
+            "value": 0,
+            "display": "0 ms"
+          },
+          "cumulative-layout-shift": {
+            "value": 0,
+            "display": "0"
+          }
+        }
+      }
+    ]
+  }
+}

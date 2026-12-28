@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>108 In Motion — The Teacher’s Idea</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    background: #0a0a0a;
+    color: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main {
+    min-height: 100svh;
+    max-width: 1440px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    padding: clamp(1.5rem, 6vw, 6rem);
+  }
+  .name { color: #e0c27a; font-weight: 600; letter-spacing: .05em; }
+  h1 {
+    margin: .45em 0 .3em;
+    max-width: 11ch;
+    font: 400 clamp(3rem, 6vw, 6.5rem)/.98 Georgia, serif;
+    letter-spacing: -.05em;
+  }
+  p { color: #c7cdd6; max-width: 34ch; line-height: 1.65; }
+  button {
+    margin-top: 1rem;
+    padding: .7rem 1rem;
+    border: 1px solid #9c7a35;
+    border-radius: 4px;
+    background: transparent;
+    color: #e0c27a;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #e0c27a; outline-offset: 4px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  @media (max-width: 720px) {
+    main { grid-template-columns: 1fr; align-content: center; }
+    svg { max-height: 52svh; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <span class="name">108 In Motion</span>
+    <h1>Give your idea form.</h1>
+    <p>Storytelling websites, business automation, and custom products.</p>
+    <button id="replay" type="button">Replay animation</button>
+  </section>
+
+  <svg viewBox="0 0 680 520" role="img" aria-labelledby="title description">
+    <title id="title">An idea becomes a physics lesson</title>
+    <desc id="description">
+      A gold point becomes a crafted bulb. The bulb’s filament unfolds
+      into a track. A brief push sets a puck in motion, and the puck
+      continues at constant speed after the push ends. The diagram then
+      returns to a single point.
+    </desc>
+
+    <defs>
+      <linearGradient id="brass" x2="1" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#e0c27a"/>
+        <stop offset="1" stop-color="#9c7a35"/>
+      </linearGradient>
+      <radialGradient id="ambient">
+        <stop stop-color="#111827" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <ellipse cx="340" cy="260" rx="318" ry="236" fill="url(#ambient)"/>
+
+    <g id="shell" opacity="0">
+      <path id="contour" pathLength="1" stroke-dasharray="1"
+        d="M302 336
+           C302 302 226 278 226 195
+           C226 129 279 83 340 83
+           C402 83 454 129 454 195
+           C454 258 420 289 391 309
+           L369 336"
+        fill="none" stroke="url(#brass)" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M391 309 L423 274 L397 318 L369 336 Z"
+        fill="#9c7a35"/>
+      <path d="M302 350 H369 M312 364 H359 M325 378 H346"
+        fill="none" stroke="#9c7a35" stroke-width="2"
+        stroke-linecap="round"/>
+    </g>
+
+    <path id="filament" fill="none" stroke="#c9a55a"
+      stroke-width="3" stroke-linecap="round" opacity="0"/>
+
+    <g id="trail" fill="none" stroke="#c7cdd6" stroke-width="1.2">
+      <g id="sample0" opacity="0"><circle r="10"/><path d="M0 19v6"/></g>
+      <g id="sample1" opacity="0"><circle r="10"/><path d="M0 19v6"/></g>
+      <g id="sample2" opacity="0"><circle r="10"/><path d="M0 19v6"/></g>
+    </g>
+
+    <path id="force" d="M-75 0h45m-9-8 9 8-9 8"
+      stroke="#e0c27a" stroke-width="2.4" fill="none"
+      stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+    <circle id="puck" cx="340" cy="226" r="4" fill="url(#brass)"/>
+  </svg>
+</main>
+
+<script>
+  const byId = id => document.getElementById(id);
+  const shell = byId('shell');
+  const contour = byId('contour');
+  const filament = byId('filament');
+  const puck = byId('puck');
+  const force = byId('force');
+  const samples = [0, 1, 2].map(i => byId(`sample${i}`));
+
+  const mix = (a, b, t) => a + (b - a) * t;
+  const ease = x => {
+    const t = Math.max(0, Math.min(1, x));
+    return t * t * (3 - 2 * t);
+  };
+  const phase = (t, start, end) => ease((t - start) / (end - start));
+
+  // Both paths have the same six anchors. Their interpolation makes
+  // the filament visibly become the track.
+  const wire = [
+    [306, 332], [286, 237], [311, 258],
+    [340, 218], [365, 256], [374, 332]
+  ];
+  const track = [
+    [104, 315], [195, 315], [285, 315],
+    [375, 315], [465, 315], [556, 315]
+  ];
+
+  const pushStart = 3.5;
+  const pushEnd = 4.2;
+  const coastEnd = 6.3;
+  const startX = 156;
+  const acceleration = 145;
+  const pushDuration = pushEnd - pushStart;
+  const speed = acceleration * pushDuration;
+  const pushEndX = startX + 0.5 * acceleration * pushDuration ** 2;
+  const puckY = 302;
+
+  function motionX(t) {
+    const dt = Math.max(0, Math.min(t, coastEnd) - pushStart);
+    return dt <= pushDuration
+      ? startX + 0.5 * acceleration * dt ** 2
+      : pushEndX + speed * (dt - pushDuration);
+  }
+
+  function render(t) {
+    const morph = phase(t, 1.5, 3.5);
+    const unwind = phase(t, 6.55, 7.82);
+    const pointX = motionX(coastEnd);
+    const shellFade = 1 - phase(t, 1.7, 3.25);
+
+    shell.setAttribute('opacity', phase(t, .18, .56) * shellFade);
+    shell.setAttribute('transform',
+      `translate(${31 * morph} ${-12 * morph}) rotate(${8 * morph} 340 245)`);
+    contour.setAttribute('stroke-dashoffset', 1 - phase(t, .23, 1.35));
+
+    const points = wire.map(([x, y], i) => [
+      mix(mix(x, track[i][0], morph), pointX, unwind),
+      mix(mix(y, track[i][1], morph), puckY, unwind)
+    ]);
+    filament.setAttribute('d', points.map(([x, y], i) =>
+      `${i ? 'L' : 'M'}${x},${y}`).join(' '));
+    filament.setAttribute('opacity',
+      phase(t, .85, 1.5) * (1 - phase(t, 7.55, 7.82)));
+
+    const x = t < pushStart ? mix(340, startX, morph) : motionX(t);
+    const y = mix(226, puckY, morph);
+    puck.setAttribute('cx', x);
+    puck.setAttribute('cy', y);
+    puck.setAttribute('r', mix(mix(4, 12, morph), 4, unwind));
+    puck.setAttribute('opacity', phase(t, 0, .35));
+
+    // Remove the force arrow at the exact instant the push ends.
+    force.setAttribute('opacity',
+      t < pushEnd ? phase(t, pushStart, pushStart + .13) : 0);
+    force.setAttribute('transform', `translate(${x},${y})`);
+
+    // Equal time intervals during the coast yield equal spacing.
+    samples.forEach((sample, i) => {
+      const sampleTime = pushEnd + .45 * (i + 1);
+      const fadeStart = 6.3 + i * .09;
+      sample.setAttribute('transform', `translate(${motionX(sampleTime)},${puckY})`);
+      sample.setAttribute('opacity', .45 *
+        phase(t, sampleTime, sampleTime + .19) *
+        (1 - phase(t, fadeStart, fadeStart + .25)));
+    });
+  }
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let animation;
+
+  function play() {
+    cancelAnimationFrame(animation);
+    if (reducedMotion.matches) {
+      render(6.29);
+      return;
+    }
+    render(0);
+    let start;
+    function tick(now) {
+      start ??= now;
+      const elapsed = Math.min((now - start) / 1000, 8);
+      render(elapsed);
+      if (elapsed < 8) animation = requestAnimationFrame(tick);
+    }
+    animation = requestAnimationFrame(tick);
+  }
+
+  byId('replay').addEventListener('click', play);
+  reducedMotion.addEventListener('change', play);
+  play();
+</script>
+</body>
+</html>

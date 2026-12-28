@@ -1,0 +1,18 @@
+[
+  {
+    "engine": "chromium",
+    "hiddenReverseFaces": 12,
+    "pricingHandoff": true,
+    "audienceHandoff": true,
+    "keyboardFocus": true,
+    "reducedMotion": true
+  },
+  {
+    "engine": "webkit",
+    "hiddenReverseFaces": 12,
+    "pricingHandoff": true,
+    "audienceHandoff": true,
+    "keyboardFocus": true,
+    "reducedMotion": true
+  }
+]

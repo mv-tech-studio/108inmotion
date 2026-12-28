@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "chromium",
+    "backForward": true,
+    "legacyRoutes": 6,
+    "zoom200": true,
+    "resize": true,
+    "menuEscape": true,
+    "audienceFlip": true
+  },
+  {
+    "engine": "webkit",
+    "backForward": true,
+    "legacyRoutes": 6,
+    "zoom200": true,
+    "resize": true,
+    "menuEscape": true,
+    "audienceFlip": true
+  }
+]

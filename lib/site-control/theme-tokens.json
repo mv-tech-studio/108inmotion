@@ -1,0 +1,4010 @@
+[
+  {
+    "name": "--sc-background-09131c",
+    "role": "background",
+    "hex": "09131c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0e1b25",
+    "role": "background",
+    "hex": "0e1b25",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-12212b",
+    "role": "background",
+    "hex": "12212b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-192b35",
+    "role": "background",
+    "hex": "192b35",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f5f1e7",
+    "role": "foreground",
+    "hex": "f5f1e7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-aebdc0",
+    "role": "foreground",
+    "hex": "aebdc0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-e0b46f",
+    "role": "accent",
+    "hex": "e0b46f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-f3d4a2",
+    "role": "accent",
+    "hex": "f3d4a2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-d0d9d8",
+    "role": "accent",
+    "hex": "d0d9d8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-26363e",
+    "role": "border",
+    "hex": "26363e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-09131ceb",
+    "role": "background",
+    "hex": "09131c",
+    "alpha": 0.92157
+  },
+  {
+    "name": "--sc-foreground-14242c",
+    "role": "foreground",
+    "hex": "14242c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f3d4a2",
+    "role": "background",
+    "hex": "f3d4a2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e0b46f09",
+    "role": "background",
+    "hex": "e0b46f",
+    "alpha": 0.03529
+  },
+  {
+    "name": "--sc-border-e0b46f",
+    "role": "border",
+    "hex": "e0b46f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-c49b5d",
+    "role": "border",
+    "hex": "c49b5d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-9f7843",
+    "role": "border",
+    "hex": "9f7843",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-f3d4a2",
+    "role": "border",
+    "hex": "f3d4a2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-12212bdf",
+    "role": "background",
+    "hex": "12212b",
+    "alpha": 0.87451
+  },
+  {
+    "name": "--sc-border-43585d",
+    "role": "border",
+    "hex": "43585d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-153446",
+    "role": "background",
+    "hex": "153446",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-ffffff03",
+    "role": "background",
+    "hex": "ffffff",
+    "alpha": 0.01176
+  },
+  {
+    "name": "--sc-border-637c83",
+    "role": "border",
+    "hex": "637c83",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-43585d",
+    "role": "background",
+    "hex": "43585d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d0d9d8",
+    "role": "background",
+    "hex": "d0d9d8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-7d969a",
+    "role": "background",
+    "hex": "7d969a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-2e4853",
+    "role": "background",
+    "hex": "2e4853",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e0b46f88",
+    "role": "border",
+    "hex": "e0b46f",
+    "alpha": 0.53333
+  },
+  {
+    "name": "--sc-background-e0b46f15",
+    "role": "background",
+    "hex": "e0b46f",
+    "alpha": 0.08235
+  },
+  {
+    "name": "--sc-background-9f7843",
+    "role": "background",
+    "hex": "9f7843",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-637c83",
+    "role": "background",
+    "hex": "637c83",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-6d7d83",
+    "role": "background",
+    "hex": "6d7d83",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-435e6b",
+    "role": "background",
+    "hex": "435e6b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-192f3d",
+    "role": "background",
+    "hex": "192f3d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-09131c66",
+    "role": "background",
+    "hex": "09131c",
+    "alpha": 0.4
+  },
+  {
+    "name": "--sc-background-09131c00",
+    "role": "background",
+    "hex": "09131c",
+    "alpha": 0.0
+  },
+  {
+    "name": "--sc-background-09131c88",
+    "role": "background",
+    "hex": "09131c",
+    "alpha": 0.53333
+  },
+  {
+    "name": "--sc-background-7f929a",
+    "role": "background",
+    "hex": "7f929a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-395c6d",
+    "role": "background",
+    "hex": "395c6d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e0b46f",
+    "role": "background",
+    "hex": "e0b46f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-58646a",
+    "role": "background",
+    "hex": "58646a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-1e303c",
+    "role": "background",
+    "hex": "1e303c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f5f1e7cc",
+    "role": "foreground",
+    "hex": "f5f1e7",
+    "alpha": 0.8
+  },
+  {
+    "name": "--sc-border-f5f1e766",
+    "role": "border",
+    "hex": "f5f1e7",
+    "alpha": 0.4
+  },
+  {
+    "name": "--sc-foreground-d0d9d8",
+    "role": "foreground",
+    "hex": "d0d9d8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e0b46f18",
+    "role": "background",
+    "hex": "e0b46f",
+    "alpha": 0.09412
+  },
+  {
+    "name": "--sc-background-e5ebea",
+    "role": "background",
+    "hex": "e5ebea",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-43585d",
+    "role": "foreground",
+    "hex": "43585d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-637c8366",
+    "role": "border",
+    "hex": "637c83",
+    "alpha": 0.4
+  },
+  {
+    "name": "--sc-border-e0b46f44",
+    "role": "border",
+    "hex": "e0b46f",
+    "alpha": 0.26667
+  },
+  {
+    "name": "--sc-border-e0b46f66",
+    "role": "border",
+    "hex": "e0b46f",
+    "alpha": 0.4
+  },
+  {
+    "name": "--sc-background-e0b46f0a",
+    "role": "background",
+    "hex": "e0b46f",
+    "alpha": 0.03922
+  },
+  {
+    "name": "--sc-background-0a121c",
+    "role": "background",
+    "hex": "0a121c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-9dcbd6",
+    "role": "accent",
+    "hex": "9dcbd6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-d9c6ef",
+    "role": "accent",
+    "hex": "d9c6ef",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cdb6930c",
+    "role": "background",
+    "hex": "cdb693",
+    "alpha": 0.04706
+  },
+  {
+    "name": "--sc-background-cdb69304",
+    "role": "background",
+    "hex": "cdb693",
+    "alpha": 0.01569
+  },
+  {
+    "name": "--sc-background-cdb69316",
+    "role": "background",
+    "hex": "cdb693",
+    "alpha": 0.08627
+  },
+  {
+    "name": "--sc-background-c8d3d1",
+    "role": "background",
+    "hex": "c8d3d1",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-14242c",
+    "role": "background",
+    "hex": "14242c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-5c7175",
+    "role": "background",
+    "hex": "5c7175",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-b9c3c5",
+    "role": "foreground",
+    "hex": "b9c3c5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b9c3c540",
+    "role": "background",
+    "hex": "b9c3c5",
+    "alpha": 0.25098
+  },
+  {
+    "name": "--sc-foreground-273c38",
+    "role": "foreground",
+    "hex": "273c38",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-70522e",
+    "role": "foreground",
+    "hex": "70522e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-3e5048",
+    "role": "foreground",
+    "hex": "3e5048",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-3f5149",
+    "role": "foreground",
+    "hex": "3f5149",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-3f514940",
+    "role": "background",
+    "hex": "3f5149",
+    "alpha": 0.25098
+  },
+  {
+    "name": "--sc-background-0b0e0d",
+    "role": "background",
+    "hex": "0b0e0d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-111513",
+    "role": "background",
+    "hex": "111513",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-171d19",
+    "role": "background",
+    "hex": "171d19",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-202923",
+    "role": "background",
+    "hex": "202923",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f3eee4",
+    "role": "foreground",
+    "hex": "f3eee4",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-b1b7ae",
+    "role": "foreground",
+    "hex": "b1b7ae",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-cfb183",
+    "role": "accent",
+    "hex": "cfb183",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-efdbb8",
+    "role": "accent",
+    "hex": "efdbb8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-d5d8cd",
+    "role": "accent",
+    "hex": "d5d8cd",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ffffff20",
+    "role": "border",
+    "hex": "ffffff",
+    "alpha": 0.12549
+  },
+  {
+    "name": "--sc-border-ffffff17",
+    "role": "border",
+    "hex": "ffffff",
+    "alpha": 0.0902
+  },
+  {
+    "name": "--sc-background-101512e8",
+    "role": "background",
+    "hex": "101512",
+    "alpha": 0.9098
+  },
+  {
+    "name": "--sc-border-cfb18370",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.43922
+  },
+  {
+    "name": "--sc-background-bba47a0b",
+    "role": "background",
+    "hex": "bba47a",
+    "alpha": 0.04314
+  },
+  {
+    "name": "--sc-foreground-9fa79c",
+    "role": "foreground",
+    "hex": "9fa79c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e4d6bc",
+    "role": "background",
+    "hex": "e4d6bc",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-19201b",
+    "role": "foreground",
+    "hex": "19201b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-19201b",
+    "role": "background",
+    "hex": "19201b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e4d6bc",
+    "role": "foreground",
+    "hex": "e4d6bc",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18307",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.02745
+  },
+  {
+    "name": "--sc-background-111813c9",
+    "role": "background",
+    "hex": "111813",
+    "alpha": 0.78824
+  },
+  {
+    "name": "--sc-border-cfb1833d",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.23922
+  },
+  {
+    "name": "--sc-background-cfb183",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-171e19",
+    "role": "foreground",
+    "hex": "171e19",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-101612",
+    "role": "background",
+    "hex": "101612",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18366",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.4
+  },
+  {
+    "name": "--sc-background-141c16",
+    "role": "background",
+    "hex": "141c16",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-1c261e",
+    "role": "background",
+    "hex": "1c261e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0e1510",
+    "role": "background",
+    "hex": "0e1510",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18338",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.21961
+  },
+  {
+    "name": "--sc-background-0c120fd1",
+    "role": "background",
+    "hex": "0c120f",
+    "alpha": 0.81961
+  },
+  {
+    "name": "--sc-background-cfb18308",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.03137
+  },
+  {
+    "name": "--sc-background-121814",
+    "role": "background",
+    "hex": "121814",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ffffff26",
+    "role": "border",
+    "hex": "ffffff",
+    "alpha": 0.14902
+  },
+  {
+    "name": "--sc-background-d5d8cd",
+    "role": "background",
+    "hex": "d5d8cd",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-111713",
+    "role": "background",
+    "hex": "111713",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-c0cfcc",
+    "role": "accent",
+    "hex": "c0cfcc",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-d1c8bb",
+    "role": "accent",
+    "hex": "d1c8bb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-121915",
+    "role": "background",
+    "hex": "121915",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0c110e",
+    "role": "background",
+    "hex": "0c110e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ffffff2b",
+    "role": "border",
+    "hex": "ffffff",
+    "alpha": 0.16863
+  },
+  {
+    "name": "--sc-foreground-d6d5c9",
+    "role": "foreground",
+    "hex": "d6d5c9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-111a14f5",
+    "role": "background",
+    "hex": "111a14",
+    "alpha": 0.96078
+  },
+  {
+    "name": "--sc-background-cfb1830c",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.04706
+  },
+  {
+    "name": "--sc-border-cfb18315",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.08235
+  },
+  {
+    "name": "--sc-background-354035",
+    "role": "background",
+    "hex": "354035",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-111912",
+    "role": "background",
+    "hex": "111912",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18350",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.31373
+  },
+  {
+    "name": "--sc-background-202820",
+    "role": "background",
+    "hex": "202820",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d5c4a448",
+    "role": "border",
+    "hex": "d5c4a4",
+    "alpha": 0.28235
+  },
+  {
+    "name": "--sc-background-ffffff09",
+    "role": "background",
+    "hex": "ffffff",
+    "alpha": 0.03529
+  },
+  {
+    "name": "--sc-foreground-dcc8a4",
+    "role": "foreground",
+    "hex": "dcc8a4",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d8cebb",
+    "role": "background",
+    "hex": "d8cebb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-3e493b",
+    "role": "foreground",
+    "hex": "3e493b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-f2e2bd99",
+    "role": "border",
+    "hex": "f2e2bd",
+    "alpha": 0.6
+  },
+  {
+    "name": "--sc-background-273b36",
+    "role": "background",
+    "hex": "273b36",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-342e25",
+    "role": "background",
+    "hex": "342e25",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-32382e",
+    "role": "background",
+    "hex": "32382e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e5d4b1",
+    "role": "border",
+    "hex": "e5d4b1",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-cad6c9",
+    "role": "foreground",
+    "hex": "cad6c9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-3c3225",
+    "role": "background",
+    "hex": "3c3225",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18387",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.52941
+  },
+  {
+    "name": "--sc-border-cfb1832d",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.17647
+  },
+  {
+    "name": "--sc-border-efdbb88c",
+    "role": "border",
+    "hex": "efdbb8",
+    "alpha": 0.54902
+  },
+  {
+    "name": "--sc-background-cfb1831c",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.1098
+  },
+  {
+    "name": "--sc-background-cfb18309",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.03529
+  },
+  {
+    "name": "--sc-border-cfb1831c",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.1098
+  },
+  {
+    "name": "--sc-background-cfb18321",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.12941
+  },
+  {
+    "name": "--sc-background-cfb18335",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.20784
+  },
+  {
+    "name": "--sc-background-0b0e0de6",
+    "role": "background",
+    "hex": "0b0e0d",
+    "alpha": 0.90196
+  },
+  {
+    "name": "--sc-background-131814",
+    "role": "background",
+    "hex": "131814",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-171c16",
+    "role": "background",
+    "hex": "171c16",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-2b2c20",
+    "role": "background",
+    "hex": "2b2c20",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18355",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.33333
+  },
+  {
+    "name": "--sc-background-cfb1830d",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.05098
+  },
+  {
+    "name": "--sc-foreground-43585d26",
+    "role": "foreground",
+    "hex": "43585d",
+    "alpha": 0.14902
+  },
+  {
+    "name": "--sc-background-cfb18314",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.07843
+  },
+  {
+    "name": "--sc-paint-cfb18350",
+    "role": "paint",
+    "hex": "cfb183",
+    "alpha": 0.31373
+  },
+  {
+    "name": "--sc-paint-efdbb89c",
+    "role": "paint",
+    "hex": "efdbb8",
+    "alpha": 0.61176
+  },
+  {
+    "name": "--sc-background-24291d",
+    "role": "background",
+    "hex": "24291d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18326",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.14902
+  },
+  {
+    "name": "--sc-border-ffffff12",
+    "role": "border",
+    "hex": "ffffff",
+    "alpha": 0.07059
+  },
+  {
+    "name": "--sc-background-0c0d0b",
+    "role": "background",
+    "hex": "0c0d0b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18342",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.25882
+  },
+  {
+    "name": "--sc-background-080a09e8",
+    "role": "background",
+    "hex": "080a09",
+    "alpha": 0.9098
+  },
+  {
+    "name": "--sc-background-0b0d0b",
+    "role": "background",
+    "hex": "0b0d0b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0a0d0bba",
+    "role": "background",
+    "hex": "0a0d0b",
+    "alpha": 0.72941
+  },
+  {
+    "name": "--sc-background-0a0d0b66",
+    "role": "background",
+    "hex": "0a0d0b",
+    "alpha": 0.4
+  },
+  {
+    "name": "--sc-background-0a0d0b99",
+    "role": "background",
+    "hex": "0a0d0b",
+    "alpha": 0.6
+  },
+  {
+    "name": "--sc-background-0b0e0de8",
+    "role": "background",
+    "hex": "0b0e0d",
+    "alpha": 0.9098
+  },
+  {
+    "name": "--sc-foreground-b4b7ad",
+    "role": "foreground",
+    "hex": "b4b7ad",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e1cc9c52",
+    "role": "border",
+    "hex": "e1cc9c",
+    "alpha": 0.32157
+  },
+  {
+    "name": "--sc-background-111510",
+    "role": "background",
+    "hex": "111510",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-161b16",
+    "role": "background",
+    "hex": "161b16",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c0c7b9",
+    "role": "foreground",
+    "hex": "c0c7b9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b8ac8e",
+    "role": "background",
+    "hex": "b8ac8e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d4c4a6",
+    "role": "foreground",
+    "hex": "d4c4a6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-30291f",
+    "role": "background",
+    "hex": "30291f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0d100e",
+    "role": "background",
+    "hex": "0d100e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d9cbb2",
+    "role": "foreground",
+    "hex": "d9cbb2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-121710",
+    "role": "background",
+    "hex": "121710",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ead7b5",
+    "role": "foreground",
+    "hex": "ead7b5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ead7b5",
+    "role": "border",
+    "hex": "ead7b5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c0c2b6",
+    "role": "foreground",
+    "hex": "c0c2b6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-dec6a0",
+    "role": "foreground",
+    "hex": "dec6a0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18344",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.26667
+  },
+  {
+    "name": "--sc-background-cfb18338",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.21961
+  },
+  {
+    "name": "--sc-background-f0d9b2",
+    "role": "background",
+    "hex": "f0d9b2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-171b14bd",
+    "role": "background",
+    "hex": "171b14",
+    "alpha": 0.74118
+  },
+  {
+    "name": "--sc-background-0d100c",
+    "role": "background",
+    "hex": "0d100c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f1eadc",
+    "role": "foreground",
+    "hex": "f1eadc",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-070a06a8",
+    "role": "background",
+    "hex": "070a06",
+    "alpha": 0.65882
+  },
+  {
+    "name": "--sc-border-e0cfaa32",
+    "role": "border",
+    "hex": "e0cfaa",
+    "alpha": 0.19608
+  },
+  {
+    "name": "--sc-foreground-e5c894",
+    "role": "foreground",
+    "hex": "e5c894",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c4c7b8",
+    "role": "foreground",
+    "hex": "c4c7b8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e2cda752",
+    "role": "border",
+    "hex": "e2cda7",
+    "alpha": 0.32157
+  },
+  {
+    "name": "--sc-background-d9c5a3",
+    "role": "background",
+    "hex": "d9c5a3",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-1c2318",
+    "role": "foreground",
+    "hex": "1c2318",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f0dec0",
+    "role": "background",
+    "hex": "f0dec0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f1e6cb",
+    "role": "foreground",
+    "hex": "f1e6cb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e3bd7c",
+    "role": "foreground",
+    "hex": "e3bd7c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f0e5ca",
+    "role": "background",
+    "hex": "f0e5ca",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-12110df2",
+    "role": "background",
+    "hex": "12110d",
+    "alpha": 0.94902
+  },
+  {
+    "name": "--sc-background-13100c55",
+    "role": "background",
+    "hex": "13100c",
+    "alpha": 0.33333
+  },
+  {
+    "name": "--sc-background-e6dcc6f0",
+    "role": "background",
+    "hex": "e6dcc6",
+    "alpha": 0.94118
+  },
+  {
+    "name": "--sc-foreground-6b5130",
+    "role": "foreground",
+    "hex": "6b5130",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e9d1a6",
+    "role": "border",
+    "hex": "e9d1a6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d1c4aa",
+    "role": "foreground",
+    "hex": "d1c4aa",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0b0d09e0",
+    "role": "background",
+    "hex": "0b0d09",
+    "alpha": 0.87843
+  },
+  {
+    "name": "--sc-background-11150a44",
+    "role": "background",
+    "hex": "11150a",
+    "alpha": 0.26667
+  },
+  {
+    "name": "--sc-border-d5c9ac80",
+    "role": "border",
+    "hex": "d5c9ac",
+    "alpha": 0.50196
+  },
+  {
+    "name": "--sc-foreground-ded5bd",
+    "role": "foreground",
+    "hex": "ded5bd",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-11150dd9",
+    "role": "background",
+    "hex": "11150d",
+    "alpha": 0.85098
+  },
+  {
+    "name": "--sc-border-d5bc8f50",
+    "role": "border",
+    "hex": "d5bc8f",
+    "alpha": 0.31373
+  },
+  {
+    "name": "--sc-foreground-e0d2b4",
+    "role": "foreground",
+    "hex": "e0d2b4",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e4d2a7",
+    "role": "border",
+    "hex": "e4d2a7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-2b2c1fe0",
+    "role": "background",
+    "hex": "2b2c1f",
+    "alpha": 0.87843
+  },
+  {
+    "name": "--sc-background-9e7e54",
+    "role": "background",
+    "hex": "9e7e54",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b5b0a1",
+    "role": "background",
+    "hex": "b5b0a1",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-6e4d2129",
+    "role": "background",
+    "hex": "6e4d21",
+    "alpha": 0.16078
+  },
+  {
+    "name": "--sc-background-17120e",
+    "role": "background",
+    "hex": "17120e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e8d9be",
+    "role": "foreground",
+    "hex": "e8d9be",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c2ad89",
+    "role": "foreground",
+    "hex": "c2ad89",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bca37b",
+    "role": "foreground",
+    "hex": "bca37b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c9baa0",
+    "role": "foreground",
+    "hex": "c9baa0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e0c89e",
+    "role": "foreground",
+    "hex": "e0c89e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-c0a071",
+    "role": "background",
+    "hex": "c0a071",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-746c58",
+    "role": "background",
+    "hex": "746c58",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e8dad2",
+    "role": "background",
+    "hex": "e8dad2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-4f3732",
+    "role": "foreground",
+    "hex": "4f3732",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d9c3bc",
+    "role": "background",
+    "hex": "d9c3bc",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-77574b30",
+    "role": "border",
+    "hex": "77574b",
+    "alpha": 0.18824
+  },
+  {
+    "name": "--sc-foreground-886152",
+    "role": "foreground",
+    "hex": "886152",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-78594d",
+    "role": "foreground",
+    "hex": "78594d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f4e4db",
+    "role": "foreground",
+    "hex": "f4e4db",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-785247",
+    "role": "background",
+    "hex": "785247",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-785247",
+    "role": "border",
+    "hex": "785247",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e7d7cdd9",
+    "role": "background",
+    "hex": "e7d7cd",
+    "alpha": 0.85098
+  },
+  {
+    "name": "--sc-foreground-62453b",
+    "role": "foreground",
+    "hex": "62453b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-9b776640",
+    "role": "border",
+    "hex": "9b7766",
+    "alpha": 0.25098
+  },
+  {
+    "name": "--sc-background-735447",
+    "role": "background",
+    "hex": "735447",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f5e4d8",
+    "role": "foreground",
+    "hex": "f5e4d8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-111710",
+    "role": "background",
+    "hex": "111710",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-030603df",
+    "role": "background",
+    "hex": "030603",
+    "alpha": 0.87451
+  },
+  {
+    "name": "--sc-background-0a0e08e6",
+    "role": "background",
+    "hex": "0a0e08",
+    "alpha": 0.90196
+  },
+  {
+    "name": "--sc-background-0b100a77",
+    "role": "background",
+    "hex": "0b100a",
+    "alpha": 0.46667
+  },
+  {
+    "name": "--sc-background-0b100a33",
+    "role": "background",
+    "hex": "0b100a",
+    "alpha": 0.2
+  },
+  {
+    "name": "--sc-foreground-fff1d6",
+    "role": "foreground",
+    "hex": "fff1d6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-493820",
+    "role": "background",
+    "hex": "493820",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f7e1b9",
+    "role": "foreground",
+    "hex": "f7e1b9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-634237",
+    "role": "background",
+    "hex": "634237",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-fff0e6",
+    "role": "foreground",
+    "hex": "fff0e6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-65473d",
+    "role": "foreground",
+    "hex": "65473d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-694a3e",
+    "role": "foreground",
+    "hex": "694a3e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c6c6b9",
+    "role": "foreground",
+    "hex": "c6c6b9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-080a09f5",
+    "role": "background",
+    "hex": "080a09",
+    "alpha": 0.96078
+  },
+  {
+    "name": "--sc-border-cfb18336",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.21176
+  },
+  {
+    "name": "--sc-border-cfb183a3",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.63922
+  },
+  {
+    "name": "--sc-border-ffffff16",
+    "role": "border",
+    "hex": "ffffff",
+    "alpha": 0.08627
+  },
+  {
+    "name": "--sc-background-191b14",
+    "role": "background",
+    "hex": "191b14",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d6ccba",
+    "role": "background",
+    "hex": "d6ccba",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-272b20",
+    "role": "foreground",
+    "hex": "272b20",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-9f8d6d",
+    "role": "background",
+    "hex": "9f8d6d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-c5b89c",
+    "role": "background",
+    "hex": "c5b89c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b9a986",
+    "role": "background",
+    "hex": "b9a986",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-514e3d",
+    "role": "background",
+    "hex": "514e3d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-7f6f50",
+    "role": "border",
+    "hex": "7f6f50",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b4a17c",
+    "role": "background",
+    "hex": "b4a17c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-454b39",
+    "role": "background",
+    "hex": "454b39",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-262e25",
+    "role": "background",
+    "hex": "262e25",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-796749",
+    "role": "background",
+    "hex": "796749",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-8e7a57",
+    "role": "background",
+    "hex": "8e7a57",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-9a8c70",
+    "role": "background",
+    "hex": "9a8c70",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-efebe2",
+    "role": "background",
+    "hex": "efebe2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-7d725f44",
+    "role": "border",
+    "hex": "7d725f",
+    "alpha": 0.26667
+  },
+  {
+    "name": "--sc-foreground-d1c3a7",
+    "role": "foreground",
+    "hex": "d1c3a7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c2b69e",
+    "role": "foreground",
+    "hex": "c2b69e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e3ddce",
+    "role": "foreground",
+    "hex": "e3ddce",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-23251c",
+    "role": "background",
+    "hex": "23251c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-a58b61",
+    "role": "background",
+    "hex": "a58b61",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-ae956e",
+    "role": "background",
+    "hex": "ae956e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b8a17c",
+    "role": "background",
+    "hex": "b8a17c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-a9916e",
+    "role": "background",
+    "hex": "a9916e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-a9a38d",
+    "role": "background",
+    "hex": "a9a38d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-c6c0a9",
+    "role": "background",
+    "hex": "c6c0a9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-bdb69d",
+    "role": "background",
+    "hex": "bdb69d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cbc6b3",
+    "role": "background",
+    "hex": "cbc6b3",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ccc3ad",
+    "role": "foreground",
+    "hex": "ccc3ad",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-fff0cf",
+    "role": "foreground",
+    "hex": "fff0cf",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b39a71",
+    "role": "background",
+    "hex": "b39a71",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c3bda9",
+    "role": "foreground",
+    "hex": "c3bda9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f0d4a3",
+    "role": "foreground",
+    "hex": "f0d4a3",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-f0d4a3",
+    "role": "border",
+    "hex": "f0d4a3",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18370",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.43922
+  },
+  {
+    "name": "--sc-paint-cfb18324",
+    "role": "paint",
+    "hex": "cfb183",
+    "alpha": 0.14118
+  },
+  {
+    "name": "--sc-paint-f1d9ab",
+    "role": "paint",
+    "hex": "f1d9ab",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18380",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.50196
+  },
+  {
+    "name": "--sc-background-cfb18310",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.06275
+  },
+  {
+    "name": "--sc-foreground-c5c7ba",
+    "role": "foreground",
+    "hex": "c5c7ba",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c6b58f",
+    "role": "foreground",
+    "hex": "c6b58f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e2d8c5",
+    "role": "background",
+    "hex": "e2d8c5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d4c7ad",
+    "role": "background",
+    "hex": "d4c7ad",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-34392b",
+    "role": "foreground",
+    "hex": "34392b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e6d7b6",
+    "role": "border",
+    "hex": "e6d7b6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-fff9e378",
+    "role": "background",
+    "hex": "fff9e3",
+    "alpha": 0.47059
+  },
+  {
+    "name": "--sc-background-b5a17b",
+    "role": "background",
+    "hex": "b5a17b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0e1410",
+    "role": "background",
+    "hex": "0e1410",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-625738",
+    "role": "foreground",
+    "hex": "625738",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-5a5038",
+    "role": "foreground",
+    "hex": "5a5038",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-66583a",
+    "role": "foreground",
+    "hex": "66583a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-4b503f",
+    "role": "foreground",
+    "hex": "4b503f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-76613c30",
+    "role": "border",
+    "hex": "76613c",
+    "alpha": 0.18824
+  },
+  {
+    "name": "--sc-foreground-3f4535",
+    "role": "foreground",
+    "hex": "3f4535",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ecd4a2",
+    "role": "border",
+    "hex": "ecd4a2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-5b5138",
+    "role": "border",
+    "hex": "5b5138",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-cfb183",
+    "role": "paint",
+    "hex": "cfb183",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb1830b",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.04314
+  },
+  {
+    "name": "--sc-background-101610",
+    "role": "background",
+    "hex": "101610",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0d120e",
+    "role": "background",
+    "hex": "0d120e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d6c6a9",
+    "role": "foreground",
+    "hex": "d6c6a9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-c9ad7e",
+    "role": "paint",
+    "hex": "c9ad7e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-cfb18304",
+    "role": "paint",
+    "hex": "cfb183",
+    "alpha": 0.01569
+  },
+  {
+    "name": "--sc-paint-cfb18313",
+    "role": "paint",
+    "hex": "cfb183",
+    "alpha": 0.07451
+  },
+  {
+    "name": "--sc-paint-cfb1832e",
+    "role": "paint",
+    "hex": "cfb183",
+    "alpha": 0.18039
+  },
+  {
+    "name": "--sc-paint-e7d1a7",
+    "role": "paint",
+    "hex": "e7d1a7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-182018",
+    "role": "paint",
+    "hex": "182018",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-d6bb89",
+    "role": "paint",
+    "hex": "d6bb89",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-20271c",
+    "role": "paint",
+    "hex": "20271c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-cfb18345",
+    "role": "paint",
+    "hex": "cfb183",
+    "alpha": 0.27059
+  },
+  {
+    "name": "--sc-paint-d0b486",
+    "role": "paint",
+    "hex": "d0b486",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-f5ddae",
+    "role": "paint",
+    "hex": "f5ddae",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-203122",
+    "role": "paint",
+    "hex": "203122",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18328",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.15686
+  },
+  {
+    "name": "--sc-foreground-aeb69e",
+    "role": "foreground",
+    "hex": "aeb69e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18329",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.16078
+  },
+  {
+    "name": "--sc-background-151d14",
+    "role": "background",
+    "hex": "151d14",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb1839c",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.61176
+  },
+  {
+    "name": "--sc-foreground-c9b99a",
+    "role": "foreground",
+    "hex": "c9b99a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d3d7c8",
+    "role": "foreground",
+    "hex": "d3d7c8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-b8bda9",
+    "role": "foreground",
+    "hex": "b8bda9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bfc6b3",
+    "role": "foreground",
+    "hex": "bfc6b3",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18391",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.56863
+  },
+  {
+    "name": "--sc-background-182016",
+    "role": "background",
+    "hex": "182016",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f3ddb7",
+    "role": "foreground",
+    "hex": "f3ddb7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb1834f",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.3098
+  },
+  {
+    "name": "--sc-foreground-c8ba9b",
+    "role": "foreground",
+    "hex": "c8ba9b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18345",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.27059
+  },
+  {
+    "name": "--sc-border-cfb18330",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.18824
+  },
+  {
+    "name": "--sc-border-d6c098",
+    "role": "border",
+    "hex": "d6c098",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-141a13",
+    "role": "foreground",
+    "hex": "141a13",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d6c6a9",
+    "role": "background",
+    "hex": "d6c6a9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0b110d",
+    "role": "background",
+    "hex": "0b110d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e0e3d6",
+    "role": "foreground",
+    "hex": "e0e3d6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ecd6ac",
+    "role": "border",
+    "hex": "ecd6ac",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-1c2319",
+    "role": "background",
+    "hex": "1c2319",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c9b58c",
+    "role": "foreground",
+    "hex": "c9b58c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d6c098",
+    "role": "foreground",
+    "hex": "d6c098",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c7b797",
+    "role": "foreground",
+    "hex": "c7b797",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ece9dc",
+    "role": "foreground",
+    "hex": "ece9dc",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-b6a47880",
+    "role": "border",
+    "hex": "b6a478",
+    "alpha": 0.50196
+  },
+  {
+    "name": "--sc-background-cfb18315",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.08235
+  },
+  {
+    "name": "--sc-background-141c12",
+    "role": "background",
+    "hex": "141c12",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-cfbc96",
+    "role": "foreground",
+    "hex": "cfbc96",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e1e3d5",
+    "role": "foreground",
+    "hex": "e1e3d5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ffffff14",
+    "role": "border",
+    "hex": "ffffff",
+    "alpha": 0.07843
+  },
+  {
+    "name": "--sc-foreground-b8c1ab",
+    "role": "foreground",
+    "hex": "b8c1ab",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-cfbf9c",
+    "role": "foreground",
+    "hex": "cfbf9c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18345",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.27059
+  },
+  {
+    "name": "--sc-border-d8bd87",
+    "role": "border",
+    "hex": "d8bd87",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e4cda2",
+    "role": "foreground",
+    "hex": "e4cda2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d8bd87",
+    "role": "background",
+    "hex": "d8bd87",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18312",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.07059
+  },
+  {
+    "name": "--sc-foreground-bcb59e",
+    "role": "foreground",
+    "hex": "bcb59e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d3bc8c",
+    "role": "foreground",
+    "hex": "d3bc8c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e5d8bb",
+    "role": "foreground",
+    "hex": "e5d8bb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c9cfbe",
+    "role": "foreground",
+    "hex": "c9cfbe",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d6bc8c",
+    "role": "border",
+    "hex": "d6bc8c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-edd9b4",
+    "role": "foreground",
+    "hex": "edd9b4",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-b8bba7",
+    "role": "foreground",
+    "hex": "b8bba7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18330",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.18824
+  },
+  {
+    "name": "--sc-background-555e49",
+    "role": "background",
+    "hex": "555e49",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f1d8a7",
+    "role": "foreground",
+    "hex": "f1d8a7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f1d8a7",
+    "role": "background",
+    "hex": "f1d8a7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-969e88",
+    "role": "foreground",
+    "hex": "969e88",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bfc5b3",
+    "role": "foreground",
+    "hex": "bfc5b3",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18355",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.33333
+  },
+  {
+    "name": "--sc-foreground-dfc79b",
+    "role": "foreground",
+    "hex": "dfc79b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0b100d",
+    "role": "background",
+    "hex": "0b100d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-a9afa4",
+    "role": "foreground",
+    "hex": "a9afa4",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18320",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.12549
+  },
+  {
+    "name": "--sc-foreground-b8a37b",
+    "role": "foreground",
+    "hex": "b8a37b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f0dfbd",
+    "role": "foreground",
+    "hex": "f0dfbd",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e5bf7e",
+    "role": "border",
+    "hex": "e5bf7e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ecd6b0",
+    "role": "foreground",
+    "hex": "ecd6b0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18325",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.1451
+  },
+  {
+    "name": "--sc-background-101511",
+    "role": "background",
+    "hex": "101511",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c6ae81",
+    "role": "foreground",
+    "hex": "c6ae81",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-eee5d3",
+    "role": "foreground",
+    "hex": "eee5d3",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bec4b8",
+    "role": "foreground",
+    "hex": "bec4b8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d7d9cb",
+    "role": "foreground",
+    "hex": "d7d9cb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d6b47a",
+    "role": "foreground",
+    "hex": "d6b47a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-090d0b",
+    "role": "background",
+    "hex": "090d0b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-b5b8a9",
+    "role": "foreground",
+    "hex": "b5b8a9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d6bb89",
+    "role": "foreground",
+    "hex": "d6bb89",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-151c15",
+    "role": "background",
+    "hex": "151c15",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e9d8b6",
+    "role": "foreground",
+    "hex": "e9d8b6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ecd1a0",
+    "role": "border",
+    "hex": "ecd1a0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb1831b",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.10588
+  },
+  {
+    "name": "--sc-background-d7b67f",
+    "role": "background",
+    "hex": "d7b67f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-baa57e",
+    "role": "background",
+    "hex": "baa57e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-a7af9f",
+    "role": "foreground",
+    "hex": "a7af9f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18318",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.09412
+  },
+  {
+    "name": "--sc-foreground-cfb183",
+    "role": "foreground",
+    "hex": "cfb183",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-b7c0b0",
+    "role": "foreground",
+    "hex": "b7c0b0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-191e15",
+    "role": "foreground",
+    "hex": "191e15",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-dac49c",
+    "role": "background",
+    "hex": "dac49c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18360",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.37647
+  },
+  {
+    "name": "--sc-background-dbc490",
+    "role": "background",
+    "hex": "dbc490",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-8f774c",
+    "role": "background",
+    "hex": "8f774c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f2d99a",
+    "role": "background",
+    "hex": "f2d99a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b78b43",
+    "role": "background",
+    "hex": "b78b43",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-392d16",
+    "role": "background",
+    "hex": "392d16",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d4d5c7",
+    "role": "foreground",
+    "hex": "d4d5c7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-141c15",
+    "role": "background",
+    "hex": "141c15",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ece2ce",
+    "role": "foreground",
+    "hex": "ece2ce",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-aab19f",
+    "role": "foreground",
+    "hex": "aab19f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18344",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.26667
+  },
+  {
+    "name": "--sc-foreground-d5b784",
+    "role": "foreground",
+    "hex": "d5b784",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f0d5a5",
+    "role": "foreground",
+    "hex": "f0d5a5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18328",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.15686
+  },
+  {
+    "name": "--sc-foreground-d7dacb",
+    "role": "foreground",
+    "hex": "d7dacb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e9d2a9",
+    "role": "foreground",
+    "hex": "e9d2a9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e8c991",
+    "role": "foreground",
+    "hex": "e8c991",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18333",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.2
+  },
+  {
+    "name": "--sc-background-9e7546",
+    "role": "background",
+    "hex": "9e7546",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-af8656",
+    "role": "background",
+    "hex": "af8656",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-8b693f",
+    "role": "background",
+    "hex": "8b693f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b38b58",
+    "role": "background",
+    "hex": "b38b58",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-3a4545",
+    "role": "background",
+    "hex": "3a4545",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-445050",
+    "role": "background",
+    "hex": "445050",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-354141",
+    "role": "background",
+    "hex": "354141",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f0e4cb",
+    "role": "foreground",
+    "hex": "f0e4cb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e8d2aa",
+    "role": "foreground",
+    "hex": "e8d2aa",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-161e16e8",
+    "role": "background",
+    "hex": "161e16",
+    "alpha": 0.9098
+  },
+  {
+    "name": "--sc-foreground-dfc18d",
+    "role": "foreground",
+    "hex": "dfc18d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-efe1c5",
+    "role": "foreground",
+    "hex": "efe1c5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bbc2b0",
+    "role": "foreground",
+    "hex": "bbc2b0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e0d3b9",
+    "role": "foreground",
+    "hex": "e0d3b9",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18375",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.45882
+  },
+  {
+    "name": "--sc-foreground-152013",
+    "role": "foreground",
+    "hex": "152013",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-111711",
+    "role": "background",
+    "hex": "111711",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-dfd4bd",
+    "role": "foreground",
+    "hex": "dfd4bd",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18322",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.13333
+  },
+  {
+    "name": "--sc-foreground-efdbb6",
+    "role": "foreground",
+    "hex": "efdbb6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-b5beaa",
+    "role": "foreground",
+    "hex": "b5beaa",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bfc3b5",
+    "role": "foreground",
+    "hex": "bfc3b5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e5d3ae",
+    "role": "foreground",
+    "hex": "e5d3ae",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c8c9bd",
+    "role": "foreground",
+    "hex": "c8c9bd",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c5ad7e",
+    "role": "foreground",
+    "hex": "c5ad7e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18340",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.25098
+  },
+  {
+    "name": "--sc-background-cfb1830a",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.03922
+  },
+  {
+    "name": "--sc-background-101611",
+    "role": "background",
+    "hex": "101611",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e3c68f",
+    "role": "foreground",
+    "hex": "e3c68f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-a8ad9a",
+    "role": "foreground",
+    "hex": "a8ad9a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d8d5c6",
+    "role": "foreground",
+    "hex": "d8d5c6",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d6ba83",
+    "role": "foreground",
+    "hex": "d6ba83",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-eee3cc",
+    "role": "foreground",
+    "hex": "eee3cc",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-aab39f",
+    "role": "foreground",
+    "hex": "aab39f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e2c48b",
+    "role": "foreground",
+    "hex": "e2c48b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c2b28e",
+    "role": "foreground",
+    "hex": "c2b28e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-1c251b",
+    "role": "background",
+    "hex": "1c251b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-2c3324",
+    "role": "background",
+    "hex": "2c3324",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-dbccaa",
+    "role": "background",
+    "hex": "dbccaa",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-242a20",
+    "role": "foreground",
+    "hex": "242a20",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-363e2c",
+    "role": "background",
+    "hex": "363e2c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d8bd83",
+    "role": "border",
+    "hex": "d8bd83",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d8bd83",
+    "role": "background",
+    "hex": "d8bd83",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c4b38d",
+    "role": "foreground",
+    "hex": "c4b38d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-9c7b49",
+    "role": "background",
+    "hex": "9c7b49",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-745c38",
+    "role": "background",
+    "hex": "745c38",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d2b175",
+    "role": "border",
+    "hex": "d2b175",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-a98c5b",
+    "role": "border",
+    "hex": "a98c5b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-323b2b",
+    "role": "background",
+    "hex": "323b2b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-222c21",
+    "role": "background",
+    "hex": "222c21",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-746143",
+    "role": "border",
+    "hex": "746143",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-746143",
+    "role": "background",
+    "hex": "746143",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f2dca2",
+    "role": "background",
+    "hex": "f2dca2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b89854",
+    "role": "background",
+    "hex": "b89854",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-ffe5a177",
+    "role": "background",
+    "hex": "ffe5a1",
+    "alpha": 0.46667
+  },
+  {
+    "name": "--sc-border-9b7d4b",
+    "role": "border",
+    "hex": "9b7d4b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d3c09a",
+    "role": "background",
+    "hex": "d3c09a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-5a654a",
+    "role": "border",
+    "hex": "5a654a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b9935d",
+    "role": "background",
+    "hex": "b9935d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-c49e68",
+    "role": "background",
+    "hex": "c49e68",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e3c28a",
+    "role": "border",
+    "hex": "e3c28a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e9dcbf",
+    "role": "background",
+    "hex": "e9dcbf",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d6c6a2",
+    "role": "border",
+    "hex": "d6c6a2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-473626",
+    "role": "background",
+    "hex": "473626",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-544f37",
+    "role": "background",
+    "hex": "544f37",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b8935a",
+    "role": "background",
+    "hex": "b8935a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d1ae74",
+    "role": "border",
+    "hex": "d1ae74",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18388",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.53333
+  },
+  {
+    "name": "--sc-border-dec28d",
+    "role": "border",
+    "hex": "dec28d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-243022",
+    "role": "background",
+    "hex": "243022",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d3b67d",
+    "role": "border",
+    "hex": "d3b67d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18377",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.46667
+  },
+  {
+    "name": "--sc-background-172116",
+    "role": "background",
+    "hex": "172116",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d9c395",
+    "role": "background",
+    "hex": "d9c395",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-182014",
+    "role": "foreground",
+    "hex": "182014",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f1d39b",
+    "role": "background",
+    "hex": "f1d39b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-1b251a",
+    "role": "background",
+    "hex": "1b251a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e4c98a44",
+    "role": "background",
+    "hex": "e4c98a",
+    "alpha": 0.26667
+  },
+  {
+    "name": "--sc-background-e9cc91",
+    "role": "background",
+    "hex": "e9cc91",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d4b77e",
+    "role": "border",
+    "hex": "d4b77e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-202b1b",
+    "role": "background",
+    "hex": "202b1b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-1c2619",
+    "role": "background",
+    "hex": "1c2619",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-141b14",
+    "role": "background",
+    "hex": "141b14",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-795735",
+    "role": "background",
+    "hex": "795735",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-997147",
+    "role": "background",
+    "hex": "997147",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c4b58f",
+    "role": "foreground",
+    "hex": "c4b58f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-111a12",
+    "role": "background",
+    "hex": "111a12",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-b7ab8b",
+    "role": "foreground",
+    "hex": "b7ab8b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18333",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.2
+  },
+  {
+    "name": "--sc-background-2b3321",
+    "role": "background",
+    "hex": "2b3321",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb183bb",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.73333
+  },
+  {
+    "name": "--sc-background-dbc18b",
+    "role": "background",
+    "hex": "dbc18b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb18306",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.02353
+  },
+  {
+    "name": "--sc-paint-cbb17c66",
+    "role": "paint",
+    "hex": "cbb17c",
+    "alpha": 0.4
+  },
+  {
+    "name": "--sc-paint-e4c68e",
+    "role": "paint",
+    "hex": "e4c68e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-363e29",
+    "role": "background",
+    "hex": "363e29",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-131c13",
+    "role": "background",
+    "hex": "131c13",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18335",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.20784
+  },
+  {
+    "name": "--sc-foreground-d3c19c",
+    "role": "foreground",
+    "hex": "d3c19c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-eed4a1",
+    "role": "background",
+    "hex": "eed4a1",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b69254",
+    "role": "background",
+    "hex": "b69254",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-1b2519",
+    "role": "foreground",
+    "hex": "1b2519",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-f4dbab",
+    "role": "border",
+    "hex": "f4dbab",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e4c58d99",
+    "role": "border",
+    "hex": "e4c58d",
+    "alpha": 0.6
+  },
+  {
+    "name": "--sc-foreground-d6b97f",
+    "role": "foreground",
+    "hex": "d6b97f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d4b67c25",
+    "role": "background",
+    "hex": "d4b67c",
+    "alpha": 0.1451
+  },
+  {
+    "name": "--sc-border-c6a66c99",
+    "role": "border",
+    "hex": "c6a66c",
+    "alpha": 0.6
+  },
+  {
+    "name": "--sc-background-3b412b",
+    "role": "background",
+    "hex": "3b412b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-151f15",
+    "role": "background",
+    "hex": "151f15",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-1b2419",
+    "role": "background",
+    "hex": "1b2419",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-70704a33",
+    "role": "background",
+    "hex": "70704a",
+    "alpha": 0.2
+  },
+  {
+    "name": "--sc-background-29372488",
+    "role": "background",
+    "hex": "293724",
+    "alpha": 0.53333
+  },
+  {
+    "name": "--sc-foreground-d5bf92",
+    "role": "foreground",
+    "hex": "d5bf92",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d3b77c",
+    "role": "border",
+    "hex": "d3b77c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-cfb1833b",
+    "role": "background",
+    "hex": "cfb183",
+    "alpha": 0.23137
+  },
+  {
+    "name": "--sc-background-d9c695",
+    "role": "background",
+    "hex": "d9c695",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f4d49a",
+    "role": "background",
+    "hex": "f4d49a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f2dcaa",
+    "role": "background",
+    "hex": "f2dcaa",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f8e9be",
+    "role": "background",
+    "hex": "f8e9be",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b18a4e",
+    "role": "background",
+    "hex": "b18a4e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-473f29",
+    "role": "background",
+    "hex": "473f29",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18399",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.6
+  },
+  {
+    "name": "--sc-background-202b1dea",
+    "role": "background",
+    "hex": "202b1d",
+    "alpha": 0.91765
+  },
+  {
+    "name": "--sc-foreground-ead6ac",
+    "role": "foreground",
+    "hex": "ead6ac",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e0c68e",
+    "role": "background",
+    "hex": "e0c68e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-b9a16e",
+    "role": "border",
+    "hex": "b9a16e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-263120",
+    "role": "background",
+    "hex": "263120",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-ddd0ac",
+    "role": "background",
+    "hex": "ddd0ac",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b8a77f",
+    "role": "background",
+    "hex": "b8a77f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-202a1d",
+    "role": "foreground",
+    "hex": "202a1d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-655e4144",
+    "role": "border",
+    "hex": "655e41",
+    "alpha": 0.26667
+  },
+  {
+    "name": "--sc-background-6c6445",
+    "role": "background",
+    "hex": "6c6445",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-716e4e66",
+    "role": "background",
+    "hex": "716e4e",
+    "alpha": 0.4
+  },
+  {
+    "name": "--sc-border-e9d09b",
+    "role": "border",
+    "hex": "e9d09b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d9c289",
+    "role": "background",
+    "hex": "d9c289",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-9e7e46",
+    "role": "background",
+    "hex": "9e7e46",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-25301e",
+    "role": "foreground",
+    "hex": "25301e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-59613e",
+    "role": "background",
+    "hex": "59613e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d0b47a",
+    "role": "border",
+    "hex": "d0b47a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e3d5ae",
+    "role": "background",
+    "hex": "e3d5ae",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-bcab80",
+    "role": "background",
+    "hex": "bcab80",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-29301e",
+    "role": "foreground",
+    "hex": "29301e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e9d9ab",
+    "role": "border",
+    "hex": "e9d9ab",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-706b4880",
+    "role": "background",
+    "hex": "706b48",
+    "alpha": 0.50196
+  },
+  {
+    "name": "--sc-background-b8a16c",
+    "role": "background",
+    "hex": "b8a16c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-535c38",
+    "role": "background",
+    "hex": "535c38",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d8bb80",
+    "role": "background",
+    "hex": "d8bb80",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-26301d",
+    "role": "foreground",
+    "hex": "26301d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb18388",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.53333
+  },
+  {
+    "name": "--sc-background-182415",
+    "role": "background",
+    "hex": "182415",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e2c996",
+    "role": "foreground",
+    "hex": "e2c996",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-ddc28a",
+    "role": "background",
+    "hex": "ddc28a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d7b980",
+    "role": "border",
+    "hex": "d7b980",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-3f4a2d",
+    "role": "background",
+    "hex": "3f4a2d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-182518",
+    "role": "background",
+    "hex": "182518",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ddc18a",
+    "role": "foreground",
+    "hex": "ddc18a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f3d59c",
+    "role": "background",
+    "hex": "f3d59c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f1d8a5",
+    "role": "background",
+    "hex": "f1d8a5",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-26341e",
+    "role": "background",
+    "hex": "26341e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e0c58f",
+    "role": "foreground",
+    "hex": "e0c58f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cdb47a",
+    "role": "border",
+    "hex": "cdb47a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-c1a46b",
+    "role": "background",
+    "hex": "c1a46b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-657047",
+    "role": "background",
+    "hex": "657047",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-4b5938",
+    "role": "background",
+    "hex": "4b5938",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-d1b579",
+    "role": "background",
+    "hex": "d1b579",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-e4c98e",
+    "role": "background",
+    "hex": "e4c98e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-22301b",
+    "role": "background",
+    "hex": "22301b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e0c58e",
+    "role": "foreground",
+    "hex": "e0c58e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d3b77c55",
+    "role": "border",
+    "hex": "d3b77c",
+    "alpha": 0.33333
+  },
+  {
+    "name": "--sc-background-10170ff5",
+    "role": "background",
+    "hex": "10170f",
+    "alpha": 0.96078
+  },
+  {
+    "name": "--sc-accent-e0dfce",
+    "role": "accent",
+    "hex": "e0dfce",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-9d9f8a",
+    "role": "border",
+    "hex": "9d9f8a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-303b2e",
+    "role": "background",
+    "hex": "303b2e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-c6bd9c",
+    "role": "accent",
+    "hex": "c6bd9c",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-efdab0",
+    "role": "accent",
+    "hex": "efdab0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-b59964",
+    "role": "border",
+    "hex": "b59964",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-433f28",
+    "role": "background",
+    "hex": "433f28",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-d7b77a",
+    "role": "accent",
+    "hex": "d7b77a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-e4dfcb",
+    "role": "accent",
+    "hex": "e4dfcb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-b3ae8d",
+    "role": "border",
+    "hex": "b3ae8d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-353c2f",
+    "role": "background",
+    "hex": "353c2f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-d6c99e",
+    "role": "accent",
+    "hex": "d6c99e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-e2d8c0",
+    "role": "accent",
+    "hex": "e2d8c0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-a79b7b",
+    "role": "border",
+    "hex": "a79b7b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-30372a",
+    "role": "background",
+    "hex": "30372a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-accent-c2b08a",
+    "role": "accent",
+    "hex": "c2b08a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e5e4d4",
+    "role": "foreground",
+    "hex": "e5e4d4",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f1e8c205",
+    "role": "background",
+    "hex": "f1e8c2",
+    "alpha": 0.01961
+  },
+  {
+    "name": "--sc-background-f2e8c31c",
+    "role": "background",
+    "hex": "f2e8c3",
+    "alpha": 0.1098
+  },
+  {
+    "name": "--sc-background-e6dcb51a",
+    "role": "background",
+    "hex": "e6dcb5",
+    "alpha": 0.10196
+  },
+  {
+    "name": "--sc-background-131f15",
+    "role": "background",
+    "hex": "131f15",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-232d1f",
+    "role": "background",
+    "hex": "232d1f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-f1e8c203",
+    "role": "background",
+    "hex": "f1e8c2",
+    "alpha": 0.01176
+  },
+  {
+    "name": "--sc-background-d9bc7d14",
+    "role": "background",
+    "hex": "d9bc7d",
+    "alpha": 0.07843
+  },
+  {
+    "name": "--sc-background-202c1d",
+    "role": "background",
+    "hex": "202c1d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-0d170f",
+    "role": "background",
+    "hex": "0d170f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-f5e4bb18",
+    "role": "border",
+    "hex": "f5e4bb",
+    "alpha": 0.09412
+  },
+  {
+    "name": "--sc-background-eee1bc10",
+    "role": "background",
+    "hex": "eee1bc",
+    "alpha": 0.06275
+  },
+  {
+    "name": "--sc-background-ead4a31a",
+    "role": "background",
+    "hex": "ead4a3",
+    "alpha": 0.10196
+  },
+  {
+    "name": "--sc-background-fff5d52b",
+    "role": "background",
+    "hex": "fff5d5",
+    "alpha": 0.16863
+  },
+  {
+    "name": "--sc-border-dec99a2b",
+    "role": "border",
+    "hex": "dec99a",
+    "alpha": 0.16863
+  },
+  {
+    "name": "--sc-border-e4d2a536",
+    "role": "border",
+    "hex": "e4d2a5",
+    "alpha": 0.21176
+  },
+  {
+    "name": "--sc-foreground-d0d1bd",
+    "role": "foreground",
+    "hex": "d0d1bd",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d6c59630",
+    "role": "border",
+    "hex": "d6c596",
+    "alpha": 0.18824
+  },
+  {
+    "name": "--sc-foreground-d2d3bf",
+    "role": "foreground",
+    "hex": "d2d3bf",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-decc9d60",
+    "role": "border",
+    "hex": "decc9d",
+    "alpha": 0.37647
+  },
+  {
+    "name": "--sc-background-ead3a41c",
+    "role": "background",
+    "hex": "ead3a4",
+    "alpha": 0.1098
+  },
+  {
+    "name": "--sc-background-e1cd9d08",
+    "role": "background",
+    "hex": "e1cd9d",
+    "alpha": 0.03137
+  },
+  {
+    "name": "--sc-foreground-b9baa2",
+    "role": "foreground",
+    "hex": "b9baa2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-b9baa2",
+    "role": "background",
+    "hex": "b9baa2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ccd0ba",
+    "role": "foreground",
+    "hex": "ccd0ba",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ced2bd",
+    "role": "foreground",
+    "hex": "ced2bd",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-ddc99a2b",
+    "role": "border",
+    "hex": "ddc99a",
+    "alpha": 0.16863
+  },
+  {
+    "name": "--sc-foreground-c2c9b1",
+    "role": "foreground",
+    "hex": "c2c9b1",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bcc3ac",
+    "role": "foreground",
+    "hex": "bcc3ac",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-1d281a",
+    "role": "foreground",
+    "hex": "1d281a",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d9d4bc",
+    "role": "foreground",
+    "hex": "d9d4bc",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d9c18e",
+    "role": "foreground",
+    "hex": "d9c18e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d1d5c2",
+    "role": "foreground",
+    "hex": "d1d5c2",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bbc3ac",
+    "role": "foreground",
+    "hex": "bbc3ac",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d7c397",
+    "role": "foreground",
+    "hex": "d7c397",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-c8b17e14",
+    "role": "background",
+    "hex": "c8b17e",
+    "alpha": 0.07843
+  },
+  {
+    "name": "--sc-background-172015",
+    "role": "background",
+    "hex": "172015",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e9ddc0",
+    "role": "foreground",
+    "hex": "e9ddc0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-d8bc84",
+    "role": "border",
+    "hex": "d8bc84",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d8bf8b",
+    "role": "foreground",
+    "hex": "d8bf8b",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c6b181",
+    "role": "foreground",
+    "hex": "c6b181",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bdc5ad",
+    "role": "foreground",
+    "hex": "bdc5ad",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-ecd2a1",
+    "role": "foreground",
+    "hex": "ecd2a1",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-111811",
+    "role": "background",
+    "hex": "111811",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-cfb183a0",
+    "role": "border",
+    "hex": "cfb183",
+    "alpha": 0.62745
+  },
+  {
+    "name": "--sc-foreground-a5ad9d",
+    "role": "foreground",
+    "hex": "a5ad9d",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-bed8a7",
+    "role": "foreground",
+    "hex": "bed8a7",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f0b3a0",
+    "role": "foreground",
+    "hex": "f0b3a0",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-background-080d09b8",
+    "role": "background",
+    "hex": "080d09",
+    "alpha": 0.72157
+  },
+  {
+    "name": "--sc-background-080d09",
+    "role": "background",
+    "hex": "080d09",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-d0b686",
+    "role": "foreground",
+    "hex": "d0b686",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-f2e9d8",
+    "role": "foreground",
+    "hex": "f2e9d8",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-dfdacb",
+    "role": "foreground",
+    "hex": "dfdacb",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e1c595",
+    "role": "foreground",
+    "hex": "e1c595",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-adb49f",
+    "role": "foreground",
+    "hex": "adb49f",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-c4caba",
+    "role": "foreground",
+    "hex": "c4caba",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e4ca9e",
+    "role": "foreground",
+    "hex": "e4ca9e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-foreground-e0d4ba",
+    "role": "foreground",
+    "hex": "e0d4ba",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-border-e4ca9e",
+    "role": "border",
+    "hex": "e4ca9e",
+    "alpha": 1
+  },
+  {
+    "name": "--sc-paint-6c5535",
+    "role": "paint",
+    "hex": "6c5535",
+    "alpha": 1
+  }
+]

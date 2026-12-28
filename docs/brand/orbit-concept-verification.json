@@ -1,0 +1,34 @@
+[
+  {
+    "engine": "chromium",
+    "mode": "dark",
+    "validMasters": true,
+    "animation": true,
+    "reducedMotion": true,
+    "mobileOverflow": false
+  },
+  {
+    "engine": "chromium",
+    "mode": "light",
+    "validMasters": true,
+    "animation": true,
+    "reducedMotion": true,
+    "mobileOverflow": false
+  },
+  {
+    "engine": "webkit",
+    "mode": "dark",
+    "validMasters": true,
+    "animation": true,
+    "reducedMotion": true,
+    "mobileOverflow": false
+  },
+  {
+    "engine": "webkit",
+    "mode": "light",
+    "validMasters": true,
+    "animation": true,
+    "reducedMotion": true,
+    "mobileOverflow": false
+  }
+]

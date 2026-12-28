@@ -14,7 +14,7 @@ export type ContactSubmission = {
   message: string;
   created_at: string;
   is_read: boolean;
-  source: "portfolio" | "brand";
+  source: "portfolio" | "brand" | "studio";
 };
 
 // ── Portfolio schema ──────────────────────────────────────────────────────────

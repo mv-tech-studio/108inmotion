@@ -1,0 +1,59 @@
+{
+  "verifiedOn": "2026-12-26",
+  "scope": "Light-mode user-story cards",
+  "checks": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "cards": 11,
+      "noCaptionOverflow": true,
+      "frontAndBackContrast": true,
+      "clearPhotos": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "cards": 11,
+      "noCaptionOverflow": true,
+      "frontAndBackContrast": true,
+      "clearPhotos": true
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "cards": 11,
+      "noCaptionOverflow": true,
+      "frontAndBackContrast": true,
+      "clearPhotos": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "cards": 11,
+      "noCaptionOverflow": true,
+      "frontAndBackContrast": true,
+      "clearPhotos": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "cards": 11,
+      "noCaptionOverflow": true,
+      "frontAndBackContrast": true,
+      "clearPhotos": true
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "cards": 11,
+      "noCaptionOverflow": true,
+      "frontAndBackContrast": true,
+      "clearPhotos": true
+    }
+  ],
+  "keyboardFlipAndEscape": "passed",
+  "darkModeAppearance": "preserved",
+  "productionBuild": "passed",
+  "typecheck": "passed",
+  "publicationsChanged": false
+}

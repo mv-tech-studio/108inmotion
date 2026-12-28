@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>108 In Motion · Interior Reveal</title>
+<style>
+  :root{color-scheme:dark;background:#0a0a0a;color:#f8fafc;font-family:system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0}
+  main{min-height:100svh;max-width:1480px;margin:auto;padding:clamp(24px,6vw,96px);display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center;gap:1rem}
+  .brand{color:#e0c27a;font-size:.83rem;letter-spacing:.14em;text-transform:uppercase}
+  h1{margin:.24em 0 .38em;font:400 clamp(3rem,6vw,6.8rem)/.94 Georgia,serif;letter-spacing:-.055em}
+  button{background:transparent;border:1px solid #755e35;border-radius:40px;padding:.75rem 1.15rem;color:#e0c27a;font:inherit;cursor:pointer}
+  button:focus-visible{outline:2px solid #e0c27a;outline-offset:4px}
+  svg{width:100%;height:auto;display:block}
+  @media(max-width:700px){main{grid-template-columns:1fr;align-content:center;gap:.9rem}.copy{max-width:24rem}}
+</style>
+<main>
+  <div class="copy">
+    <span class="brand">108 In Motion</span>
+    <h1>Make room<br> for living.</h1>
+    <button id="replay" type="button">Replay reveal</button>
+  </div>
+  <svg id="interior" viewBox="0 0 760 550" role="img" aria-labelledby="room-title room-description">
+    <title id="room-title">An empty room becomes a living space</title>
+    <desc id="room-description">Daylight falls across an empty room. Prints, a sofa, and a large rectangular table appear. The view moves toward the tabletop and opens on a swinging pendulum.</desc>
+    <defs>
+      <linearGradient id="wall" x2=".86" y2="1">
+        <stop stop-color="#342d27"/><stop offset="1" stop-color="#191717"/>
+      </linearGradient>
+      <linearGradient id="oak" x2=".7" y2="1">
+        <stop stop-color="#393029"/><stop offset="1" stop-color="#201a17"/>
+      </linearGradient>
+      <linearGradient id="fabric" x2="0" y2="1">
+        <stop stop-color="#dfc9a6"/><stop offset="1" stop-color="#9a7d5c"/>
+      </linearGradient>
+      <linearGradient id="sun" x2="0" y2="1">
+        <stop stop-color="#e0c27a" stop-opacity=".4"/>
+        <stop offset="1" stop-color="#e0c27a" stop-opacity=".07"/>
+      </linearGradient>
+      <radialGradient id="glow">
+        <stop stop-color="#e0c27a" stop-opacity=".26"/>
+        <stop offset="1" stop-color="#e0c27a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="tabletop" x2=".85" y2="1">
+        <stop stop-color="#b58a58"/><stop offset="1" stop-color="#765032"/>
+      </linearGradient>
+      <clipPath id="floor-mask"><path d="M91 355 530 355 676 454 238 454Z"/></clipPath>
+    </defs>
+
+    <g id="room-camera">
+    <g id="surfaces">
+      <path d="M91 111H530V355H91Z" fill="url(#wall)"/>
+      <path d="M530 111 676 211V454L530 355Z" fill="#131315"/>
+      <path d="M91 355H530L676 454H238Z" fill="url(#oak)"/>
+      <g clip-path="url(#floor-mask)" stroke="#b38e59" stroke-opacity=".24">
+        <path d="M126 355 272 454M182 355 328 454M238 355 384 454M294 355 440 454M350 355 496 454M406 355 552 454M462 355 608 454M518 355 664 454M119 375H560M155 399H596M194 425H634"/>
+      </g>
+      <path d="M138 154H269V314H138Z" fill="#151516" stroke="#a17d45"/>
+      <path d="M145 161H262V307H145Z" fill="#a18454"/>
+      <path d="M145 161H262V307H145Z" fill="url(#sun)"/>
+      <path d="M203 155V314M139 238H268" stroke="#332b22" stroke-width="4"/>
+    </g>
+    <path d="M91 355V111H530L676 211V454H238L91 355H530V111M530 355 676 454" fill="none" stroke="#a6885b" stroke-opacity=".54" stroke-width="1.2" stroke-linejoin="round"/>
+    <g opacity=".82">
+      <path d="M150 307H259L463 431H320Z" fill="url(#sun)"/>
+      <path d="M150 307 320 431M203 307 388 431" fill="none" stroke="#e0c27a" stroke-opacity=".3"/>
+    </g>
+    <g id="art" opacity="0">
+      <g id="print-one">
+        <rect x="300" y="159" width="64" height="80" rx="1" fill="#a98c62"/>
+        <rect x="303" y="162" width="58" height="74" fill="#d3b996"/>
+        <path d="M313 218Q331 174 351 205V224H313Z" fill="#6c5544"/>
+        <circle cx="342" cy="184" r="6" fill="#a3734e"/>
+      </g>
+      <g id="print-two">
+        <rect x="375" y="174" width="41" height="55" rx="1" fill="#a98c62"/>
+        <rect x="378" y="177" width="35" height="49" fill="#c8ac8a"/>
+        <path d="M383 217Q389 188 408 189M387 221Q392 200 408 197" fill="none" stroke="#675647" stroke-width="2.3"/>
+      </g>
+    </g>
+    <g id="sofa" opacity="0">
+      <ellipse cx="419" cy="381" rx="145" ry="26" fill="#000" opacity=".26"/>
+      <path d="M278 316 290 279Q296 263 317 263H486Q509 263 520 279L559 331V359H318L278 339Z" fill="#796548"/>
+      <path d="M285 314 299 282Q306 270 325 270H482Q503 270 512 284L536 319Z" fill="url(#fabric)"/>
+      <path d="M317 327H556V353Q556 367 542 367H333Q317 367 317 353Z" fill="#a98c6b"/>
+      <path d="M283 312Q286 303 297 304L326 326H535L524 310Q521 302 533 301Q543 301 548 310L559 328Q558 341 545 341H322Q310 341 303 335L282 323Z" fill="#ceae89"/>
+      <path d="M333 330H531M388 278 401 315M465 277 484 315" fill="none" stroke="#8d7458" stroke-opacity=".55"/>
+      <path d="M337 364V377M533 364V376" stroke="#604a33" stroke-width="5"/>
+    </g>
+    <g id="table" opacity="0">
+      <path d="M266 412 474 412 564 465 356 465Z" fill="#0a0a0a" opacity=".34"/>
+      <path d="M282 405V428M340 436V460M529 435V459" fill="none" stroke="#66482e" stroke-width="8"/>
+      <path d="M263 384 334 428H548V440H334L263 396Z" fill="#684831"/>
+      <path d="M263 384H477L548 428H334Z" fill="url(#tabletop)" stroke="#c39762" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M276 390H482M296 402H501M317 415H522" fill="none" stroke="#573923" stroke-opacity=".28"/>
+    </g>
+    <g id="pendant" opacity="0">
+      <ellipse id="lamp-glow" cx="466" cy="232" rx="94" ry="90" fill="url(#glow)" opacity="0"/>
+      <path d="M466 113V187" stroke="#ad925f" stroke-width="1.5"/>
+      <path d="M437 212Q442 186 466 186T495 212Z" fill="#a1814d"/>
+      <ellipse cx="466" cy="212" rx="29" ry="4" fill="#6e5734"/>
+      <ellipse id="lamp-bulb" cx="466" cy="212" rx="28" ry="3.5" fill="#e0c27a" opacity="0"/>
+    </g>
+    </g>
+    <g id="physics" opacity="0">
+      <path d="M0 0H760V550H0Z" fill="#191410"/>
+      <path d="M0 451H760V550H0Z" fill="url(#tabletop)"/>
+      <path d="M0 451H760" stroke="#c39762" stroke-opacity=".54"/>
+      <ellipse cx="380" cy="449" rx="176" ry="16" fill="#0a0a0a" opacity=".39"/>
+      <path d="M215 446H556M241 445V132Q241 103 271 103H380V128" fill="none" stroke="#9c7a35" stroke-width="6" stroke-linecap="round"/>
+      <path d="M302 339Q380 370 458 339" fill="none" stroke="#c9a55a" stroke-opacity=".5" stroke-dasharray="3 8"/>
+      <path d="M380 129V355" stroke="#c7cdd6" stroke-opacity=".23" stroke-dasharray="4 7"/>
+      <g id="bob">
+        <path d="M380 129V348" stroke="#e0c27a" stroke-width="2"/>
+        <circle cx="380" cy="348" r="15" fill="#c9a55a"/>
+        <circle cx="375" cy="343" r="4" fill="#e0c27a"/>
+      </g>
+      <circle cx="380" cy="129" r="5" fill="#e0c27a"/>
+    </g>
+  </svg>
+</main>
+<script>
+  const svg = document.querySelector('#interior');
+  const get = id => svg.querySelector('#' + id);
+  const ease = x => {
+    const t = Math.min(1, Math.max(0, x));
+    return t*t*(3-2*t);
+  };
+  const phase = (time, from, to) => ease((time - from) / (to - from));
+  const opacity = (id, amount) => get(id).setAttribute('opacity', amount);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame;
+
+  function draw(progress) {
+    const t = Math.min(1, Math.max(0, progress)) * 12;
+    opacity('art', 1);
+    opacity('print-one', phase(t,.45,1.45));
+    opacity('print-two', phase(t,.75,1.75));
+    const sofa = phase(t,1.65,3.1);
+    const table = phase(t,3.02,4.22);
+    opacity('sofa', sofa);
+    get('sofa').setAttribute('transform', 'translate(0 ' + (10 * (1 - sofa)) + ')');
+    opacity('table', table);
+    get('table').setAttribute('transform', 'translate(0 ' + (7 * (1 - table)) + ')');
+    opacity('pendant', phase(t,4.1,4.95));
+    const glow = phase(t,4.88,5.65);
+    opacity('lamp-bulb', glow);
+    opacity('lamp-glow', glow);
+    const approach = phase(t,6,8.5);
+    const scale = 1 + 6 * approach;
+    const x = 404 + (380 - 404) * approach;
+    const y = 406 + (275 - 406) * approach;
+    get('room-camera').setAttribute('transform', reduced.matches ? '' :
+      'translate(' + x + ' ' + y + ') scale(' + scale + ') translate(-404 -406)');
+    opacity('physics', phase(t,7.95,8.85));
+    const swing = reduced.matches ? 0 : 20 * Math.cos(Math.max(0,t-8.85) * Math.PI * 1.1);
+    get('bob').setAttribute('transform','rotate(' + swing + ' 380 129)');
+  }
+
+  // Pass scroll progress from 0 to 1 when embedding this in the window transition.
+  window.setInteriorProgress = progress => {
+    cancelAnimationFrame(frame);
+    if (Number.isFinite(progress)) draw(progress);
+  };
+
+  function play() {
+    cancelAnimationFrame(frame);
+    if (reduced.matches) { draw(1); return; }
+    draw(0);
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1,(now-start)/12000);
+      draw(p);
+      if (p < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  document.querySelector('#replay').addEventListener('click', play);
+  reduced.addEventListener('change',play);
+  play();
+</script>
+</html>
