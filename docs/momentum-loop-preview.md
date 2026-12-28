@@ -1,61 +1,59 @@
 # Momentum loop in the redesigned homepage
 
-## Which site is running?
+## Current checkout
 
-| URL | Checkout | Branch | Version |
-| --- | --- | --- | --- |
-| `http://localhost:3008` | `Studio/my-studio` | `main` | Earlier website |
-| `http://localhost:3010` | `Studio/my-studio-108` | `108` | Redesigned site with momentum loop and updated footer |
+The redesigned website runs from **`Studio/my-studio`**, on branch **`108`**.
+Its development URL is **`http://localhost:3008`**. The temporary
+`my-studio-108` worktree and port 3010 preview have been removed; no separate
+checkout is needed. The momentum-loop and footer changes are preserved in Git.
 
-The second checkout is a Git worktree of the same repository. The original main
-checkout and its running server were left unchanged. The momentum-loop
-integration and updated footer are maintained on branch `108` in `my-studio-108`.
+```bash
+cd /Users/vusic/Orchestrum/Mvs/Studio/my-studio
+git branch --show-current
+npm run dev -- --port 3008
+```
+
+Stop an existing development server before starting another on the same port.
 
 ## Original component
 
-On branch `main`, `KineticMark()` is defined in `app/page.tsx` (starting around
-line 61). Its styles are in `app/globals.css`: `.kinetic-art`, `.orbit-stage`,
+The loop came from the earlier homepage at revision `6c0ce0c`.
+`KineticMark()` is defined in that revision's `app/page.tsx` around line 61.
+Its styles are in `app/globals.css`: `.kinetic-art`, `.orbit-stage`,
 `.orbit-assembly`, `.orbit-ring`, `.ring-one` through `.ring-four`,
-`.orbit-center`, and the `orbit-turn` keyframes. Inspect it from any checkout:
+`.orbit-center`, and the `orbit-turn` keyframes.
 
 ```bash
-git show main:app/page.tsx
-git show main:app/globals.css
+git show 6c0ce0c:app/page.tsx
+git show 6c0ce0c:app/globals.css
 ```
 
-The redesigned branch also retained an unused `KineticMark()` export in
+The redesigned branch also retains an unused `KineticMark()` export in
 `components/experience/studio-interactive.tsx`.
 
 ## Current integration
 
 The four-ring geometry, satellites and 108 centre are isolated in
 [`MomentumLoop`](../components/experience/momentum-loop.tsx). Compact mode is
-mounted in [`ServiceOrbit`](../components/experience/service-orbit.tsx), replacing
-the central metallic medallion while retaining all seven service cards, links,
-card controls and the scroll transition. The compact wordmark remains in the header and footer. The updated footer also
-uses the full momentum-loop illustration alongside a contact invitation, all
-seven section links, email contact and back-to-top navigation.
+mounted in [`ServiceOrbit`](../components/experience/service-orbit.tsx), retaining
+all seven service cards, links, card controls and the scroll transition.
+
+The updated [footer](../components/experience/studio-footer.tsx) uses the full
+momentum-loop illustration alongside a contact invitation, seven section links,
+email contact and back-to-top navigation. Review it at
+`http://localhost:3008/#footer`.
 
 Styles use the `momentum-` prefix in `app/globals.css` and the current site's
 palette. The original ring arrangement and 22-second rotation are retained.
 The loop pauses with card controls, focus/hover, and the outgoing scene's inert
 state. Still mode and reduced motion use a fixed, composed pose.
 
-The worktree currently reuses local dependencies and environment settings through
-ignored symlinks. Its development preview runs with:
-
-```bash
-npm run dev -- --webpack --port 3010
-```
-
 ## Verification
 
 Chromium and WebKit passed 16 combinations of light/dark palettes and
-1440/768/390/320px widths. Checks cover animation, four rings, all seven service
-links, no horizontal overflow, still mode and reduced motion. Changed-source
-ESLint, TypeScript and a production Webpack build passed. The footer additionally passes the same 16-case browser matrix, including
-contact/back-to-top links and reduced motion. Footer accessibility checks report
-zero automated WCAG A/AA violations in both light and dark mode. No database settings were published
-and neither branch was pushed.
-
-Open `http://localhost:3010/#footer` to review the updated footer directly.
+1440/768/390/320px widths for the hero, and a matching matrix for the footer.
+Checks cover animation, all service/section links, no horizontal overflow,
+contact/back-to-top links, still mode and reduced motion. Footer accessibility
+checks reported zero automated WCAG A/AA violations in both light and dark mode.
+Changed-source ESLint, TypeScript and a production Webpack build passed.
+No database settings were published.

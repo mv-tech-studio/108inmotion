@@ -7,8 +7,8 @@ The public site is configured for [studio.mvsingh.in](https://studio.mvsingh.in)
 Built with Next.js App Router, React, TypeScript, Tailwind CSS, Motion, and
 Supabase. Geist and Fraunces are self-hosted with `next/font/local`.
 
-For the older/main versus redesigned/108 local previews, see
-[Momentum loop preview and source locations](docs/momentum-loop-preview.md).
+For the momentum-loop integration and original source locations, see
+[Momentum loop notes](docs/momentum-loop-preview.md).
 
 ## Local development
 
