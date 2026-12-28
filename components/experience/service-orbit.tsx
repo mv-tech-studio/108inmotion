@@ -1,6 +1,6 @@
 "use client";
 
-import { StudioNumerals, StudioSpark } from "./studio-wordmark";
+import { MomentumLoop } from "./momentum-loop";
 import { StudioLink } from "./studio-link";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useInView } from "motion/react";
@@ -70,7 +70,7 @@ export function ServiceOrbit() {
       links[next].scrollIntoView({ block: "nearest", inline: "center", behavior: reduced ? "instant" : "smooth" });
     }}>
       <div className="service-orbit-guide" aria-hidden="true" />
-      <div className="service-orbit-logo" aria-hidden="true"><span><StudioNumerals metallic /><i><StudioSpark /></i></span><small>in motion</small></div>
+      <div className="service-orbit-logo service-orbit-logo-momentum" aria-hidden="true"><MomentumLoop compact still={paused || reduced} running={inView && !held && !paused && !reduced} /></div>
       <div className="service-orbit-track">
         {services.map((service, index) => (
           <StudioLink className={`orbit-card orbit-card-${service.kind}`} href={service.href} key={service.kind} aria-label={`Explore ${service.label}`} style={{ "--slot": `${index * 360 / services.length}deg`, "--card-tilt": "0deg" } as CSSProperties}>

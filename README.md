@@ -7,6 +7,9 @@ The public site is configured for [studio.mvsingh.in](https://studio.mvsingh.in)
 Built with Next.js App Router, React, TypeScript, Tailwind CSS, Motion, and
 Supabase. Geist and Fraunces are self-hosted with `next/font/local`.
 
+For the older/main versus redesigned/108 local previews, see
+[Momentum loop preview and source locations](docs/momentum-loop-preview.md).
+
 ## Local development
 
 Run commands from `my-studio/`. The repository declares **pnpm 11.2.2** and
@@ -165,8 +168,9 @@ See [Studio adapter documentation](docs/site-control.md),
 | `docs/` | Workflows, design notes, audits, and verification records |
 | `archive/` | Preserved earlier design iterations |
 
-The outlined 108/spark artwork is shared by the header, footer, and orbital
-emblem. The alternate **Orbit** logo remains a concept asset and is not applied
+The header and compact footer wordmark use the outlined 108/spark artwork.
+The hero emblem and closing footer illustration use the original momentum loop.
+The alternate **Orbit** logo remains a concept asset and is not applied
 to the website. Its preview is retained in `docs/brand/orbit-concept.html`.
 
 ## Verification and deployment

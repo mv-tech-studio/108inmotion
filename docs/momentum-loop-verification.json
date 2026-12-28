@@ -1,0 +1,155 @@
+{
+  "scope": "Reuse original main-branch momentum loop inside the 108 homepage",
+  "browserCases": [
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 1440,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 768,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 390,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 320,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 1440,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 768,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 390,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 320,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 1440,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 768,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 390,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 320,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 1440,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 768,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 390,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 320,
+      "fourRings": true,
+      "animated": true,
+      "serviceCards": 7,
+      "overflow": false
+    }
+  ],
+  "stillAndReducedMotion": "passed in both engines and palettes",
+  "lint": "passed",
+  "typecheck": "passed",
+  "productionWebpackBuild": "passed",
+  "oldMainCheckoutModified": false,
+  "published": false
+}

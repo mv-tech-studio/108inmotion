@@ -19,7 +19,8 @@ included. Colours use the existing theme palette.
 ## Logo masters
 
 `studio-wordmark.tsx` and `wordmark-paths.ts` share the outlined 108 artwork between
-header, footer and the metallic orbital emblem. Numerals are outlined from the
+the header and compact footer wordmarks. The hero emblem and full footer
+illustration now use the original four-ring momentum loop. Numerals are outlined from the
 project's bundled Geist font at weight 600. The custom curved spark carries the
 motion, leaving the numerals fixed. Still mode and reduced-motion settings stop
 its rotation. SVG exports have no font, script or external resource dependencies.

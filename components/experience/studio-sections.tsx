@@ -6,7 +6,7 @@ import {
   type ReactNode,
   type CSSProperties,
 } from "react";
-import { Wordmark } from "./studio-interactive";
+import { StudioFooterContent } from "./studio-footer";
 import { HeroJourney } from "./hero-journey";
 import { ServiceOrbit } from "./service-orbit";
 import { ScrambleStatement } from "./scramble-statement";
@@ -245,38 +245,5 @@ export function QuestionsSection() {
 }
 
 export function StudioFooter() {
-  return (
-    <>
-      <footer className="site-footer section-wrap">
-        <div className="footer-top">
-          <StudioLink href="/" aria-label="108 in motion home">
-            <Wordmark />
-          </StudioLink>
-          <span>
-            Meaningful work.
-            <br />
-            Made visible. Brought to life.
-          </span>
-          <StudioLink className="back-top" href="#main">
-            Back to the beginning <ArrowUpRight size={16} />
-          </StudioLink>
-        </div>
-        <div className="footer-signature" aria-hidden="true">
-          <span>108</span>
-          <em>in motion.</em>
-          <span className="signature-spark">✳</span>
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} 108 in motion</span>
-          <span>STORY. DISCOVERY. SOFTWARE. AUTOMATION.</span>
-          <span>
-            Made with intention{" "}
-            <span className="footer-star" aria-hidden="true">
-              ✳
-            </span>
-          </span>
-        </div>
-      </footer>
-    </>
-  );
+  return <StudioFooterContent year={new Date().getFullYear()} />;
 }

@@ -1,0 +1,151 @@
+{
+  "scope": "108 branch momentum identity and closing footer",
+  "browserCases": [
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 1440,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 768,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 390,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "width": 320,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 1440,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 768,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 390,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "width": 320,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 1440,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 768,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 390,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "width": 320,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 1440,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 768,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 390,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "width": 320,
+      "navigationLinks": 7,
+      "animated": true,
+      "overflow": false
+    }
+  ],
+  "accessibility": [
+    {
+      "mode": "dark",
+      "violations": []
+    },
+    {
+      "mode": "light",
+      "violations": []
+    }
+  ],
+  "checks": {
+    "contactAndBackToTop": "passed",
+    "reducedMotion": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "productionWebpackBuild": "passed",
+    "productionDeployed": false
+  }
+}
