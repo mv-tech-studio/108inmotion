@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-29",
+  "scene": "Homepage second view / Living Atlas",
+  "changes": [
+    "centred headline and illustration in a responsive grid",
+    "three interactive chapter cards connected to illustration highlights",
+    "compact mobile cards with selected description",
+    "shared light/dark theme tokens",
+    "animated, paused and reduced-motion versions"
+  ],
+  "layoutChecks": [
+    {
+      "engine": "chromium",
+      "width": 1920,
+      "height": 960,
+      "horizontalOverflow": false,
+      "artHeight": 333.703125,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "height": 900,
+      "horizontalOverflow": false,
+      "artHeight": 288.234375,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "height": 1024,
+      "horizontalOverflow": false,
+      "artHeight": 444.515625,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "horizontalOverflow": false,
+      "artHeight": 189.34375,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0.0078125
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 668,
+      "horizontalOverflow": false,
+      "artHeight": 158.34375,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0.0078125
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "height": 650,
+      "horizontalOverflow": false,
+      "artHeight": 401.109375,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 1920,
+      "height": 960,
+      "horizontalOverflow": false,
+      "artHeight": 333.203125,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "height": 900,
+      "horizontalOverflow": false,
+      "artHeight": 287.828125,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "height": 1024,
+      "horizontalOverflow": false,
+      "artHeight": 444.25,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "height": 844,
+      "horizontalOverflow": false,
+      "artHeight": 189.375,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0.0078125
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "height": 668,
+      "horizontalOverflow": false,
+      "artHeight": 158.375,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0.0078125
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "height": 650,
+      "horizontalOverflow": false,
+      "artHeight": 401.828125,
+      "headingOverlap": false,
+      "cardsOverlap": false,
+      "footerOverlap": false,
+      "centreOffset": 0
+    }
+  ],
+  "additionalChecks": {
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "lightMode": true,
+    "keyboardSelection": true,
+    "animatedFilaments": true,
+    "pauseAndResume": true,
+    "reducedMotion": true,
+    "scopedAxeWcagViolations": 0,
+    "typescript": true,
+    "changedComponentLint": true,
+    "productionBuild": true
+  },
+  "deployment": "Local changes only; no production deployment."
+}

@@ -40,12 +40,12 @@ import { MotionDirector } from "./motion-director";
 import { MetallicPackages } from "./metallic-packages";
 import type { PackageCurrency } from "@/lib/package-pricing";
 import { ENQUIRY_STARTERS, addEnquiryStarter } from "@/lib/contact-enquiries";
+import { WebsiteContactLinks } from "@/components/site-control/contact-links";
 import { CampaignLayer } from "@/components/site-control/campaign-layer";
 import { useSiteControl } from "@/context/site-control";
 import { PACKAGE_ESTIMATES } from "@/lib/studio-content";
-import { effectivePublication, salePrice } from "@/lib/site-control/core";
+import { contactForSite, effectivePublication, salePrice } from "@/lib/site-control/core";
 
-const EMAIL = "hello@mvsingh.in";
 const MotionContext = createContext({
   paused: false,
   reduced: false,
@@ -234,7 +234,7 @@ export function Header() {
             </StudioLink>)}
           </nav>
         </div>
-        <div className="navigation-screen-footer"><a href={`mailto:${EMAIL}`}>{EMAIL}<ArrowUpRight size={16} aria-hidden="true" /></a><span>PUNJAB, INDIA<br />OPEN TO EVERYWHERE</span></div>
+        <div className="navigation-screen-footer"><WebsiteContactLinks variant="menu" /><span>PUNJAB, INDIA<br />OPEN TO EVERYWHERE</span></div>
       </dialog>
     </header>
   );
@@ -618,7 +618,8 @@ export function PackageContact({ children }: { children?: ReactNode }) {
       setStarter("");
     } catch {
       setFormStatus("error");
-      setMessage(`Your message couldn’t be sent. Please email us at ${EMAIL}.`);
+      const email = contactForSite(publication).emails[0]?.value;
+      setMessage(email ? `Your message couldn’t be sent. Please email us at ${email}.` : "Your message couldn’t be sent. Please try again.");
     } finally {
       submitting.current = false;
       setSending(false);
@@ -693,10 +694,7 @@ export function PackageContact({ children }: { children?: ReactNode }) {
               {starter && <>Example added. <a href="#enquiry-message">Edit your message below <ArrowUpRight size={12} aria-hidden="true" /></a></>}
             </p>
           </div>
-          <StudioLink className="contact-email" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-            <ArrowUpRight size={18} />
-          </StudioLink>
+          <WebsiteContactLinks />
           <div className="contact-socials">
             {identity?.instagram_url && (
               <StudioLink

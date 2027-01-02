@@ -74,6 +74,13 @@ active group as the visitor scrolls.
 | Pricing | `#pricing` | Package cards, estimates, and currency selection |
 | Contact | `#contact` | Enquiry form, sample enquiries, and Q&A |
 
+Announcement Studio now lives in the signed-in **Portfolio → Forge → Studio**
+workspace at `/forge/studio`. The former public `/announcements` route redirects
+to that workspace. All editing, theme and colour controls, project files, PNG and
+Full HD/4K video exports are maintained in the Portfolio repository. No editor or
+video-encoding dependency ships from this public website. See Portfolio's
+`docs/announcement-studio.md` for the workflow.
+
 Legacy section URLs redirect to homepage anchors. Pricing and Contact share form
 state, so choosing a package retains its tier and estimate currency.
 
@@ -118,7 +125,7 @@ from this public application:
 | --- | --- |
 | `/forge/login` | Existing account sign-in |
 | `/forge/tech` | Website overview and event reminders |
-| `/forge/site-control` | Theme, event, pricing, preview, and history controls |
+| `/forge/site-control` | Theme, event, pricing, contact, preview, and history controls |
 | `/forge/tech/queries` | Enquiry inbox |
 
 - Drafts, private previews, and published settings are separate. Selecting or
@@ -131,6 +138,11 @@ from this public application:
 - Base pricing and selected package discounts are configurable. Displayed
   estimates use INR as their base and support currency conversion with fallback
   rates. These controls do not implement checkout or billing.
+- The **Contact** tab manages up to five labelled emails and five phone numbers.
+  Save a draft, review the private preview, then choose **Publish contact details**.
+  Listings appear in Contact, the footer and mobile navigation. Existing snapshots
+  retain `hello@mvsingh.in` until contact details are explicitly published; no phone
+  number is assumed. These listings are separate from visitor enquiries.
 - Forge has account-specific light/dark mode, a profile notification drawer,
   and isolated desktop/mobile previews for its main-site content editors.
 
@@ -193,9 +205,10 @@ production records. Firefox and every individual browser/device were not tested.
 Lighthouse scores in those reports are dated local production-build results,
 not a guarantee of live-site performance or complete accessibility conformance.
 
-The latest recorded rollout notes report the three website-control migrations
+The previous rollout notes report the three original website-control migrations
 installed, with Studio and Forge frontend deployment still pending. Deploy the
 Studio and portfolio/Forge apps separately with their matching environment and
 preview-origin configuration. Review the migration guide before changing a
-shared database: older unrelated pending migrations were deliberately left
+shared database: contact listings additionally require `20261228000000_website_contact_details.sql`.
+Older unrelated pending migrations were deliberately left
 unapplied during this work.

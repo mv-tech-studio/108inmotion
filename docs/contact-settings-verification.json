@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-28",
+  "studioBranch": "108",
+  "scene": {
+    "desktopCentreOffsetPx": -0.0078125,
+    "mobileCentreOffsetPx": 0,
+    "widths": [
+      1920,
+      1440,
+      768,
+      390
+    ],
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "horizontalOverflow": false
+  },
+  "contacts": {
+    "location": "/forge/site-control \u2192 Contact",
+    "features": [
+      "five labelled emails and five labelled phones",
+      "draft validation and save",
+      "private connected preview",
+      "explicit confirmation and publication",
+      "public Contact/footer/mobile navigation links",
+      "scrollable mobile listings",
+      "empty listings preserve enquiry form"
+    ],
+    "browserFlow": [
+      "Chromium",
+      "WebKit"
+    ],
+    "editorAxeWcagViolations": 0,
+    "productionWritesDuringTests": 0,
+    "tests": "Isolated PGlite: SQL/TypeScript validation parity, legacy compatibility, owner/anonymous access, revision conflicts, save without publication, explicit publish, preservation by pricing updates, history restore including legacy snapshots"
+  },
+  "checks": {
+    "studioTypes": true,
+    "forgeFeatureTypes": true,
+    "changedSourceLint": true,
+    "studioProductionBuild": true,
+    "forgeProductionBuild": true,
+    "sharedContractIdentical": true
+  },
+  "database": {
+    "migration": "20261228000000_website_contact_details.sql",
+    "installed": false,
+    "blocker": "Supabase CLI awaits existing-login macOS Keychain access; user approval requested. No contact values published."
+  },
+  "deployment": "Frontend deployment not requested or performed."
+}

@@ -72,3 +72,28 @@ isolated local Lighthouse run scores 100 in performance, accessibility, best
 practices and SEO on desktop and mobile (mobile LCP 1.4s, CLS 0). These are lab
 results, not guarantees for every device or network. Forge's broader repository
 still has the documented pre-existing errors outside this feature.
+
+## Website contact listings
+
+Open **Forge → Website configuration → Contact** (`/forge/site-control`). Add,
+edit or remove up to five labelled email addresses and five labelled phone numbers.
+Include country codes for international calls. Duplicate/invalid entries prevent
+saving. Save the draft, review **Preview contact details**, then explicitly choose
+**Publish contact details** and confirm. Saving and previewing never publish.
+The first email is the enquiry form's failure fallback; empty lists leave the form
+available without an email/phone listing. Listing changes update the Contact
+section, footer and mobile menu with clickable email/telephone links.
+
+Optional `contact: { emails: [{label,value}], phones: [{label,value}] }` is stored
+in the existing version-1 draft/publication JSON. Legacy Studio snapshots fall
+back to `hello@mvsingh.in` with no phone; other sites default to empty lists.
+Enquiry records remain in `contact_submissions` and are unrelated to these public
+business listings. Contact publication has the same ownership, draft/live revision
+checks, confirmation and history/restore support as the other settings. Publishing
+other settings preserves published contact details. Restoring an old snapshot
+without contact details restores that site's default listing.
+
+Migration `20261228000000_website_contact_details.sql` adds contact validation and
+an explicit `contact` publish action. Apply only this additive migration to a
+project already running the three website-control migrations; do not apply older,
+unrelated pending migrations. It does not change any saved or live contact values.

@@ -7,7 +7,7 @@ import { useStudioMotion } from "./studio-interactive";
 
 const CHANNELS = [
   {id: "story", label: "Story", title: "A story people feel.", text: "Make your work unmistakably yours, with a website built around the people behind it."},
-  {id: "systems", label: "Systems", title: "More room for the work you love.", text: "Connect enquiries, follow-ups and everyday tasks, so your business flows with less friction."},
+  {id: "systems", label: "Systems", title: "Let the everyday flow.", text: "Connect enquiries, follow-ups and everyday tasks, so your business flows with less friction."},
   {id: "possibility", label: "Possibility", title: "Good work, reaching further.", text: "Bring the right people closer, with clearer journeys and thoughtful tools that grow with you."},
 ];
 const NODES = [[210, 270], [790, 270], [135, 435], [865, 435], [300, 565], [700, 565]];
@@ -119,9 +119,13 @@ export function LivingSignal() {
     <>
       <div className="signal-atmosphere" aria-hidden="true" />
       <div className="signal-atlas-top"><span>108 / THE LIVING ATLAS</span><span>{paused || reduced ? "A MOMENT, HELD" : "AN IDEA, FINDING ITS WAY"}</span></div>
-      <span className="signal-margin-note" aria-hidden="true">HUMAN AT THE CENTRE</span>
+      <div className="signal-copy">
+        <span className="eyebrow">HUMAN AT THE CENTRE. POSSIBILITY ALL AROUND.</span>
+        <h2>Good work. <em>Set in motion.</em></h2>
+      </div>
+      <div className="signal-stage">
       <div className="signal-floor" aria-hidden="true" />
-      <svg ref={svg} data-channel={channel} className="living-signal" viewBox="0 0 1000 700" aria-hidden="true">
+      <svg ref={svg} data-channel={channel} className="living-signal" viewBox="0 120 1000 500" aria-hidden="true">
         <defs>
           <radialGradient id="signal-aura"><stop stopColor="var(--accent)" stopOpacity=".28" /><stop offset="1" stopColor="var(--accent)" stopOpacity="0" /></radialGradient>
           <radialGradient id="signal-pearl" cx=".35" cy=".25"><stop stopColor="var(--text-primary)" /><stop offset=".32" stopColor="var(--accent-soft)" /><stop offset=".7" stopColor="var(--sc-paint-6c5535, #6c5535)" /><stop offset="1" stopColor="var(--bg-primary)" /></radialGradient>
@@ -150,15 +154,17 @@ export function LivingSignal() {
         <ellipse className="signal-core-orbit" cx="500" cy="390" rx="129" ry="48" fill="none" stroke="var(--accent)" strokeOpacity=".5" transform="rotate(24 500 390)" />
         <path d="M500 365V415M475 390H525" stroke="var(--text-primary)" strokeOpacity=".65" strokeWidth=".8" />
       </svg>
-      <div className="signal-copy">
-        <span className="eyebrow">THE MOMENT YOUR WORLD OPENS UP</span>
-        <h2>Good work.<br /><em>Set in motion.</em></h2>
+      <span className="signal-stage-note" aria-hidden="true"><i /> ONE IDEA. A WORLD OF CONNECTIONS.</span>
       </div>
-      <div className="signal-atlas-caption" aria-live="polite"><span className="eyebrow">0{channel + 1} / {selected.label.toUpperCase()}</span><h3>{selected.title}</h3><p>{selected.text}</p></div>
-      <div className="signal-channel-controls" role="group" aria-label="Explore the living atlas">{CHANNELS.map((item, index) => <button key={item.id} aria-pressed={channel === index} onClick={() => setChannel(index)}><span>0{index + 1}</span>{item.label}<ArrowUpRight size={14} aria-hidden="true" /></button>)}</div>
-      <div className="signal-bottom-copy"><span className="signal-annotation">THOUGHTFULLY CONNECTED.
-ALWAYS HUMAN.</span><StudioLink className="quiet-link" href="#story">It begins with you <ArrowUpRight size={16} /></StudioLink></div>
-      <div className="signal-signature" aria-hidden="true"><span>STORY</span><i /><span>CONNECTION</span><i /><span>POSSIBILITY</span></div>
+      <div className="signal-channel-controls" role="group" aria-label="Explore the living atlas">
+        {CHANNELS.map((item, index) => <button key={item.id} aria-pressed={channel === index} onClick={() => setChannel(index)}>
+          <span className="signal-card-index"><span>0{index + 1}</span>{item.label}<ArrowUpRight size={15} aria-hidden="true" /></span>
+          <span className="signal-card-title">{item.title}</span>
+          <span className="signal-card-description">{item.text}</span>
+        </button>)}
+      </div>
+      <p className="signal-mobile-detail" aria-live="polite">{selected.text}</p>
+      <div className="signal-bottom-copy"><span className="signal-annotation">A STORY TO FEEL. A SYSTEM TO FLOW. ROOM TO GROW.</span><StudioLink className="quiet-link" href="#story">It begins with you <ArrowUpRight size={16} /></StudioLink></div>
     </>
   );
 }

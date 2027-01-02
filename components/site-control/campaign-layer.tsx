@@ -16,7 +16,7 @@ export function CampaignLayer({
   const { publication, preview } = useSiteControl();
   const campaign = publication.campaign;
   const [dismissed, setDismissed] = useState<string | null>(null);
-  if (/^\/(admin|forge)(\/|$)/.test(pathname)) return null;
+  if (/^\/(admin|forge|announcements)(\/|$)/.test(pathname)) return null;
   return (
     <>
       {preview && (

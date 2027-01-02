@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useInView } from "motion/react";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { NAV } from "@/lib/studio-content";
+import { WebsiteContactLinks } from "@/components/site-control/contact-links";
 import { MomentumLoop } from "./momentum-loop";
 import { StudioLink } from "./studio-link";
 import { useStudioMotion, Wordmark } from "./studio-interactive";
@@ -54,10 +55,7 @@ export function StudioFooterContent({ year }: { year: number }) {
               <br />
               Made visible. Brought to life.
             </p>
-            <a className="footer-email" href="mailto:hello@mvsingh.in">
-              hello@mvsingh.in
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+            <WebsiteContactLinks variant="footer" />
           </div>
           <nav className="footer-navigation" aria-label="Footer navigation">
             {NAV.map((link) => (

@@ -116,10 +116,71 @@ export type Campaign = EventDraft & {
   occurrenceStart: string;
   occurrenceEnd: string;
 };
+export type ContactEntry = { label: string; value: string };
+export type WebsiteContact = { emails: ContactEntry[]; phones: ContactEntry[] };
+export const STUDIO_CONTACT: WebsiteContact = {
+  emails: [{ label: "General enquiries", value: "hello@mvsingh.in" }],
+  phones: [],
+};
+export function defaultContactForSite(site: string): WebsiteContact {
+  return site === "studio"
+    ? structuredClone(STUDIO_CONTACT)
+    : { emails: [], phones: [] };
+}
+export function emailHref(value: string) {
+  return `mailto:${encodeURIComponent(value).replace(/%40/gi, "@")}`;
+}
+export function phoneHref(value: string) {
+  return `tel:${value.replace(/[^+0-9]/g, "")}`;
+}
+export function validWebsiteContact(value: unknown): value is WebsiteContact {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const contact = value as Record<string, unknown>;
+  if (Object.keys(contact).some((key) => key !== "emails" && key !== "phones"))
+    return false;
+  return (["emails", "phones"] as const).every((kind) => {
+    const entries = contact[kind];
+    if (!Array.isArray(entries) || entries.length > 5) return false;
+    const seen = new Set<string>();
+    return entries.every((entry) => {
+      if (
+        !entry ||
+        typeof entry !== "object" ||
+        Array.isArray(entry) ||
+        Object.keys(entry).some((key) => key !== "label" && key !== "value") ||
+        typeof entry.label !== "string" ||
+        entry.label.length > 60 ||
+        /[\u0000-\u001f\u007f]/.test(entry.label) ||
+        typeof entry.value !== "string" ||
+        entry.value !== entry.value.trim()
+      )
+        return false;
+      const text = entry.value;
+      const valid =
+        kind === "emails"
+          ? text.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)
+          : text.length <= 40 &&
+            /^\+?[0-9][0-9 ()-]*[0-9]$/.test(text) &&
+            text.replace(/\D/g, "").length >= 7 &&
+            text.replace(/\D/g, "").length <= 15;
+      const key = kind === "emails" ? text.toLowerCase() : phoneHref(text);
+      if (!valid || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  });
+}
+export function contactForSite(
+  config: { contact?: WebsiteContact },
+  site = "studio",
+): WebsiteContact {
+  return config.contact ?? defaultContactForSite(site);
+}
 export type Publication = {
   schemaVersion: 1;
   theme: SiteTheme | null;
   prices: Prices;
+  contact?: WebsiteContact;
   campaign: Campaign | null;
 };
 export type WorkspaceDraft = {
@@ -127,6 +188,7 @@ export type WorkspaceDraft = {
   themes: SiteTheme[];
   events: EventDraft[];
   prices: Prices;
+  contact?: WebsiteContact;
 };
 export type Workspace = {
   site_key: string;
@@ -557,6 +619,10 @@ export function validateDraft(x: unknown): string[] {
     issues.push(
       "Events stay active until you stop them manually. Turn off automatic ending before saving.",
     );
+  if (x.contact !== undefined && !validWebsiteContact(x.contact))
+    issues.push(
+      "Contact: use up to five distinct email addresses and phone numbers, with valid values and labels up to 60 characters.",
+    );
   const prices = x.prices as Prices;
   for (const event of x.events as EventDraft[]) {
     if (event.themeId && !x.themes.some((t) => t.id === event.themeId))
@@ -571,6 +637,7 @@ export function parsePublication(x: unknown): Publication | null {
     !object(x) ||
     x.schemaVersion !== 1 ||
     (x.theme !== null && !validTheme(x.theme)) ||
+    (x.contact !== undefined && !validWebsiteContact(x.contact)) ||
     !validPrices(x.prices)
   )
     return null;
@@ -698,6 +765,7 @@ export function initialDraft(
   return {
     schemaVersion: 1,
     themes: structuredClone(PRESETS),
+    contact: defaultContactForSite(site),
     prices: site === "studio" ? structuredClone(STUDIO_PRICES) : {},
     events: [
       event("christmas", "Christmas", "12-25", "evergreen", "snow"),
